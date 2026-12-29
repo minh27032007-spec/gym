@@ -139,6 +139,37 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
 .log-datebar input[type=date]{width:auto;padding:5px 9px;font-size:13px}
 
 
+
+/* Interactive SVG Body Map & Exercise Preview Modal */
+.bm-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}
+.bm-figs{display:flex;gap:12px;justify-content:center;align-items:center;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.bm-fig{text-align:center}
+.bm-fig small{display:block;font-size:11px;color:var(--mut);margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
+.bm-svg{width:118px;height:224px;display:block}
+.bm-base{fill:#181e12;stroke:#2f3823;stroke-width:1.4}
+.bm-zone{cursor:pointer;stroke:#0a0c08;stroke-width:1.1;transition:opacity .15s,filter .15s,stroke .15s}
+.bm-zone:hover{filter:brightness(1.22);stroke:#eef3e2}
+.bm-zone.sel{stroke:#eef3e2;stroke-width:2;filter:drop-shadow(0 0 6px rgba(184,230,28,.55))}
+.bm-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:8px;justify-content:center}
+.bm-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.bm-detail{padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:220px;display:flex;flex-direction:column;gap:10px}
+.bm-detail-list{display:flex;flex-direction:column;gap:6px}
+.bm-ex-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.bm-ex-row:hover{border-color:var(--lime-d)}
+.bm-ex-left{display:flex;align-items:center;gap:8px;min-width:0}
+.bm-ex-left b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-mus{width:28px;height:36px;flex:none;display:block}
+.sched-thumb{display:flex;align-items:center;justify-content:center;width:32px;height:40px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);flex:none}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{width:min(460px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--lime-d);border-radius:16px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.modal-media{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:center;margin:10px 0;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.modal-media img{max-height:240px;width:auto;border-radius:8px;object-fit:contain}
+.modal-cue{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;color:var(--fg);line-height:1.45;margin-bottom:10px}
+@media (max-width:760px){
+  .bm-wrap{grid-template-columns:1fr}
+  .bm-svg{width:104px;height:198px}
+}
+
 /* Volume & Recovery + Meal Combos + Cross Chart */
 .mus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .mus-item{padding:10px 12px;border:1px solid var(--line);background:var(--bg);border-radius:10px}
@@ -230,7 +261,26 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
     <div id="homeMacroBody"></div>
   </div>
   <div class="card" style="margin-bottom:14px" id="homeMuscleCard">
-    <h2>Volume &amp; Hồi phục nhóm cơ <small id="homeMuscleSub">Tuần này so với lịch 6 buổi</small></h2>
+    <h2>Volume &amp; Hồi phục nhóm cơ <small id="homeMuscleSub">Tuần này so với lịch 6 buổi</small>
+      <span class="seg" id="bmMode" style="margin-left:auto">
+        <button data-v="2d" aria-pressed="true" type="button">Sơ đồ 2D</button>
+        <button data-v="3d" aria-pressed="false" type="button">Mô hình 3D</button>
+      </span>
+    </h2>
+    <div class="bm-wrap">
+      <div>
+        <div class="bm-figs" id="homeBodyMap"></div>
+        <div id="home3DBox" hidden style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a0c08">
+          <iframe id="home3DFrame" title="Bản đồ cơ thể 3D" style="width:100%;height:460px;border:0;display:block" loading="lazy"></iframe>
+        </div>
+        <div class="bm-legend">
+          <span><i style="background:var(--red)"></i>Mỏi (&lt;24h)</span>
+          <span><i style="background:var(--blue)"></i>Đang hồi (24–48h)</span>
+          <span><i style="background:var(--lime)"></i>Sẵn sàng (&gt;48h)</span>
+        </div>
+      </div>
+      <div class="bm-detail" id="muscleDetail"></div>
+    </div>
     <div id="homeMuscleGrid" class="mus-grid"></div>
   </div>
   <div class="card" style="margin-bottom:14px">
@@ -544,12 +594,36 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
 </section>
 </main>
 </div>
+<div id="exModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="exModalTitle">
+  <div class="modal-card">
+    <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
+      <div>
+        <h2 id="exModalTitle" style="font-size:24px;line-height:1.1"></h2>
+        <div class="row" style="gap:6px;margin-top:4px" id="exModalBadges"></div>
+      </div>
+      <button class="btn sm" id="exModalClose" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <div class="modal-media" id="exModalMedia"></div>
+    <div class="modal-cue" id="exModalCue"></div>
+    <div>
+      <label class="lab" for="exModalUrl">Link ảnh/GIF riêng cho bài này (để trống để tự tìm trong <code>images/</code>)</label>
+      <div class="row" style="gap:6px;flex-wrap:nowrap">
+        <input id="exModalUrl" class="inp sm" placeholder="vd: https://... hoặc images/squat.gif">
+        <button class="btn sm pri" id="exModalSaveUrl" type="button">Lưu ảnh</button>
+      </div>
+      <small class="mut" id="exModalSlugHint" style="display:block;margin-top:5px"></small>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button class="btn sm pri" id="exModalGoLog" type="button">Ghi bài này →</button>
+    </div>
+  </div>
+</div>
 <div id="toast" hidden></div>
 <script>
 (function(){
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const S={ex:[],sets:[],wt:[],sched:[],foods:[],meals:[],combos:[],nut:null};
+const S={ex:[],sets:[],wt:[],sched:[],foods:[],meals:[],combos:[],exMedia:{},nut:null};
 let db=null;
 const DAY=864e5;
 /* ---------- helpers ---------- */
@@ -737,12 +811,228 @@ function computeMuscleStats(){
     return{group:g,actual:act,target:tgt,pct,hrs,status,stLabel};
   });
 }
+let selMuscle='Ngực',modalExName='';
+const slugOf=name=>keyOf(name||'').replace(/\s+/g,'-')||name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function fileSlugOf(name){
+  return String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+}
+const FORM_CUES={
+  'Ngực':'Khóa bả vai ép nhẹ xuống, giữ cổ tay thẳng, hạ có kiểm soát 2 giây để căng sâu sợi ngực rồi đẩy dứt khoát.',
+  'Lưng':'Kéo bằng khuỷu tay thay vì bắp tay, giữ lưng trung tính, siết bả vai lại 1 giây ở điểm cuối mỗi rep.',
+  'Vai':'Giữ core chặt, không giật lưng lấy đà, dẫn hướng khuỷu tay hơi chếch về trước mặt phẳng xương bả vai.',
+  'Tay trước':'Cố định khuỷu tay sát thân người, không đung đưa vai, duỗi tay hết biên độ ở đáy và siết đỉnh.',
+  'Tay sau':'Giữ cố định cánh tay trên, chỉ gập-duỗi khớp khuỷu, cảm nhận kéo giãn đầu dài ở đáy động tác.',
+  'Đùi trước':'Hít sâu gồng core, đặt trọng tâm giữa bàn chân, đẩy gối theo hướng mũi chân và giữ kiểm soát khi xuống đáy.',
+  'Đùi sau':'Giữ hông ép sát ghế hoặc thẳng lưng bản lề hông, cảm nhận kéo căng tối đa mặt sau đùi trước khi gập/kéo lên.',
+  'Mông':'Hơi cuộn xương chậu ở điểm cao nhất, siết chặt cơ mông 1 giây và tránh võng thắt lưng quá mức.',
+  'Bắp chân':'Dừng 1 giây ở đáy kéo giãn hết gót chân, nhón hết biên độ lên đỉnh và giữ nhịp chậm đều.',
+  'Bụng':'Cuộn cột sống ngực về phía xương chậu (không chỉ gập hông), thở ra hết ở điểm siết chặt nhất.'
+};
+function muscleColor(status){
+  if(status==='warn')return '#ef5d4d';
+  if(status==='blue')return '#58b8ff';
+  return '#b8e61c';
+}
+function miniMuscleSvg(muscle,activeColor='#b8e61c'){
+  const isBack=['Lưng','Tay sau','Mông','Đùi sau','Bắp chân'].includes(muscle);
+  const c=m=>m===muscle?activeColor:'#252d1d';
+  if(!isBack){
+    return `<svg class="mini-mus" viewBox="0 0 60 80" aria-hidden="true">
+      <circle cx="30" cy="10" r="6" fill="#252d1d"/>
+      <path d="M21 18h18l5 7-4 20H20l-4-20z" fill="#181e12"/>
+      <rect x="20" y="19" width="20" height="10" rx="3" fill="${c('Ngực')}"/>
+      <ellipse cx="16" cy="22" rx="4" ry="5" fill="${c('Vai')}"/>
+      <ellipse cx="44" cy="22" rx="4" ry="5" fill="${c('Vai')}"/>
+      <rect x="11" y="27" width="5.5" height="15" rx="2.5" fill="${c('Tay trước')}"/>
+      <rect x="43.5" y="27" width="5.5" height="15" rx="2.5" fill="${c('Tay trước')}"/>
+      <rect x="23" y="30" width="14" height="15" rx="3" fill="${c('Bụng')}"/>
+      <rect x="20" y="47" width="8.5" height="19" rx="3.5" fill="${c('Đùi trước')}"/>
+      <rect x="31.5" y="47" width="8.5" height="19" rx="3.5" fill="${c('Đùi trước')}"/>
+      <rect x="21" y="67" width="6.5" height="11" rx="2.5" fill="#252d1d"/>
+      <rect x="32.5" y="67" width="6.5" height="11" rx="2.5" fill="#252d1d"/>
+    </svg>`;
+  }
+  return `<svg class="mini-mus" viewBox="0 0 60 80" aria-hidden="true">
+    <circle cx="30" cy="10" r="6" fill="#252d1d"/>
+    <path d="M21 18h18l5 7-4 20H20l-4-20z" fill="#181e12"/>
+    <path d="M20 19h20l-3 18H23z" fill="${c('Lưng')}"/>
+    <ellipse cx="16" cy="22" rx="4" ry="5" fill="${c('Vai')}"/>
+    <ellipse cx="44" cy="22" rx="4" ry="5" fill="${c('Vai')}"/>
+    <rect x="11" y="27" width="5.5" height="15" rx="2.5" fill="${c('Tay sau')}"/>
+    <rect x="43.5" y="27" width="5.5" height="15" rx="2.5" fill="${c('Tay sau')}"/>
+    <rect x="20" y="38" width="20" height="9" rx="4" fill="${c('Mông')}"/>
+    <rect x="20" y="48" width="8.5" height="17" rx="3.5" fill="${c('Đùi sau')}"/>
+    <rect x="31.5" y="48" width="8.5" height="17" rx="3.5" fill="${c('Đùi sau')}"/>
+    <rect x="21" y="66" width="6.5" height="12" rx="3" fill="${c('Bắp chân')}"/>
+    <rect x="32.5" y="66" width="6.5" height="12" rx="3" fill="${c('Bắp chân')}"/>
+  </svg>`;
+}
+function bodyMapSvgs(stats){
+  const byG={};stats.forEach(x=>byG[x.group]=x);
+  const st=g=>byG[g]||{status:'ready'};
+  const zone=(g,shape,extra='')=>{
+    const sel=selMuscle===g?' sel':'';
+    const col=muscleColor(st(g).status);
+    return `<g class="bm-zone${sel}" data-bmus="${g}" tabindex="0" role="button" aria-label="${g}: ${st(g).stLabel||'Sẵn sàng'}"><title>${g} — ${st(g).actual||0}/${st(g).target||0} hiệp · ${st(g).stLabel||'Sẵn sàng'}</title>${shape.replace(/FILL/g,col)}${extra}</g>`;
+  };
+  const front=`<div class="bm-fig"><svg class="bm-svg" viewBox="0 0 120 230" aria-label="Bản đồ cơ thể mặt trước">
+    <circle cx="60" cy="22" r="14" class="bm-base"/>
+    <rect x="52" y="35" width="16" height="10" rx="4" class="bm-base"/>
+    <path d="M36 46 Q60 40 84 46 L94 64 L82 114 L38 114 L26 64 Z" class="bm-base"/>
+    <rect x="14" y="64" width="14" height="58" rx="7" class="bm-base"/>
+    <rect x="92" y="64" width="14" height="58" rx="7" class="bm-base"/>
+    <rect x="36" y="114" width="21" height="104" rx="10" class="bm-base"/>
+    <rect x="63" y="114" width="21" height="104" rx="10" class="bm-base"/>
+    ${zone('Ngực','<path d="M39 50 Q49 48 59 51 L59 71 Q47 73 39 67 Z" fill="FILL"/><path d="M81 50 Q71 48 61 51 L61 71 Q73 73 81 67 Z" fill="FILL"/>')}
+    ${zone('Vai','<ellipse cx="31" cy="54" rx="10" ry="11" fill="FILL"/><ellipse cx="89" cy="54" rx="10" ry="11" fill="FILL"/>')}
+    ${zone('Tay trước','<rect x="16" y="67" width="11" height="28" rx="5.5" fill="FILL"/><rect x="93" y="67" width="11" height="28" rx="5.5" fill="FILL"/>')}
+    ${zone('Bụng','<rect x="44" y="74" width="15" height="11" rx="3" fill="FILL"/><rect x="61" y="74" width="15" height="11" rx="3" fill="FILL"/><rect x="44" y="87" width="15" height="11" rx="3" fill="FILL"/><rect x="61" y="87" width="15" height="11" rx="3" fill="FILL"/><rect x="46" y="100" width="28" height="11" rx="4" fill="FILL"/>')}
+    ${zone('Đùi trước','<path d="M37 118 Q47 116 56 119 L55 164 Q46 168 38 164 Z" fill="FILL"/><path d="M83 118 Q73 116 64 119 L65 164 Q74 168 82 164 Z" fill="FILL"/>')}
+  </svg><small>Mặt trước</small></div>`;
+  const back=`<div class="bm-fig"><svg class="bm-svg" viewBox="0 0 120 230" aria-label="Bản đồ cơ thể mặt sau">
+    <circle cx="60" cy="22" r="14" class="bm-base"/>
+    <rect x="52" y="35" width="16" height="10" rx="4" class="bm-base"/>
+    <path d="M36 46 Q60 40 84 46 L94 64 L82 114 L38 114 L26 64 Z" class="bm-base"/>
+    <rect x="14" y="64" width="14" height="58" rx="7" class="bm-base"/>
+    <rect x="92" y="64" width="14" height="58" rx="7" class="bm-base"/>
+    <rect x="36" y="114" width="21" height="104" rx="10" class="bm-base"/>
+    <rect x="63" y="114" width="21" height="104" rx="10" class="bm-base"/>
+    ${zone('Lưng','<path d="M40 48 L60 44 L80 48 L75 94 L60 98 L45 94 Z" fill="FILL"/>')}
+    ${zone('Vai','<ellipse cx="31" cy="54" rx="10" ry="11" fill="FILL"/><ellipse cx="89" cy="54" rx="10" ry="11" fill="FILL"/>')}
+    ${zone('Tay sau','<rect x="16" y="67" width="11" height="28" rx="5.5" fill="FILL"/><rect x="93" y="67" width="11" height="28" rx="5.5" fill="FILL"/>')}
+    ${zone('Mông','<ellipse cx="48" cy="109" rx="12" ry="11" fill="FILL"/><ellipse cx="72" cy="109" rx="12" ry="11" fill="FILL"/>')}
+    ${zone('Đùi sau','<path d="M37 122 Q47 120 56 123 L55 165 Q46 168 38 164 Z" fill="FILL"/><path d="M83 122 Q73 120 64 123 L65 165 Q74 168 82 164 Z" fill="FILL"/>')}
+    ${zone('Bắp chân','<ellipse cx="46" cy="186" rx="9" ry="17" fill="FILL"/><ellipse cx="74" cy="186" rx="9" ry="17" fill="FILL"/>')}
+  </svg><small>Mặt sau</small></div>`;
+  return front+back;
+}
+function exercisesForMuscle(group){
+  const seen=new Set(),out=[];
+  S.sched.forEach(d=>d.items.forEach(it=>{
+    const k=keyOf(it.name);
+    if(muscleOfEx(it.name)===group && !seen.has(k)){seen.add(k);out.push({name:it.name,day:d.short+' '+d.title,sets:it.sets,reps:it.reps})}
+  }));
+  S.ex.forEach(e=>{
+    if(muscleOfEx(e.name)===group && !seen.has(e.key)){seen.add(e.key);out.push({name:e.name,day:'Tự do',sets:3,reps:'8-12'})}
+  });
+  return out;
+}
+function renderMuscleDetail(stats){
+  const el=$('#muscleDetail');if(!el)return;
+  const info=stats.find(x=>x.group===selMuscle)||stats[0];
+  if(!info){el.innerHTML='<div class="empty">Chưa có dữ liệu.</div>';return}
+  const tagCls=info.status==='warn'?'demo':(info.status==='blue'?'blue':'');
+  const exList=exercisesForMuscle(info.group);
+  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center">
+      <div><h3 style="font-size:22px;line-height:1">${esc(info.group)}</h3><small class="mut">Tuần này: <b>${info.actual}</b> / ${info.target} hiệp (${info.pct}%)</small></div>
+      <span class="tag ${tagCls}">${esc(info.stLabel)}</span>
+    </div>
+    <p class="mut" style="margin:0;font-size:12px">Bấm vào 1 vùng cơ trên hình để lọc bài. Bấm <b>ⓘ</b> để xem ảnh/form động tác.</p>
+    <div class="bm-detail-list">${exList.length?exList.slice(0,8).map(it=>`<div class="bm-ex-row">
+      <div class="bm-ex-left">${miniMuscleSvg(info.group,muscleColor(info.status))}<div><b>${esc(it.name)}</b><br><small class="mut">${esc(it.day)} · ${it.sets}×${esc(it.reps)}</small></div></div>
+      <div class="row" style="gap:4px;flex:none">
+        <button class="btn xs" type="button" data-exinfo="${esc(it.name)}" title="Xem ảnh & form">ⓘ</button>
+        <button class="btn xs pri" type="button" data-exjump="${esc(it.name)}">Ghi →</button>
+      </div>
+    </div>`).join(''):'<div class="empty" style="padding:10px">Chưa có bài nào thuộc nhóm cơ này.</div>'}</div>`;
+}
+function openExModal(name){
+  modalExName=name;
+  const m=muscleOfEx(name),slug=fileSlugOf(name),k=keyOf(name);
+  const customUrl=(S.exMedia&&S.exMedia[k])||'';
+  $('#exModalTitle').textContent=name;
+  $('#exModalBadges').innerHTML=`<span class="tag">${esc(m)}</span><span class="tag mut">images/${esc(slug)}.gif</span>`;
+  $('#exModalCue').innerHTML=`<b>Gợi ý kỹ thuật:</b> ${esc(FORM_CUES[m]||'Giữ form chuẩn, kiểm soát pha hạ và tập gần sát failure theo mục tiêu RIR.')}`;
+  $('#exModalUrl').value=customUrl;
+  $('#exModalSlugHint').textContent=`Tự động dò theo thứ tự: link riêng → images/${slug}.gif → .webp → .png → .jpg`;
+  const box=$('#exModalMedia');
+  const candidates=[];
+  if(customUrl)candidates.push(customUrl);
+  candidates.push(`images/${slug}.gif`,`images/${slug}.webp`,`images/${slug}.png`,`images/${slug}.jpg`);
+  const renderFallback=()=>{
+    box.innerHTML=`<div style="transform:scale(1.6);margin:14px 0">${miniMuscleSvg(m,'#b8e61c')}</div><small class="mut">Chưa có ảnh cho bài này. Thả file <b>images/${esc(slug)}.gif</b> (hoặc .webp/.png) lên repo GitHub hoặc dán link ảnh bên dưới.</small>`;
+  };
+  let idx=0;
+  const tryNext=()=>{
+    if(idx>=candidates.length){renderFallback();return}
+    const img=new Image();
+    img.alt=name;
+    img.onload=()=>{box.innerHTML='';box.appendChild(img)};
+    img.onerror=()=>{idx++;tryNext()};
+    img.src=candidates[idx];
+  };
+  box.innerHTML='<small class="mut">Đang kiểm tra ảnh...</small>';
+  tryNext();
+  $('#exModal').hidden=false;
+}
+function initExModalAndBodyMap(){
+  const close=()=>{ $('#exModal').hidden=true; };
+  $('#exModalClose').onclick=close;
+  $('#exModal').addEventListener('click',e=>{if(e.target===$('#exModal'))close()});
+  $('#exModalSaveUrl').onclick=async()=>{
+    if(!modalExName)return;
+    const k=keyOf(modalExName),v=$('#exModalUrl').value.trim();
+    if(!S.exMedia)S.exMedia={};
+    if(v)S.exMedia[k]=v;else delete S.exMedia[k];
+    await dbPut('meta',{k:'exMedia',v:S.exMedia});
+    toast(v?'Đã lưu link ảnh cho '+modalExName:'Đã đặt lại tự tìm trong thư mục images/');
+    openExModal(modalExName);
+  };
+  $('#exModalGoLog').onclick=()=>{
+    if(!modalExName)return;
+    const[ex]=mkEx(modalExName);
+    close();go('log');selectEx(ex.id);
+  };
+  const bmModeEl=$('#bmMode');
+  if(bmModeEl){
+    bmModeEl.onclick=e=>{
+      const b=e.target.closest('button');if(!b)return;
+      const is3d=b.dataset.v==='3d';
+      $$('#bmMode button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      const box2d=$('#homeBodyMap'),box3d=$('#home3DBox'),fr=$('#home3DFrame');
+      if(box2d)box2d.hidden=is3d;
+      if(box3d)box3d.hidden=!is3d;
+      if(is3d && fr && !fr.getAttribute('src'))fr.setAttribute('src','anatomy3d.html');
+    };
+  }
+  const meshToGroup=(name)=>{
+    const k=String(name||'').toLowerCase();
+    if(/pectoralis|serratus/.test(k))return 'Ngực';
+    if(/trapezius|latissimus|rhomboid|erector|teres/.test(k))return 'Lưng';
+    if(/deltoid|supraspinatus|infraspinatus/.test(k))return 'Vai';
+    if(/biceps_brachii|brachialis|brachioradialis/.test(k))return 'Tay trước';
+    if(/triceps/.test(k))return 'Tay sau';
+    if(/rectus_abdominis|oblique|transversus/.test(k))return 'Bụng';
+    if(/gluteus/.test(k))return 'Mông';
+    if(/rectus_femoris|vastus|quadriceps|sartorius/.test(k))return 'Đùi trước';
+    if(/biceps_femoris|semitendinosus|semimembranosus|hamstring/.test(k))return 'Đùi sau';
+    if(/gastrocnemius|soleus|tibialis|peroneus|fibularis/.test(k))return 'Bắp chân';
+    return null;
+  };
+  window.addEventListener('message',e=>{
+    const d=e.data;
+    if(!d||d.type!=='muscle-click')return;
+    const grp=meshToGroup(d.name);
+    if(grp){selMuscle=grp;renderMusclePanel();toast('Đang xem nhóm cơ: '+grp+(d.label?' ('+d.label+')':''))}
+  });
+  document.addEventListener('click',e=>{
+    const zone=e.target.closest('[data-bmus]');
+    if(zone){selMuscle=zone.dataset.bmus;renderMusclePanel();return}
+    const info=e.target.closest('[data-exinfo]');
+    if(info){e.stopPropagation();openExModal(info.dataset.exinfo);return}
+    const jmp=e.target.closest('[data-exjump]');
+    if(jmp){e.stopPropagation();const[ex]=mkEx(jmp.dataset.exjump);go('log');selectEx(ex.id);return}
+  });
+}
+
 function renderMusclePanel(){
   const el=$('#homeMuscleGrid');if(!el)return;
   const stats=computeMuscleStats();
   const doneTot=stats.reduce((a,x)=>a+x.actual,0),tgtTot=stats.reduce((a,x)=>a+x.target,0);
   const sub=$('#homeMuscleSub');
   if(sub)sub.textContent=`Tuần này: ${doneTot} / ${tgtTot} hiệp (${tgtTot?Math.round(doneTot/tgtTot*100):0}% lịch 6 buổi)`;
+  const bm=$('#homeBodyMap');if(bm)bm.innerHTML=bodyMapSvgs(stats);
+  renderMuscleDetail(stats);
   el.innerHTML=stats.map(x=>{
     const barCls=x.actual>x.target*1.15?'over':(x.pct<50&&x.target>0?'low':'');
     const tagCls=x.status==='warn'?'demo':(x.status==='blue'?'blue':'');
@@ -1059,9 +1349,9 @@ function renderSchedule(){
     const prev=ex?lastSessionFor(ex.id,logDateK):null;
     const prevTxt=prev?`Buổi trước (${fdayShort(prev.k)}): ${prev.sets.map(s=>fmt(s.w)+'×'+s.r+(s.rir!=null?'@'+fmt(s.rir,1):'')).join(', ')}`:'Chưa có dữ liệu tạ';
     return `<div class="sched-item${isSel?' selected':''}${doneDay.length?' done-today':''}" data-sidx="${idx}" tabindex="0" role="button">
-      <div class="sched-idx">${idx+1}</div>
+      <div class="sched-thumb">${miniMuscleSvg(muscleOfEx(it.name),'#b8e61c')}</div>
       <div class="sched-main">
-        <b>${esc(it.name)}</b>
+        <div class="row" style="gap:6px;align-items:center"><b>${esc(it.name)}</b><button class="btn xs" type="button" data-exinfo="${esc(it.name)}" title="Xem ảnh &amp; form">ⓘ</button></div>
         <div class="sched-meta">
           <span class="tag">${it.sets} × ${esc(it.reps)} rep</span>
           ${doneDay.length?`<span class="tag" style="background:rgba(184,230,28,.22)">✓ ${fshort(logDateK)}: ${doneDay.length}/${it.sets} hiệp</span>`:''}
@@ -1666,7 +1956,7 @@ const stamp=()=>todayK().replace(/-/g,'');
 const csvc=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 function renderData(){$('#dataStat').textContent=S.ex.length+' bài tập · '+S.sets.length+' hiệp · '+S.wt.length+' lần cân · '+S.foods.length+' món ăn · '+S.meals.length+' lượt ăn. Dữ liệu nằm trong IndexedDB của trình duyệt, dùng được khi mất mạng.'+(db?'':' Trình duyệt đang chặn IndexedDB, dữ liệu chỉ giữ tạm trong phiên này.')}
 function initData(){
-  $('#expJson').onclick=()=>saveFile('nhat-ky-ta-v5-'+stamp()+'.json',JSON.stringify({app:'nhat-ky-ta',version:4,exported:new Date().toISOString(),exercises:S.ex,sets:S.sets,weights:S.wt,schedule:S.sched,nutritionProfile:S.nut,foods:S.foods,meals:S.meals,combos:S.combos},null,1));
+  $('#expJson').onclick=()=>saveFile('nhat-ky-ta-v5-'+stamp()+'.json',JSON.stringify({app:'nhat-ky-ta',version:5,exported:new Date().toISOString(),exercises:S.ex,sets:S.sets,weights:S.wt,schedule:S.sched,nutritionProfile:S.nut,foods:S.foods,meals:S.meals,combos:S.combos,exMedia:S.exMedia},null,1));
   $('#expCsv').onclick=()=>{const hd='day_of_week,date,time,exercise,exercise_id,set_no,weight_kg,reps,rir,e1rm_no_rir,e1rm_with_rir,bodyweight_kg';const L=[hd];const m=setsByDay();
     Object.keys(m).sort().forEach(k=>{const c={};m[k].forEach(s=>{c[s.ex]=(c[s.ex]||0)+1;L.push([dowName(k),fdate(k),ftime(s.ts),exName(s.ex),s.ex,c[s.ex],s.w,s.r,s.rir==null?'':s.rir,e1(s.w,s.r).toFixed(2),s.rir==null?'':e1r(s.w,s.r,s.rir).toFixed(2),bwOn(k)||''].map(csvc).join(','))})});
     saveFile('hiep-tap-'+stamp()+'.csv','\ufeff'+L.join('\n'))};
@@ -1682,6 +1972,7 @@ function initData(){
     for(const w of j.weights)if(ok(w,['date','kg'])&&/^\d{4}-\d{2}-\d{2}$/.test(w.date)){const x={date:w.date,kg:+w.kg,ts:+w.ts||dparse(w.date)};if(w.demo)x.demo=1;const i=S.wt.findIndex(y=>y.date===x.date);if(i>=0)S.wt[i]=x;else S.wt.push(x);await dbPut('wt',x)}
     if(Array.isArray(j.foods))for(const f of j.foods)if(ok(f,['id','name'])){const i=S.foods.findIndex(y=>y.id===f.id);if(i>=0)S.foods[i]=f;else S.foods.push(f);await dbPut('foods',f)}
     if(Array.isArray(j.meals))for(const m of j.meals)if(ok(m,['id','date','name'])){const i=S.meals.findIndex(y=>y.id===m.id);if(i>=0)S.meals[i]=m;else S.meals.push(m);await dbPut('meals',m)}
+    if(j.exMedia&&typeof j.exMedia==='object'){S.exMedia=j.exMedia;await dbPut('meta',{k:'exMedia',v:S.exMedia})}
     if(Array.isArray(j.combos)){S.combos=j.combos;await dbPut('meta',{k:'combos',v:S.combos})}
     if(j.nutritionProfile&&typeof j.nutritionProfile==='object'){S.nut=Object.assign({},DEFAULT_NUTRITION,j.nutritionProfile);await dbPut('meta',{k:'nutrition',v:S.nut})}
     if(Array.isArray(j.schedule)&&j.schedule.length===7){S.sched=j.schedule;await dbPut('meta',{k:'schedule',v:S.sched})}
@@ -1749,7 +2040,7 @@ async function boot(){
   $('#chMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;chMode=b.dataset.v;$$('#chMode button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderChart()};
   $('#crossRange').onclick=e=>{const b=e.target.closest('button');if(!b)return;crossDays=+b.dataset.v;$$('#crossRange button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCrossChart($('#chEx').value)};
 
-  initLog();initNutrition();initWeight();initHistory();initData();
+  initLog();initNutrition();initWeight();initHistory();initData();initExModalAndBodyMap();
   db=await openDB();
   if(db){
     S.ex=await dbAll('ex');S.sets=await dbAll('sets');S.wt=await dbAll('wt');S.foods=await dbAll('foods');S.meals=await dbAll('meals');
@@ -1759,6 +2050,8 @@ async function boot(){
     if(!savedSched)await dbPut('meta',{k:'schedule',v:S.sched});
     const savedNut=meta.find(x=>x.k==='nutrition');
     S.nut=savedNut&&savedNut.v?Object.assign({},DEFAULT_NUTRITION,savedNut.v):Object.assign({},DEFAULT_NUTRITION);
+    const savedMedia=meta.find(x=>x.k==='exMedia');
+    S.exMedia=savedMedia&&savedMedia.v&&typeof savedMedia.v==='object'?savedMedia.v:{};
     const savedCombos=meta.find(x=>x.k==='combos');
     S.combos=savedCombos&&Array.isArray(savedCombos.v)?savedCombos.v:JSON.parse(JSON.stringify(DEFAULT_COMBOS));
     let cbChanged=!savedCombos;
