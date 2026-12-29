@@ -4,22 +4,24 @@
 <meta charset="utf-8">
 <title>3D Muscle Atlas (Tiếng Việt) — Nhật ký tạ</title>
 <style>
+ <style>
   html,body{margin:0;height:100%;background:#0a0c08;color:#eef3e2;font-family:Inter,system-ui,sans-serif;overflow:hidden}
-  #hud{position:fixed;top:12px;left:12px;background:rgba(17,21,13,.92);border:1px solid #252b1c;border-radius:12px;padding:10px 14px;font-size:13px;z-index:10;max-width:330px;line-height:1.45;backdrop-filter:blur(6px)}
-  #hud b{color:#b8e61c;font-size:15px}
-  #hud small{color:#8f9a80;display:block;margin-top:3px;font-size:11.5px}
-  #bar{position:fixed;top:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:10}
-  #bar button{border:1px solid #2a3320;background:rgba(17,21,13,.92);color:#eef3e2;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+  #hud{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:rgba(17,21,13,.88);border:1px solid #252b1c;border-radius:99px;padding:4px 12px;font-size:11.5px;z-index:10;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;text-align:center}
+  #hud b{color:#b8e61c;font-size:12px}
+  #hud small{display:none}
+  #bar{position:fixed;bottom:24px;left:8px;right:8px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;z-index:10}
+  #bar button{border:1px solid #2a3320;background:rgba(17,21,13,.92);color:#eef3e2;border-radius:8px;padding:5px 9px;font-size:11.5px;cursor:pointer}
   #bar button:hover,#bar button.on{border-color:#b8e61c;color:#b8e61c}
-  #panel{position:fixed;top:56px;right:12px;bottom:34px;width:250px;background:rgba(17,21,13,.9);border:1px solid #252b1c;border-radius:12px;padding:10px;overflow-y:auto;z-index:10;backdrop-filter:blur(6px)}
+  #panel{position:fixed;top:46px;right:12px;bottom:34px;width:240px;background:rgba(17,21,13,.9);border:1px solid #252b1c;border-radius:12px;padding:10px;overflow-y:auto;z-index:10;backdrop-filter:blur(6px)}
   #panel h3{margin:0 0 8px;font-size:13px;color:#8f9a80;text-transform:uppercase;letter-spacing:.06em}
   #mSearch{width:100%;box-sizing:border-box;background:#0a0c08;border:1px solid #252b1c;color:#eef3e2;border-radius:7px;padding:6px 9px;font-size:12px;margin-bottom:8px}
   .mbtn{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;color:#eef3e2;border-radius:8px;padding:6px 8px;cursor:pointer;margin-bottom:3px;font-size:12.5px}
   .mbtn small{display:block;color:#8f9a80;font-size:10.5px;margin-top:1px}
   .mbtn:hover{background:rgba(184,230,28,.1)}
   .mbtn.on{background:rgba(88,184,255,.16);border-color:#58b8ff;color:#eef3e2}
-  #credit{position:fixed;bottom:8px;right:12px;font-size:10px;color:#6c775f;z-index:10}
+  #credit{position:fixed;bottom:5px;left:0;right:0;text-align:center;font-size:9.5px;color:#6c775f;z-index:10}
   @media(max-width:760px){#panel{display:none}}
+</style>
 </style>
 <script type="importmap">
 {
