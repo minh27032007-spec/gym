@@ -1,0 +1,1785 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0a0c08;color:#eef3e2}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Nhật ký tạ v5 — Lịch 6 Buổi, Tăng Tiến RIR &amp; Macro AI Coach</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: thanh điều hướng trái + lưới thẻ; trên điện thoại thành thanh tab dưới. Nền tối, điểm nhấn xanh chanh. */
+:root{--bg:#0a0c08;--panel:#11150d;--panel2:#171c12;--line:#252b1c;--fg:#eef3e2;--mut:#8f9a80;--lime:#b8e61c;--lime-d:#7f9f10;--lime-bg:rgba(184,230,28,.12);--amber:#f2b134;--red:#ef5d4d;--blue:#58b8ff;--h0:#161b10;--h1:#2a3b10;--h2:#476a0f;--h3:#7aa512;--h4:#b8e61c;--f-head:'Barlow Condensed','Arial Narrow',sans-serif;--f-body:'Inter',system-ui,-apple-system,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body)}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-head);margin:0;font-weight:600;letter-spacing:.01em;text-wrap:balance}
+.app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;background:var(--panel);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:5px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;font-family:var(--f-head);font-size:21px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.brand svg{width:30px;height:30px;color:var(--lime)}
+.nav{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--mut);cursor:pointer;text-align:left;font-size:14px}
+.nav svg{width:19px;height:19px;flex:none}
+.nav:hover{color:var(--fg)}
+.nav[aria-current=page]{background:var(--lime-bg);color:var(--lime)}
+.nav:focus-visible,.btn:focus-visible,.seg button:focus-visible,.step button:focus-visible,input:focus-visible,select:focus-visible,.cell:focus-visible,.daypill:focus-visible,.sched-item:focus-visible,.wrow:focus-visible,.goal-card:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.side .note{margin-top:auto;font-size:12px;color:var(--mut);padding:10px 8px;border-top:1px solid var(--line)}
+main{min-width:0;padding-block:24px 40px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));max-width:1240px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:38px;line-height:1.05}
+.top p{margin:4px 0 0;color:var(--mut)}
+.top-right{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.datebox{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.datebox svg{width:20px;height:20px;color:var(--lime);flex:none}
+.datebox b{display:block;font:700 18px/1.15 var(--f-head);letter-spacing:.02em;color:var(--fg)}
+.datebox small{display:block;font-size:12px;color:var(--mut)}
+.streak{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.streak b{font:700 28px/1 var(--f-head);color:var(--lime)}
+.streak small{color:var(--mut);display:block;line-height:1.2}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card h2{font-size:20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 small{font:400 12px var(--f-body);color:var(--mut)}
+.tile .lbl{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.tile .val{font:700 40px/1.1 var(--f-head);margin:2px 0}
+.tile .val span{font-size:18px;color:var(--mut);margin-left:4px;font-weight:500}
+.delta{font-size:12px;color:var(--mut)}
+.up{color:var(--lime)}.dn{color:var(--red)}
+.view[hidden]{display:none!important}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--lime-d)}
+.btn.pri{background:var(--lime);border-color:var(--lime);color:#11160a;font-weight:600}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.warn{color:var(--red);border-color:rgba(239,93,77,.4)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.xs{padding:3px 8px;font-size:11px;border-radius:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel2)}
+.seg button{border:0;background:none;padding:7px 12px;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--lime-bg);color:var(--lime);font-weight:600}
+.lab{font-size:12px;color:var(--mut);margin-bottom:4px;display:block}
+.inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.inp:focus{border-color:var(--lime-d)}
+.inp.sm{padding:7px 10px;font-size:13px;border-radius:8px}
+select.inp{appearance:auto}
+.combo{position:relative}
+.list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--panel2);border:1px solid var(--lime-d);border-radius:10px;max-height:260px;overflow:auto;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.list button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;cursor:pointer}
+.list button:hover,.list button.on{background:var(--lime-bg)}
+.list .add{color:var(--lime);font-weight:600}
+.setrow{display:grid;grid-template-columns:26px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;padding:10px 0;border-top:1px solid var(--line)}
+.setrow .n{font:600 18px var(--f-head);color:var(--mut);padding-bottom:9px}
+.step{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}
+.step button{width:34px;border:0;background:var(--panel2);cursor:pointer;font-size:18px;line-height:1;flex:none}
+.step button:hover{background:var(--lime-bg);color:var(--lime)}
+.step input{min-width:0;width:100%;border:0;background:none;text-align:center;padding:9px 2px;font-weight:600;font-variant-numeric:tabular-nums}
+.setrow.done{opacity:.55}
+.setrow .acts{display:flex;gap:6px;padding-bottom:1px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--lime-bg);color:var(--lime);font-size:12px}
+.tag.demo{background:rgba(242,177,52,.14);color:var(--amber)}
+.tag.blue{background:rgba(88,184,255,.14);color:var(--blue)}
+.tag.red{background:rgba(239,93,77,.14);color:var(--red)}
+.tag.mut{background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
+.mut{color:var(--mut)}
+.chart{width:100%;min-height:240px}
+.chart svg{display:block;width:100%;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:3px;overflow-x:auto;padding-bottom:6px}
+.sq{border-radius:3px;background:var(--h0)}
+.l1{background:var(--h1)}.l2{background:var(--h2)}.l3{background:var(--h3)}.l4{background:var(--h4)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .dow{text-align:center;color:var(--mut);font-size:12px;padding:2px 0}
+.cell{aspect-ratio:1;border:1px solid transparent;border-radius:8px;background:var(--h0);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;padding:0}
+.cell.l1{background:var(--h1)}.cell.l2{background:var(--h2)}.cell.l3{background:var(--h3);color:#0e1306}.cell.l4{background:var(--h4);color:#0e1306}
+.cell.out{visibility:hidden}
+.cell.today{border-color:var(--fg)}
+.cell.sel{outline:2px solid var(--lime);outline-offset:1px}
+.ses{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:11px 4px;border:0;border-top:1px solid var(--line);background:none;cursor:pointer}
+.ses:hover{background:var(--lime-bg)}
+.ses b{display:block}
+.ses small{color:var(--mut)}
+.ses .r{text-align:right;white-space:nowrap;color:var(--mut)}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:7px 4px;cursor:pointer;border-radius:6px}
+.wrow:hover{background:var(--lime-bg)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:middle}
+th{font-weight:600;color:var(--mut);font-size:12px;border-top:0;white-space:nowrap}
+td.num,th.num{text-align:right}
+tr.hl-row{background:rgba(184,230,28,.06)}
+.edit{width:64px;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px;text-align:center;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.empty{color:var(--mut);padding:18px 4px;text-align:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--lime);color:#11160a;padding:9px 16px;border-radius:99px;font-weight:600;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
+
+/* Schedule & Split UI */
+.daytabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.daypill{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 11px;cursor:pointer;text-align:left;flex:0 0 auto;min-width:108px}
+.daypill b{display:block;font-family:var(--f-head);font-size:16px;line-height:1.15}
+.daypill small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}
+.daypill.active{border-color:var(--lime);background:var(--lime-bg)}
+.daypill.active b{color:var(--lime)}
+.daypill.istoday{box-shadow:inset 0 -2px 0 var(--amber)}
+.volchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.sched-list{display:flex;flex-direction:column;gap:6px}
+.sched-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);border-radius:10px;cursor:pointer;text-align:left;width:100%}
+.sched-item:hover{border-color:var(--lime-d);background:var(--panel2)}
+.sched-item.selected{border-color:var(--lime);background:var(--lime-bg)}
+.sched-item.done-today{border-left:3px solid var(--lime)}
+.sched-idx{font:700 18px var(--f-head);color:var(--mut);width:20px;flex:none}
+.sched-main{flex:1;min-width:0}
+.sched-main b{display:block;font-size:14px;color:var(--fg)}
+.sched-meta{font-size:12px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.sched-right{display:flex;align-items:center;gap:6px;flex:none}
+.add-slot{margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;background:rgba(255,255,255,.015)}
+.add-slot-grid{display:grid;grid-template-columns:1fr 78px 94px auto;gap:8px;align-items:center;margin-top:6px}
+.set-pill{display:inline-block;padding:2px 7px;margin:2px 4px 2px 0;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font-size:12px;white-space:nowrap}
+.set-pill b{color:var(--fg)}
+.set-pill span{color:var(--lime)}
+.log-datebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 11px;margin-bottom:12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+.log-datebar input[type=date]{width:auto;padding:5px 9px;font-size:13px}
+
+
+/* Volume & Recovery + Meal Combos + Cross Chart */
+.mus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.mus-item{padding:10px 12px;border:1px solid var(--line);background:var(--bg);border-radius:10px}
+.mus-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;font-size:13px}
+.mus-head b{font-size:14px}
+.mus-bar{height:7px;background:var(--panel2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.mus-bar > i{display:block;height:100%;border-radius:99px;background:var(--lime)}
+.mus-bar.low > i{background:var(--amber)}
+.mus-bar.over > i{background:var(--red)}
+.mus-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:5px}
+.combo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px}
+.combo-card{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 11px;border:1px solid var(--line);background:var(--bg);border-radius:10px}
+.combo-card:hover{border-color:var(--lime-d)}
+.combo-card b{font-size:13.5px;display:block}
+.combo-card small{color:var(--mut);font-size:11.5px;line-height:1.35}
+.combo-save-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.cross-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.cross-pill{padding:8px 10px;border:1px solid var(--line);background:var(--bg);border-radius:9px;font-size:12px}
+.cross-pill b{display:block;font-size:14px;margin-top:2px}
+
+/* Nutrition & Macro Coach UI */
+.coach-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;border:1px solid var(--lime-d);background:linear-gradient(135deg,rgba(184,230,28,.12),rgba(17,21,13,.95));margin-bottom:14px}
+.coach-box.warn{border-color:rgba(242,177,52,.55);background:linear-gradient(135deg,rgba(242,177,52,.13),rgba(17,21,13,.95))}
+.coach-box.blue{border-color:rgba(88,184,255,.5);background:linear-gradient(135deg,rgba(88,184,255,.12),rgba(17,21,13,.95))}
+.coach-box h3{font-size:20px;margin-bottom:2px}
+.coach-box p{margin:0;font-size:13px;color:var(--fg);opacity:.92}
+.goal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.goal-card{border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:10px 11px;cursor:pointer;text-align:left;width:100%}
+.goal-card:hover{border-color:var(--lime-d);background:var(--panel2)}
+.goal-card.active{border-color:var(--lime);background:var(--lime-bg)}
+.goal-card b{display:block;font-family:var(--f-head);font-size:18px;line-height:1.15}
+.goal-card.active b{color:var(--lime)}
+.goal-card small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+.prof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.mbar-wrap{margin-bottom:12px}
+.mbar-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:4px;gap:8px}
+.mbar-top b{font-variant-numeric:tabular-nums}
+.mbar{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.mbar > i{display:block;height:100%;border-radius:99px;background:var(--lime);transition:width .25s ease}
+.mbar.pro > i{background:var(--blue)}
+.mbar.carb > i{background:var(--amber)}
+.mbar.fat > i{background:#c586ff}
+.mbar.over > i{background:var(--red)}
+.cal-hero{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.cal-hero .big{font:700 44px/1 var(--f-head);color:var(--lime)}
+.cal-hero .big.over{color:var(--red)}
+.cal-hero .big span{font-size:18px;color:var(--mut);font-weight:500;margin-left:4px}
+.food-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid var(--line)}
+.food-row:hover{background:rgba(184,230,28,.04)}
+.food-row b{display:block;font-size:14px}
+.food-row small{color:var(--mut);font-size:12px}
+.food-grid{display:grid;grid-template-columns:1.4fr 80px 95px auto;gap:8px;align-items:center;margin-top:8px}
+.custom-food-grid{display:grid;grid-template-columns:1.4fr 1fr repeat(4,70px) auto;gap:6px;align-items:end;margin-top:8px}
+.quick-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.quick-chips button{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
+.quick-chips button:hover{border-color:var(--lime);color:var(--lime)}
+
+@media (max-width:860px){
+  .app{display:block}
+  .side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:30;flex-direction:row;justify-content:space-around;gap:0;padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));border-right:0;border-top:1px solid var(--line);overflow:visible}
+  .brand,.side .note{display:none}
+  .nav{flex-direction:column;gap:2px;padding:6px 2px;font-size:10.5px;text-align:center;justify-content:center;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main{padding-block:18px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .top h1{font-size:32px}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .add-slot-grid,.food-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .goal-grid{grid-template-columns:1fr 1fr}
+  .custom-food-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){.setrow{grid-template-columns:22px repeat(3,minmax(0,1fr));}.setrow .acts{grid-column:2/-1;justify-content:flex-end}.step button{width:28px}}
+@media (prefers-reduced-motion:no-preference){.card,.btn,.sched-item,.daypill,.wrow,.goal-card{transition:border-color .15s,filter .15s,background .15s}}
+</style>
+</head><body>
+<div class="app">
+<nav class="side" id="nav" aria-label="Điều hướng"></nav>
+<main>
+<header class="top">
+  <div><h1 id="ttl">Tổng quan</h1><p id="sub"></p></div>
+  <div class="top-right">
+    <div class="datebox" id="todayBadge" aria-label="Thứ ngày tháng hôm nay"></div>
+    <div class="streak" id="streak"></div>
+  </div>
+</header>
+
+<section id="v-home" class="view">
+  <div class="grid tiles" id="tiles"></div>
+  <div class="card" style="margin-bottom:14px" id="homeMacroCard">
+    <h2>Dinh dưỡng hôm nay <small id="homeMacroSub"></small> <button class="btn sm pri" data-go="nutrition">Ghi đồ ăn &amp; Mục tiêu →</button></h2>
+    <div id="homeMacroBody"></div>
+  </div>
+  <div class="card" style="margin-bottom:14px" id="homeMuscleCard">
+    <h2>Volume &amp; Hồi phục nhóm cơ <small id="homeMuscleSub">Tuần này so với lịch 6 buổi</small></h2>
+    <div id="homeMuscleGrid" class="mus-grid"></div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <h2>Lịch tập hôm nay <small id="homeSplitSub"></small> <button class="btn sm" data-go="log">Vào ghi buổi tập →</button></h2>
+    <div id="homeTodaySplit"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>Tần suất tập <small>20 tuần gần nhất</small></h2><div id="heatHome"></div></div>
+    <div class="card"><h2>Cân nặng <small id="homeWsub"></small></h2><div class="chart" id="homeW"></div></div>
+    <div class="card"><h2>Buổi tập gần đây <button class="btn sm" data-go="history">Xem tất cả</button></h2><div id="recent"></div></div>
+    <div class="card"><h2>Sức mạnh theo bài <small>e1RM · tỉ lệ so với cân nặng</small></h2><div id="prs" class="scroll"></div></div>
+  </div>
+</section>
+
+<section id="v-log" class="view" hidden>
+  <div class="card" style="margin-bottom:14px">
+    <h2>Lịch tập cố định trong tuần <small id="schedDayInfo"></small></h2>
+    <div class="daytabs" id="dayTabs"></div>
+    <div class="volchips" id="volChips"></div>
+    <div class="sched-list" id="schedList"></div>
+    <div class="add-slot">
+      <div class="row" style="justify-content:space-between">
+        <span class="lab" style="margin:0;color:var(--fg);font-weight:600">+ Chỗ thêm bài mới vào lịch <span id="slotDayLbl" style="color:var(--lime)"></span></span>
+        <small class="mut">Tự động lưu vào danh sách bài tập &amp; lịch tuần</small>
+      </div>
+      <div class="add-slot-grid">
+        <input id="slotName" class="inp sm" placeholder="Gõ tên bài mới (vd: Cable Crunch, Preacher Curl...)">
+        <input id="slotSets" class="inp sm" type="number" min="1" max="15" value="3" placeholder="Số hiệp" title="Số hiệp mục tiêu">
+        <input id="slotReps" class="inp sm" value="8-12" placeholder="Rep (8-12)" title="Khoảng rep mục tiêu">
+        <button class="btn sm pri" id="slotAddBtn">+ Thêm vào lịch</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Ghi hiệp tập <small id="targetBadge"></small></h2>
+      <div class="log-datebar">
+        <div>
+          <span class="lab" style="margin:0">Ngày buổi tập</span>
+          <b id="logDateText" style="color:var(--lime);font-size:14px"></b>
+        </div>
+        <div class="row" style="gap:6px">
+          <input id="logDate" type="date" class="inp sm" aria-label="Chọn ngày buổi tập">
+          <button class="btn xs" id="logTodayBtn" type="button">Hôm nay</button>
+        </div>
+      </div>
+      <div class="combo">
+        <label class="lab" for="exIn">Chọn từ lịch trên hoặc gõ tên bài mới tập tự do</label>
+        <input id="exIn" class="inp" autocomplete="off" placeholder="Bấm chọn bài trong lịch hoặc gõ tên bài mới...">
+        <div id="exList" class="list" hidden></div>
+      </div>
+      <div class="row" style="margin:12px 0 2px">
+        <div><span class="lab">Bước tạ</span><div class="seg" id="wStep"><button data-v="1.25" aria-pressed="false">1,25</button><button data-v="2.5" aria-pressed="true">2,5</button></div></div>
+        <div><span class="lab">Bước RIR</span><div class="seg" id="rStep"><button data-v="0.5" aria-pressed="false">0,5</button><button data-v="1" aria-pressed="true">1</button></div></div>
+      </div>
+      <p class="mut" id="prevNote" style="margin:8px 0 0"></p>
+      <div id="rows"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="addRow">+ Thêm hiệp</button>
+        <button class="btn pri" id="saveAll">Lưu tất cả</button>
+      </div>
+    </div>
+    <div class="card"><h2 id="todayCardTtl">Đã ghi hôm nay <small id="todaySum"></small></h2><div id="todayLog"></div></div>
+  </div>
+</section>
+
+<section id="v-nutrition" class="view" hidden>
+  <div id="coachBanner"></div>
+
+  <div class="grid tiles" id="nutTiles"></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Tiến độ Calo &amp; Macro <small id="mealDateSub"></small></h2>
+      <div class="log-datebar">
+        <div>
+          <span class="lab" style="margin:0">Ngày nhật ký ăn uống</span>
+          <b id="mealDateText" style="color:var(--lime);font-size:14px"></b>
+        </div>
+        <div class="row" style="gap:6px">
+          <input id="mealDate" type="date" class="inp sm" aria-label="Chọn ngày ăn uống">
+          <button class="btn xs" id="mealTodayBtn" type="button">Hôm nay</button>
+          <button class="btn xs" id="mealCopyBtn" type="button" title="Sao chép các món từ hôm qua">Chép hôm qua</button>
+        </div>
+      </div>
+
+      <div id="macroProgress"></div>
+
+      <div class="add-slot" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between">
+          <span class="lab" style="margin:0;color:var(--fg);font-weight:600">+ Thêm món ăn vào nhật ký</span>
+          <small class="mut">Hỗ trợ nhập nhanh món Việt</small>
+        </div>
+        <div class="quick-chips" id="quickChips"></div>
+        <div class="food-grid">
+          <div class="combo">
+            <input id="foodSearch" class="inp sm" autocomplete="off" placeholder="Tìm món (vd: ức gà, cơm trắng, phở...)">
+            <div id="foodList" class="list" hidden></div>
+          </div>
+          <input id="foodQty" class="inp sm" inputmode="decimal" value="1" placeholder="Số phần" title="Số lượng khẩu phần">
+          <select id="foodMealType" class="inp sm" aria-label="Bữa ăn">
+            <option value="Sáng">Bữa sáng</option>
+            <option value="Trưa" selected>Bữa trưa</option>
+            <option value="Chiều">Bữa phụ</option>
+            <option value="Tối">Bữa tối</option>
+          </select>
+          <button class="btn sm pri" id="foodAddBtn">+ Ghi món</button>
+        </div>
+        <p class="mut" id="foodPreview" style="margin:6px 0 0;font-size:12px">Chọn một món phía trên để xem trước calo &amp; macro.</p>
+      </div>
+
+      <div class="add-slot" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between">
+          <span class="lab" style="margin:0;color:var(--fg);font-weight:600">Combo bữa ăn (log cả bữa 1 chạm)</span>
+          <small class="mut">Tự lưu combo quen thuộc</small>
+        </div>
+        <div id="comboGrid" class="combo-grid"></div>
+        <div class="combo-save-bar">
+          <input id="comboNameIn" class="inp sm" style="flex:1 1 180px" placeholder="Tên combo mới (vd: Sáng siết cân)">
+          <select id="comboMealSel" class="inp sm" style="width:auto">
+            <option value="all">Gom cả ngày đang xem</option>
+            <option value="Sáng">Chỉ bữa sáng</option>
+            <option value="Trưa">Chỉ bữa trưa</option>
+            <option value="Chiều">Chỉ bữa phụ</option>
+            <option value="Tối">Chỉ bữa tối</option>
+          </select>
+          <button class="btn sm" id="comboSaveBtn" type="button">+ Lưu thành Combo</button>
+        </div>
+      </div>
+
+      <h2 style="margin-top:16px">Đã ăn trong ngày <small id="mealCount"></small></h2>
+      <div id="mealList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Hồ sơ &amp; Mục tiêu cân nặng <small id="goalEtaBadge"></small></h2>
+      <div class="goal-grid" id="goalGrid">
+        <button class="goal-card" data-goal="cut" type="button"><b>Cutting</b><small>Giảm mỡ giữ cơ (-18%)</small></button>
+        <button class="goal-card" data-goal="maintain" type="button"><b>Maintain</b><small>Giữ cân (±0%)</small></button>
+        <button class="goal-card" data-goal="lean_gain" type="button"><b>Lean Gain</b><small>Tăng cơ sạch (+10%)</small></button>
+        <button class="goal-card" data-goal="bulk" type="button"><b>Bulk</b><small>Tăng nhanh (+18%)</small></button>
+      </div>
+
+      <div class="prof-grid">
+        <div><label class="lab" for="pSex">Giới tính</label><select id="pSex" class="inp sm"><option value="m">Nam</option><option value="f">Nữ</option></select></div>
+        <div><label class="lab" for="pAge">Tuổi</label><input id="pAge" class="inp sm" type="number" min="14" max="90"></div>
+        <div><label class="lab" for="pHeight">Chiều cao (cm)</label><input id="pHeight" class="inp sm" type="number" min="120" max="230"></div>
+        <div>
+          <label class="lab" for="pWeight">Cân nặng (kg)</label>
+          <div class="row" style="gap:4px;flex-wrap:nowrap">
+            <input id="pWeight" class="inp sm" inputmode="decimal">
+            <button class="btn xs" id="syncWtBtn" type="button" title="Lấy từ lần cân mới nhất">Sync</button>
+          </div>
+        </div>
+        <div><label class="lab" for="pTargetWt">Mục tiêu (kg)</label><input id="pTargetWt" class="inp sm" inputmode="decimal"></div>
+        <div>
+          <label class="lab" for="pAct">Vận động</label>
+          <select id="pAct" class="inp sm">
+            <option value="1.2">Ít (1.2)</option>
+            <option value="1.375">Nhẹ 1-3b (1.375)</option>
+            <option value="1.55">Vừa 3-5b (1.55)</option>
+            <option value="1.65">Cao 6b (1.65)</option>
+            <option value="1.725">Rất cao (1.725)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prof-grid" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr))">
+        <div><label class="lab" for="pAdj">Bù/trừ thủ công (kcal)</label><input id="pAdj" class="inp sm" type="number" step="50" min="-1000" max="1000" value="0"></div>
+        <div><label class="lab" for="pProRatio">Đạm (g/kg)</label><input id="pProRatio" class="inp sm" inputmode="decimal"></div>
+        <div><label class="lab" for="pFatRatio">Béo (g/kg)</label><input id="pFatRatio" class="inp sm" inputmode="decimal"></div>
+      </div>
+
+      <div class="row" style="justify-content:space-between;margin-top:6px">
+        <span class="mut" id="bmrNote" style="font-size:12px"></span>
+        <button class="btn sm pri" id="pSaveBtn" type="button">Lưu mục tiêu</button>
+      </div>
+
+      <div class="add-slot" style="margin-top:16px">
+        <div class="row" style="justify-content:space-between">
+          <span class="lab" style="margin:0;color:var(--fg);font-weight:600">+ Tạo món ăn riêng vào thư viện</span>
+          <small class="mut">Tự tính lại mỗi khi chọn</small>
+        </div>
+        <div class="custom-food-grid">
+          <div><label class="lab" for="cfName">Tên món</label><input id="cfName" class="inp sm" placeholder="vd: Cơm gà xối mỡ"></div>
+          <div><label class="lab" for="cfUnit">Đơn vị/phần</label><input id="cfUnit" class="inp sm" placeholder="vd: 1 đĩa / 100g"></div>
+          <div><label class="lab" for="cfCal">Kcal</label><input id="cfCal" class="inp sm" inputmode="decimal" placeholder="0"></div>
+          <div><label class="lab" for="cfP">Đạm (g)</label><input id="cfP" class="inp sm" inputmode="decimal" placeholder="0"></div>
+          <div><label class="lab" for="cfC">Carb (g)</label><input id="cfC" class="inp sm" inputmode="decimal" placeholder="0"></div>
+          <div><label class="lab" for="cfF">Fat (g)</label><input id="cfF" class="inp sm" inputmode="decimal" placeholder="0"></div>
+          <button class="btn sm pri" id="cfAddBtn" type="button">Lưu món</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-chart" class="view" hidden>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <div style="min-width:240px;flex:1 1 260px;max-width:420px"><label class="lab" for="chEx">Chọn bài tập xem biểu đồ &amp; bảng tăng tiến</label><select id="chEx" class="inp"></select></div>
+      <div class="seg" id="chMode">
+        <button data-v="both" aria-pressed="true">So sánh cả 2</button>
+        <button data-v="real" aria-pressed="false">Không tính RIR</button>
+        <button data-v="rir" aria-pressed="false">Có tính RIR</button>
+      </div>
+    </div>
+    <div class="chart" id="chart"></div><div class="legend" id="chLegend"></div>
+  </div>
+  <div class="grid tiles" id="chStats" style="margin-top:14px"></div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>Bảng tăng tiến mức tạ của từng buổi <small id="progSub"></small></h2>
+    <p class="mut" style="margin:0 0 10px;font-size:12px">
+- <b>e1RM không tính RIR</b> = <code>Tạ × (1 + Rep ÷ 30)</code> (sức mạnh thực tế đã thực hiện).<br>
+- <b>e1RM có tính RIR</b> = <code>Tạ × (1 + (Rep + RIR) ÷ 30)</code> (ước tính sức mạnh tối đa khi quy đổi số rep dự trữ RIR).
+    </p>
+    <div id="progTable" class="scroll"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>Biểu đồ chéo: Cân nặng × Calo × e1RM <small id="crossSub">Chuẩn hóa trên cùng trục thời gian</small></h2>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <div class="seg" id="crossRange">
+        <button data-v="30" aria-pressed="false">30 ngày</button>
+        <button data-v="60" aria-pressed="true">60 ngày</button>
+        <button data-v="90" aria-pressed="false">90 ngày</button>
+      </div>
+      <div class="legend" style="margin:0">
+        <span><i style="background:var(--lime)"></i>Cân nặng</span>
+        <span><i style="background:var(--amber)"></i>Calo ăn vào</span>
+        <span><i style="background:var(--blue)"></i>e1RM bài đang chọn</span>
+      </div>
+    </div>
+    <div class="chart" id="crossChart"></div>
+    <div id="crossSummary"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>Bảng tổng hợp tăng tiến toàn bộ các bài trong lịch <small>So sánh buổi gần nhất với buổi trước đó</small></h2>
+    <div id="allProgTable" class="scroll"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px"><h2>Sức mạnh tương đối <small>e1RM ÷ cân nặng gần nhất</small></h2><div class="chart" id="relChart"></div></div>
+</section>
+
+<section id="v-weight" class="view" hidden>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Cân nặng hôm nay <small id="wClockBadge"></small></h2>
+      <div class="row" style="align-items:flex-end">
+        <div style="flex:1 1 130px"><span class="lab">Cân nặng (kg)</span><div class="step"><button id="wMinus" aria-label="Giảm 0,1 kg">−</button><input id="wIn" inputmode="decimal" aria-label="Cân nặng kg"><button id="wPlus" aria-label="Tăng 0,1 kg">+</button></div></div>
+        <div style="flex:1 1 135px"><label class="lab" for="wDate">Ngày</label><input id="wDate" type="date" class="inp"></div>
+        <div style="flex:1 1 115px"><label class="lab" for="wTime">Giờ cân</label><input id="wTime" type="time" class="inp"></div>
+        <button class="btn" id="wNowBtn" type="button" title="Đặt về ngày và giờ hiện tại">Bây giờ</button>
+        <button class="btn pri" id="wSave">Lưu</button>
+      </div>
+      <p class="mut" id="wNote" style="margin:10px 0 0"></p>
+      <h2 style="margin-top:18px">Gần đây <small>Bấm vào dòng để tải lại ngày giờ sửa</small></h2><div id="wList"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h2 style="margin:0">Xu hướng cân nặng</h2>
+        <select id="wRange" class="inp" style="width:auto" aria-label="Khoảng thời gian"><option value="30">30 ngày</option><option value="90" selected>90 ngày</option><option value="0">Tất cả</option></select>
+      </div>
+      <label class="row" style="margin-bottom:8px;cursor:pointer"><input type="checkbox" id="maTog"> Hiện trung bình trượt 7 ngày</label>
+      <div class="chart" id="wChart"></div><div class="legend" id="wLegend"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Sức mạnh tương đối theo bài <small>e1RM tốt nhất 30 ngày ÷ cân nặng</small></h2><div id="relTable" class="scroll"></div></div>
+</section>
+
+<section id="v-history" class="view" hidden>
+  <div class="grid g2">
+    <div class="card">
+      <h2><span id="monLbl"></span><span class="row"><button class="btn sm" id="mPrev" aria-label="Tháng trước">‹</button><button class="btn sm" id="mNext" aria-label="Tháng sau">›</button></span></h2>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><span>Ít</span><span class="sq l1" style="width:14px;height:14px"></span><span class="sq l2" style="width:14px;height:14px"></span><span class="sq l3" style="width:14px;height:14px"></span><span class="sq l4" style="width:14px;height:14px"></span><span>Nhiều hiệp</span></div>
+    </div>
+    <div class="card"><h2 id="dayTtl">Chi tiết ngày</h2><div id="dayDetail" class="scroll"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Nhật ký buổi tập</h2><div id="histList"></div></div>
+</section>
+
+<section id="v-data" class="view" hidden>
+  <div class="grid g2">
+    <div class="card"><h2>Sao lưu</h2>
+      <p class="mut" id="dataStat" style="margin-top:0"></p>
+      <div class="row"><button class="btn pri" id="expJson">Xuất JSON</button><button class="btn" id="expCsv">Xuất CSV hiệp tập</button><button class="btn" id="expCsvW">Xuất CSV cân nặng</button><button class="btn" id="expCsvM">Xuất CSV ăn uống</button></div>
+      <textarea id="fallback" class="inp" hidden readonly style="margin-top:12px" aria-label="Nội dung xuất"></textarea>
+    </div>
+    <div class="card"><h2>Khôi phục</h2>
+      <label class="lab" for="impFile">Chọn file JSON đã sao lưu</label>
+      <input id="impFile" type="file" accept=".json,application/json" class="inp">
+      <label class="row" style="margin:10px 0;cursor:pointer"><input type="checkbox" id="impReplace"> Thay thế toàn bộ dữ liệu hiện có</label>
+      <button class="btn pri" id="impGo" disabled>Nhập dữ liệu</button>
+    </div>
+    <div class="card"><h2>Lịch tập mặc định (6 buổi)</h2>
+      <p class="mut" style="margin-top:0">Khôi phục lại lịch gốc 6 buổi (Upper, Lower A, Back &amp; Core, OFF, Push, Pull, Lower B) nếu bạn đã chỉnh sửa danh sách bài trong tuần.</p>
+      <button class="btn" id="rstSched">Khôi phục lịch tập 6 buổi</button>
+    </div>
+    <div class="card"><h2>Dữ liệu mẫu &amp; Xóa dữ liệu</h2>
+      <p class="mut" style="margin-top:0">Xóa các hiệp mẫu <span class="tag demo">mẫu</span> khi bắt đầu ghi thật (vẫn giữ nguyên lịch tập 6 buổi và thư viện món ăn của bạn).</p>
+      <div class="row">
+        <button class="btn warn" id="clrDemo">Xóa dữ liệu mẫu</button>
+        <button class="btn warn" id="clrAll">Xóa toàn bộ dữ liệu</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<div id="toast" hidden></div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const S={ex:[],sets:[],wt:[],sched:[],foods:[],meals:[],combos:[],nut:null};
+let db=null;
+const DAY=864e5;
+/* ---------- helpers ---------- */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dparse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).getTime()};
+const todayK=()=>dkey(Date.now());
+const nowTimeStr=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const addDays=(k,n)=>dkey(dparse(k)+n*DAY+ (n?3.6e6:0));
+const fmt=(n,d=2)=>{if(n==null||isNaN(n))return '—';return (+n.toFixed(d)).toString().replace('.',',')};
+const fdate=k=>{const[y,m,d]=k.split('-');return d+'/'+m+'/'+y};
+const fshort=k=>{const[,m,d]=k.split('-');return d+'/'+m};
+const ftime=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
+function combineDateTime(k,hmStr,useNowSec=false){
+  const[y,m,d]=k.split('-').map(Number);
+  const[hh,mm]=(hmStr||nowTimeStr()).split(':').map(Number);
+  const sec=useNowSec?new Date().getSeconds():0;
+  return new Date(y,m-1,d,isNaN(hh)?0:hh,isNaN(mm)?0:mm,sec).getTime();
+}
+const WD_FULL=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const WD_SHORT=['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+const dowName=k=>WD_FULL[new Date(dparse(k)).getDay()];
+const dowShort=k=>WD_SHORT[new Date(dparse(k)).getDay()];
+const fday=k=>dowName(k)+', '+fdate(k);
+const fdayShort=k=>dowShort(k)+', '+fdate(k);
+const e1=(w,r)=>w*(1+r/30);
+const e1r=(w,r,i)=>i==null?null:w*(1+(r+i)/30);
+const nameNorm=s=>s.trim().replace(/\s+/g,' ').replace(/(^|[\s(])([a-zà-ỹ])/g,(m,a,b)=>a+b.toUpperCase());
+const keyOf=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const monday=k=>{const d=new Date(dparse(k));const w=(d.getDay()+6)%7;return dkey(d.getTime()-w*DAY+ (w?3.6e6:0))};
+let tT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,2600)}
+
+let lastTodayK=todayK();
+let wTimeAuto=true;
+
+function syncWeightClock(force=false){
+  const wd=$('#wDate'),wt=$('#wTime'),bg=$('#wClockBadge');
+  if(!wd||!wt)return;
+  const nk=todayK(),nt=nowTimeStr();
+  wd.max=nk;
+  if(force){
+    wTimeAuto=true;
+    wd.value=nk;
+    wt.value=nt;
+  }else if(wTimeAuto){
+    if(!wd.value)wd.value=nk;
+    wt.value=nt;
+  }
+  if(bg)bg.textContent=wTimeAuto?`Tự động cập nhật giờ thực · ${wt.value||nt}`:`Giờ đã chọn: ${wt.value||nt}`;
+}
+
+function updateTopDate(){
+  const now=new Date(),k=dkey(now);
+  const el=$('#todayBadge');
+  if(el){
+    el.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div><b>${fday(k)}</b><small>Hôm nay · ${pad(now.getHours())}:${pad(now.getMinutes())}</small></div>`;
+  }
+  syncWeightClock(false);
+}
+
+/* ---------- Lịch tập cố định 6 buổi ---------- */
+const DEFAULT_SCHEDULE=[
+  {dow:1,short:'Thứ 2',title:'Upper',note:'Thân trên tổng hợp',muscles:['Lưng (5)','Ngực (7)','Vai (3)','Tay trước (1)','Tay sau (2)','Bụng (4)'],items:[
+    {name:'Incline Smith Press (15°-30°)',sets:4,reps:'6-10'},
+    {name:'Pec Deck Fly',sets:3,reps:'8-10'},
+    {name:'Chest-Supported T-Bar Row',sets:3,reps:'6-10'},
+    {name:'Lat Pulldown (Neutral Grip)',sets:2,reps:'8-12'},
+    {name:'Cable Lateral Raise',sets:3,reps:'8-12'},
+    {name:'Incline DB Curl',sets:1,reps:'8-12'},
+    {name:'Overhead Cable Triceps Ext',sets:2,reps:'8-12'},
+    {name:'Triceps Extension (With Cuffs)',sets:1,reps:'8-12'},
+    {name:'Abdominal Crunch Machine',sets:4,reps:'8-12'}
+  ]},
+  {dow:2,short:'Thứ 3',title:'Lower A',note:'Thiên Đùi trước',muscles:['Đùi trước (5)','Đùi sau (5)','Bắp chân (5)','Mông/Adductor (3)'],items:[
+    {name:'Squat',sets:2,reps:'6-10'},
+    {name:'Leg Press',sets:3,reps:'6-10'},
+    {name:'Hip Thrust',sets:3,reps:'6-10'},
+    {name:'Seated Leg Curl',sets:2,reps:'8-12'},
+    {name:'Lying Leg Curl Machine',sets:2,reps:'8-12'},
+    {name:'Seated Calf Raise',sets:5,reps:'8-12'},
+    {name:'Hip Adductor Machine',sets:3,reps:'8-12'}
+  ]},
+  {dow:3,short:'Thứ 4',title:'Back & Core',note:'Lưng · Vai sau · Bụng · Tay trước',muscles:['Lưng (10)','Vai sau (5)','Bụng (4)','Tay trước (3)'],items:[
+    {name:'Weighted Pull-up',sets:3,reps:'4-8'},
+    {name:'Seated Cable Row',sets:3,reps:'10-12'},
+    {name:'One-Arm Pulldown',sets:2,reps:'10-12'},
+    {name:'Lat Pushdown',sets:2,reps:'10-12'},
+    {name:'Reverse Pec Deck (Máy)',sets:4,reps:'8-12'},
+    {name:'Abdominal Crunch Machine',sets:4,reps:'8-12'}
+  ]},
+  {dow:4,short:'Thứ 5',title:'OFF',note:'Ngày nghỉ phục hồi hoàn toàn',muscles:['Nghỉ ngơi & Phục hồi'],items:[]},
+  {dow:5,short:'Thứ 6',title:'Push',note:'Đẩy: Ngực · Vai · Tay sau · Cầu vai/Cổ',muscles:['Ngực (6)','Vai (5)','Tay sau (5)','Cầu vai/Cổ (3)'],items:[
+    {name:'Flat Machine Chest Press',sets:3,reps:'6-10'},
+    {name:'Low-to-High Cable Fly',sets:3,reps:'8-12'},
+    {name:'Seated DB Shoulder Machine',sets:2,reps:'6-10'},
+    {name:'Machine Lateral Raise',sets:3,reps:'8-12'},
+    {name:'Triceps Extension (With Cuffs)',sets:3,reps:'8-12'},
+    {name:'Unilateral Overhead Cable',sets:2,reps:'8-12'},
+    {name:'Pec Deck Fly',sets:3,reps:'8-12'}
+  ]},
+  {dow:6,short:'Thứ 7',title:'Pull',note:'Kéo: Lưng · Tay trước · Vai sau · Bụng',muscles:['Lưng (5)','Tay trước (5)','Vai sau (4)','Bụng (4)'],items:[
+    {name:'Chest-Supported T-Bar Row',sets:3,reps:'6-10'},
+    {name:'Single-Arm Cable Pulldown',sets:2,reps:'8-12'},
+    {name:'Incline DB Curl',sets:3,reps:'8-12'},
+    {name:'Hammer Curl',sets:2,reps:'8-12'},
+    {name:'Cable Face Pull',sets:4,reps:'8-12'},
+    {name:'Abdominal Crunch',sets:4,reps:'8-12'}
+  ]},
+  {dow:0,short:'CN',title:'Lower B',note:'Đùi sau · Đùi trước · Bắp chân · Mông',muscles:['Đùi sau (5)','Đùi trước (5)','Bắp chân (5)','Mông/Adductor (3)'],items:[
+    {name:'Lying Leg Curl',sets:3,reps:'8-12'},
+    {name:'Hack Squat',sets:2,reps:'8-12'},
+    {name:'Leg Press (Bàn chân thấp)',sets:3,reps:'6-10'},
+    {name:'Hip Thrust',sets:3,reps:'6-10'},
+    {name:'Seated Calf Raise',sets:5,reps:'8-12'},
+    {name:'Hip Adductor Machine',sets:2,reps:'8-12'},
+    {name:'Hip Abductor Machine',sets:2,reps:'8-12'}
+  ]}
+];
+const cloneSched=()=>JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+
+/* ---------- Dinh dưỡng & Mục tiêu mặc định ---------- */
+const GOAL_PRESETS={
+  cut:{label:'Cutting',pct:-0.18,rate:-0.006,pro:2.2,fat:0.75,desc:'Giảm mỡ giữ cơ'},
+  maintain:{label:'Maintain',pct:0,rate:0,pro:1.8,fat:0.85,desc:'Giữ cân ổn định'},
+  lean_gain:{label:'Lean Gain',pct:0.10,rate:0.003,pro:1.8,fat:0.9,desc:'Tăng cơ sạch'},
+  bulk:{label:'Bulk',pct:0.18,rate:0.006,pro:1.7,fat:1.0,desc:'Tăng cân nhanh'}
+};
+const DEFAULT_NUTRITION={sex:'m',age:25,height:172,weight:74.5,targetWeight:78,activity:1.65,goal:'lean_gain',adjKcal:0,proRatio:1.8,fatRatio:0.9};
+const DEFAULT_COMBOS=[
+  {id:'cb_egg_mince',name:'Trứng hấp thịt xay (2 trứng + 100g thịt xay)',meal:'Trưa',items:[
+    {foodId:'f_egg',qty:2},{foodId:'f_pork_mince',qty:1},{foodId:'f_seasoning',qty:0.5}
+  ]},
+  {id:'cb_egg_shrimp',name:'Trứng hấp tép (2 trứng + 50g tép)',meal:'Tối',items:[
+    {foodId:'f_egg',qty:2},{foodId:'f_shrimp_small',qty:1},{foodId:'f_seasoning',qty:0.5}
+  ]},
+  {id:'cb_trua',name:'Ức gà không da (200g + 2 chén cơm + ướp)',meal:'Trưa',items:[
+    {foodId:'f_chicken',qty:2},{foodId:'f_rice',qty:2},{foodId:'f_seasoning',qty:1}
+  ]},
+  {id:'cb_pork_meal',name:'Thịt nạc heo (150g + 2 chén cơm + ướp)',meal:'Trưa',items:[
+    {foodId:'f_pork_lean',qty:1.5},{foodId:'f_rice',qty:2},{foodId:'f_seasoning',qty:1}
+  ]},
+  {id:'cb_basa_meal',name:'Cá basa (200g + 2 chén cơm + ướp)',meal:'Tối',items:[
+    {foodId:'f_basa',qty:2},{foodId:'f_rice',qty:2},{foodId:'f_seasoning',qty:1}
+  ]},
+  {id:'cb_chicken_qtr',name:'Đùi gà góc tư (200g + 1,5 chén cơm)',meal:'Tối',items:[
+    {foodId:'f_leg_quarter',qty:2},{foodId:'f_rice',qty:1.5},{foodId:'f_seasoning',qty:1}
+  ]}
+];
+const MUSCLE_GROUPS=['Ngực','Lưng','Vai','Tay trước','Tay sau','Đùi trước','Đùi sau','Mông','Bắp chân','Bụng'];
+function muscleOfEx(name){
+  const k=keyOf(name||'');
+  if(/incline.*press|bench|chest|pecdeck|fly/.test(k))return 'Ngực';
+  if(/pullup|pulldown|row|latpush|facepull|reversepec|reardelt/.test(k))return 'Lưng';
+  if(/shoulder|lateral|ohp|overhead.*press/.test(k))return 'Vai';
+  if(/curl|bicep/.test(k))return 'Tay trước';
+  if(/tricep|cuff|overheadcable|pushdown/.test(k))return 'Tay sau';
+  if(/squat|legpress|legext|lunge/.test(k))return 'Đùi trước';
+  if(/legcurl|rdl|deadlift|hamstring/.test(k))return 'Đùi sau';
+  if(/hipthrust|glute|adductor|abductor/.test(k))return 'Mông';
+  if(/calf|bapchan/.test(k))return 'Bắp chân';
+  if(/crunch|ab|core|plank/.test(k))return 'Bụng';
+  return 'Khác';
+}
+function computeMuscleStats(){
+  const target={},actual={},lastTs={};
+  MUSCLE_GROUPS.forEach(g=>{target[g]=0;actual[g]=0;lastTs[g]=0});
+  S.sched.forEach(d=>d.items.forEach(it=>{const g=muscleOfEx(it.name);if(target[g]!=null)target[g]+=(+it.sets||0)}));
+  const mon=monday(todayK()),end=addDays(mon,7),now=Date.now();
+  S.sets.forEach(st=>{
+    const nm=exName(st.ex),g=muscleOfEx(nm);
+    if(actual[g]==null)return;
+    const dk=dkey(st.ts);
+    if(dk>=mon && dk<end)actual[g]++;
+    if(st.ts>lastTs[g])lastTs[g]=st.ts;
+  });
+  return MUSCLE_GROUPS.map(g=>{
+    const hrs=lastTs[g]?(now-lastTs[g])/3.6e6:999;
+    let status='ready',stLabel='Sẵn sàng';
+    if(lastTs[g]&&hrs<24){status='warn';stLabel='Đang mỏi ('+Math.max(1,Math.round(hrs))+'h)'}
+    else if(lastTs[g]&&hrs<48){status='blue';stLabel='Đang hồi ('+Math.round(hrs)+'h)'}
+    const tgt=target[g],act=actual[g];
+    const pct=tgt>0?Math.round(act/tgt*100):(act>0?100:0);
+    return{group:g,actual:act,target:tgt,pct,hrs,status,stLabel};
+  });
+}
+function renderMusclePanel(){
+  const el=$('#homeMuscleGrid');if(!el)return;
+  const stats=computeMuscleStats();
+  const doneTot=stats.reduce((a,x)=>a+x.actual,0),tgtTot=stats.reduce((a,x)=>a+x.target,0);
+  const sub=$('#homeMuscleSub');
+  if(sub)sub.textContent=`Tuần này: ${doneTot} / ${tgtTot} hiệp (${tgtTot?Math.round(doneTot/tgtTot*100):0}% lịch 6 buổi)`;
+  el.innerHTML=stats.map(x=>{
+    const barCls=x.actual>x.target*1.15?'over':(x.pct<50&&x.target>0?'low':'');
+    const tagCls=x.status==='warn'?'demo':(x.status==='blue'?'blue':'');
+    const hint=x.actual===0&&x.target>0?'Thiếu bài':x.actual>x.target*1.15?'Vượt lịch':x.actual>=x.target?'Đủ volume':'Đang lên';
+    return `<div class="mus-item">
+      <div class="mus-head"><b>${esc(x.group)}</b><span class="tag ${tagCls}" style="font-size:10.5px">${esc(x.stLabel)}</span></div>
+      <div class="mus-bar ${barCls}"><i style="width:${Math.min(100,x.pct)}%"></i></div>
+      <div class="mus-meta"><span><b>${x.actual}</b> / ${x.target} hiệp (${x.pct}%)</span><span>${hint}</span></div>
+    </div>`;
+  }).join('');
+}
+
+const DEFAULT_FOODS=[
+  {id:'f_rice',name:'Cơm trắng chín',unit:'1 chén (150g)',cal:195,p:4,c:42,f:0.4,quick:1},
+  {id:'f_chicken',name:'Ức gà không da (chín)',unit:'100g',cal:165,p:31,c:0,f:3.6,quick:1},
+  {id:'f_pork_lean',name:'Thịt nạc heo (chín)',unit:'100g',cal:143,p:26,c:0,f:3.5,quick:1},
+  {id:'f_chicken_thigh',name:'Má gà / má đùi (chín)',unit:'100g',cal:179,p:24,c:0,f:9,quick:1},
+  {id:'f_drumstick',name:'Đùi gà tỏi bỏ da (chín)',unit:'100g',cal:161,p:24,c:0,f:7,quick:1},
+  {id:'f_leg_quarter',name:'Đùi gà góc tư có da (chín)',unit:'100g',cal:215,p:22,c:0,f:14,quick:1},
+  {id:'f_pork_mince',name:'Thịt heo xay (chín)',unit:'100g',cal:210,p:24,c:0,f:12.5,quick:1},
+  {id:'f_egg',name:'Trứng gà (luộc / hấp)',unit:'1 quả',cal:78,p:6.3,c:0.6,f:5.3,quick:1},
+  {id:'f_egg_fried',name:'Trứng gà chiên (ít dầu)',unit:'1 quả',cal:115,p:6.3,c:0.6,f:9.5,quick:1},
+  {id:'f_shrimp_small',name:'Tép / tôm nhỏ (hấp)',unit:'50g',cal:50,p:10.5,c:0.5,f:0.5,quick:0},
+  {id:'f_seasoning',name:'Gói gia vị ướp thịt',unit:'10g (1 lần ướp)',cal:35,p:0.5,c:6,f:0.5,quick:0},
+  {id:'f_whey',name:'Whey Protein',unit:'1 muỗng (30g)',cal:120,p:24,c:3,f:1.5,quick:1},
+  {id:'f_beef',name:'Thịt bò thăn chín',unit:'100g',cal:215,p:26,c:0,f:12,quick:1},
+  {id:'f_banana',name:'Chuối chín',unit:'1 quả vừa',cal:105,p:1.3,c:27,f:0.4,quick:1},
+  {id:'f_oats',name:'Yến mạch khô',unit:'50g',cal:190,p:6.5,c:33,f:3.5,quick:0},
+  {id:'f_sweetpotato',name:'Khoai lang luộc',unit:'100g',cal:90,p:2,c:21,f:0.1,quick:0},
+  {id:'f_yogurt',name:'Sữa chua Hy Lạp không đường',unit:'1 hộp (100g)',cal:59,p:10,c:3.6,f:0.4,quick:0},
+  {id:'f_basa',name:'Cá basa / phi lê cá chín',unit:'100g',cal:125,p:22,c:0,f:4,quick:1},
+  {id:'f_salmon',name:'Cá hồi áp chảo',unit:'100g',cal:208,p:20,c:0,f:13,quick:0},
+  {id:'f_pho',name:'Phở bò tái nạm',unit:'1 tô vừa',cal:460,p:28,c:58,f:12,quick:1},
+  {id:'f_comtam',name:'Cơm tấm sườn',unit:'1 đĩa vừa',cal:650,p:32,c:78,f:22,quick:0},
+  {id:'f_bread',name:'Bánh mì trứng ốp (2 trứng)',unit:'1 ổ',cal:390,p:17,c:44,f:16,quick:0},
+  {id:'f_milk',name:'Sữa tươi không đường',unit:'1 hộp (180ml)',cal:110,p:6,c:9,f:5.5,quick:0},
+  {id:'f_olive',name:'Dầu ô liu',unit:'1 muỗng canh (15ml)',cal:120,p:0,c:0,f:14,quick:0}
+];
+
+/* ---------- IndexedDB (v2, backwards-compatible) ---------- */
+function openDB(){return new Promise(res=>{
+  try{const rq=indexedDB.open('nhat-ky-ta',2);
+  rq.onupgradeneeded=()=>{const d=rq.result;
+    if(!d.objectStoreNames.contains('ex'))d.createObjectStore('ex',{keyPath:'id'});
+    if(!d.objectStoreNames.contains('sets'))d.createObjectStore('sets',{keyPath:'id'});
+    if(!d.objectStoreNames.contains('wt'))d.createObjectStore('wt',{keyPath:'date'});
+    if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'k'});
+    if(!d.objectStoreNames.contains('foods'))d.createObjectStore('foods',{keyPath:'id'});
+    if(!d.objectStoreNames.contains('meals'))d.createObjectStore('meals',{keyPath:'id'});
+  };
+  rq.onsuccess=()=>res(rq.result);rq.onerror=()=>res(null);rq.onblocked=()=>res(null)}catch(e){res(null)}})}
+const rq2p=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function dbAll(st){if(!db||!db.objectStoreNames.contains(st))return[];return rq2p(db.transaction(st).objectStore(st).getAll())}
+async function dbPut(st,o){if(!db||!db.objectStoreNames.contains(st))return;try{await rq2p(db.transaction(st,'readwrite').objectStore(st).put(o))}catch(e){toast('Không lưu được vào bộ nhớ trình duyệt')}}
+async function dbDel(st,k){if(!db||!db.objectStoreNames.contains(st))return;try{await rq2p(db.transaction(st,'readwrite').objectStore(st).delete(k))}catch(e){}}
+async function dbClear(st){if(!db||!db.objectStoreNames.contains(st))return;try{await rq2p(db.transaction(st,'readwrite').objectStore(st).clear())}catch(e){}}
+
+/* ---------- derived data ---------- */
+const exById=id=>S.ex.find(e=>e.id===id);
+const exByKey=k=>S.ex.find(e=>e.key===k);
+const exName=id=>(exById(id)||{name:'(đã xóa)'}).name;
+function setsByDay(){const m={};S.sets.forEach(s=>{(m[dkey(s.ts)]=m[dkey(s.ts)]||[]).push(s)});for(const k in m)m[k].sort((a,b)=>a.ts-b.ts);return m}
+function bwOn(k){const L=S.wt.slice().sort((a,b)=>a.date<b.date?-1:1);if(!L.length)return null;let b=null;for(const w of L){if(w.date<=k)b=w;else break}return (b||L[0]).kg}
+function latestWeight(){const L=S.wt.slice().sort((a,b)=>a.date<b.date?-1:1);return L.length?L[L.length-1].kg:null}
+function daily(exId){const m={};S.sets.filter(s=>s.ex===exId).forEach(s=>{(m[dkey(s.ts)]=m[dkey(s.ts)]||[]).push(s)});
+  return Object.keys(m).sort().map(k=>{const a=m[k].sort((x,y)=>x.ts-y.ts);const adj=a.map(s=>e1r(s.w,s.r,s.rir)).filter(v=>v!=null);
+    return{k,t:dparse(k),sets:a,vol:a.reduce((s,x)=>s+x.w*x.r,0),top:Math.max(...a.map(s=>s.w)),e:Math.max(...a.map(s=>e1(s.w,s.r))),a:adj.length?Math.max(...adj):null}})}
+function streak(){const m=setsByDay();let k=todayK();if(!m[k])k=addDays(k,-1);let n=0;while(m[k]){n++;k=addDays(k,-1)}return n}
+function targetForEx(exId){
+  const e=exById(exId);if(!e)return null;
+  for(const d of S.sched){const it=d.items.find(x=>keyOf(x.name)===e.key);if(it)return{day:d.short+' '+d.title,sets:it.sets,reps:it.reps}}
+  return null;
+}
+function parseRepRange(repStr){
+  const m=String(repStr||'').match(/(\d+)\s*[-–]\s*(\d+)/);
+  if(m)return{min:+m[1],max:+m[2]};
+  const s=String(repStr||'').match(/(\d+)/);
+  return s?{min:+s[1],max:+s[1]}:{min:8,max:12};
+}
+
+/* ---------- Nutrition calculation & Coach engine ---------- */
+function calcNutrition(p){
+  const prof=Object.assign({},DEFAULT_NUTRITION,p||{});
+  const w=Math.max(25,Number(prof.weight)||70);
+  const h=Math.max(120,Number(prof.height)||170);
+  const age=Math.max(14,Number(prof.age)||25);
+  const act=Number(prof.activity)||1.55;
+  const g=GOAL_PRESETS[prof.goal]||GOAL_PRESETS.maintain;
+  const bmr=10*w+6.25*h-5*age+(prof.sex==='f'?-161:5);
+  const tdee=bmr*act;
+  const targetCal=Math.max(1200,Math.round(tdee*(1+g.pct)+(Number(prof.adjKcal)||0)));
+  const proG=Math.round(w*(Number(prof.proRatio)||g.pro));
+  const fatG=Math.round(w*(Number(prof.fatRatio)||g.fat));
+  const carbCal=Math.max(0,targetCal-proG*4-fatG*9);
+  const carbG=Math.round(carbCal/4);
+  const weeklyKg=w*g.rate;
+  const tw=Number(prof.targetWeight)||w;
+  const diffKg=tw-w;
+  let etaTxt='Đang giữ cân';
+  if(prof.goal!=='maintain' && Math.abs(diffKg)>=0.3 && Math.abs(weeklyKg)>=0.05){
+    if((prof.goal==='cut' && diffKg<0)||(prof.goal!=='cut' && diffKg>0)){
+      const wks=Math.round(Math.abs(diffKg)/Math.abs(weeklyKg));
+      etaTxt=`~${wks} tuần (${fmt(w,1)} → ${fmt(tw,1)} kg)`;
+    }else{
+      etaTxt=prof.goal==='cut'?'Cân mục tiêu đang cao hơn hiện tại':'Cân mục tiêu đang thấp hơn hiện tại';
+    }
+  }
+  return{bmr:Math.round(bmr),tdee:Math.round(tdee),targetCal,proG,fatG,carbG,weeklyKg,etaTxt,preset:g,prof};
+}
+function mealsByDay(k){return S.meals.filter(m=>m.date===k).sort((a,b)=>(a.ts||0)-(b.ts||0))}
+function sumMeals(list){return list.reduce((a,m)=>({cal:a.cal+(m.cal||0),p:a.p+(m.p||0),c:a.c+(m.c||0),f:a.f+(m.f||0)}),{cal:0,p:0,c:0,f:0})}
+function coachAdvice(){
+  const calc=calcNutrition(S.nut);
+  const g=calc.prof.goal;
+  const L=S.wt.slice().sort((a,b)=>a.date<b.date?-1:1);
+  if(L.length<6)return{tone:'blue',title:'Cần thêm dữ liệu cân nặng để tự chỉnh',body:`Hãy ghi cân nặng đều ít nhất 6–7 ngày để app so sánh trung bình tuần và gợi ý tăng/giảm calo chính xác hơn. Hiện tại bạn có thể bám sát mốc ${fmt(calc.targetCal,0)} kcal/ngày.`,suggestDelta:0};
+  const endK=L[L.length-1].date;
+  const wThis=L.filter(x=>x.date>addDays(endK,-7)&&x.date<=endK);
+  const wPrev=L.filter(x=>x.date>addDays(endK,-14)&&x.date<=addDays(endK,-7));
+  if(wThis.length<2||wPrev.length<2)return{tone:'blue',title:'Đang theo dõi trung bình tuần',body:`Chưa đủ dữ liệu cân nặng của 2 tuần liền nhau (tuần này ${wThis.length} lần, tuần trước ${wPrev.length} lần). Tiếp tục cân cùng giờ mỗi sáng và giữ ${fmt(calc.targetCal,0)} kcal.`,suggestDelta:0};
+  const avgThis=wThis.reduce((s,x)=>s+x.kg,0)/wThis.length;
+  const avgPrev=wPrev.reduce((s,x)=>s+x.kg,0)/wPrev.length;
+  const deltaKg=avgThis-avgPrev;
+  const pctWk=deltaKg/avgPrev*100;
+  const volThis=S.sets.filter(s=>dkey(s.ts)>addDays(todayK(),-7)).reduce((a,s)=>a+s.w*s.r,0);
+  const volPrev=S.sets.filter(s=>{const k=dkey(s.ts);return k>addDays(todayK(),-14)&&k<=addDays(todayK(),-7)}).reduce((a,s)=>a+s.w*s.r,0);
+  const volDrop=volPrev>0 && volThis>0 && volThis < volPrev*0.85;
+
+  if(g==='cut'){
+    if(deltaKg>-0.1)return{tone:'warn',title:'Cutting đang chững — Nên giảm calo nhẹ',body:`Cân TB 7 ngày gần nhất ${fmt(avgThis,2)} kg (${deltaKg>=0?'+':''}${fmt(deltaKg,2)} kg so với tuần trước). Gợi ý giảm 120 kcal/ngày (bớt từ Carb/Fat, giữ nguyên Đạm ${calc.proG}g).`,suggestDelta:-120};
+    if(pctWk<-1.0||volDrop)return{tone:'warn',title:'Giảm quá nhanh / Volume tụt — Nên tăng lại calo',body:`Cân TB thay đổi ${fmt(deltaKg,2)} kg (${fmt(pctWk,2)}%/tuần)${volDrop?' và khối lượng tạ tuần giảm hơn 15%':''}. Gợi ý cộng thêm +150 kcal để giữ cơ bắp và sức đẩy.`,suggestDelta:150};
+    return{tone:'ok',title:'Cutting đúng tiến độ đẹp',body:`Cân TB 7 ngày ${fmt(avgThis,2)} kg (${fmt(deltaKg,2)} kg so với tuần trước, ${fmt(pctWk,2)}%/tuần). Giữ nguyên ${fmt(calc.targetCal,0)} kcal và duy trì mức tạ.`,suggestDelta:0};
+  }
+  if(g==='lean_gain'||g==='bulk'){
+    const maxPct=g==='lean_gain'?0.55:0.9;
+    if(deltaKg<0.05)return{tone:'warn',title:'Cân chưa nhích — Nên tăng calo',body:`Cân TB 7 ngày ${fmt(avgThis,2)} kg (${deltaKg>=0?'+':''}${fmt(deltaKg,2)} kg so với tuần trước). Gợi ý tăng +150 kcal/ngày (ưu tiên Carb quanh buổi tập) để đẩy tăng tiến tạ.`,suggestDelta:150};
+    if(pctWk>maxPct)return{tone:'warn',title:'Tăng nhanh hơn mục tiêu — Nên hãm nhẹ',body:`Cân TB tăng +${fmt(deltaKg,2)} kg (+${fmt(pctWk,2)}%/tuần). Để hạn chế tích mỡ thừa, gợi ý giảm nhẹ -120 kcal/ngày.`,suggestDelta:-120};
+    return{tone:'ok',title:`${calc.preset.label} đúng tiến độ`,body:`Cân TB 7 ngày ${fmt(avgThis,2)} kg (+${fmt(deltaKg,2)} kg, +${fmt(pctWk,2)}%/tuần). Tiếp tục bám ${fmt(calc.targetCal,0)} kcal và tập tăng tiến RIR.`,suggestDelta:0};
+  }
+  if(Math.abs(deltaKg)>0.45){
+    const sg=deltaKg>0?-100:100;
+    return{tone:'warn',title:'Cân nặng đang lệch khỏi mốc Maintain',body:`Cân TB 7 ngày ${fmt(avgThis,2)} kg (${deltaKg>=0?'+':''}${fmt(deltaKg,2)} kg so với tuần trước). Gợi ý chỉnh ${sg>0?'+':''}${sg} kcal/ngày để ổn định lại cân.`,suggestDelta:sg};
+  }
+  return{tone:'ok',title:'Đang giữ cân rất ổn định',body:`Cân TB 7 ngày ${fmt(avgThis,2)} kg (${deltaKg>=0?'+':''}${fmt(deltaKg,2)} kg so với tuần trước). Tiếp tục duy trì ${fmt(calc.targetCal,0)} kcal/ngày.`,suggestDelta:0};
+}
+
+/* ---------- SVG line chart ---------- */
+function niceStep(r,n){const raw=r/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function lineChart(el,series,o={}){
+  const W=Math.max(260,el.clientWidth||600),H=o.h||250,m={l:44,r:o.pr||18,t:14,b:26};
+  const all=series.flatMap(s=>s.pts);
+  if(!all.length){el.innerHTML='<div class="empty">Chưa có dữ liệu để vẽ biểu đồ.</div>';return}
+  let x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0]));if(x1-x0<6*DAY){const c=(x0+x1)/2;x0=c-3*DAY;x1=c+3*DAY}
+  let y0=Math.min(...all.map(p=>p[1])),y1=Math.max(...all.map(p=>p[1]));const pd=(y1-y0)*.12||Math.max(1,y1*.05);y0-=pd;y1+=pd;
+  const st=niceStep(y1-y0,4);y0=Math.floor(y0/st)*st;y1=Math.ceil(y1/st)*st;
+  const X=t=>m.l+(t-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  let g='';
+  for(let v=y0;v<=y1+1e-9;v+=st){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill="var(--mut)" font-size="11">${fmt(v,st>=1?0:st>=0.1?1:2)}</text>`}
+  const nx=W<420?3:5;for(let i=0;i<=nx;i++){const t=x0+(x1-x0)*i/nx;const k=dkey(t);g+=`<text x="${X(t)}" y="${H-6}" text-anchor="${i==0?'start':i==nx?'end':'middle'}" fill="var(--mut)" font-size="11">${fshort(k)}</text>`}
+  series.forEach((s,i)=>{if(!s.pts.length)return;const d=s.pts.map((p,j)=>(j?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+    if(s.area&&s.pts.length>1)g+=`<path d="${d}L${X(s.pts[s.pts.length-1][0])} ${H-m.b}L${X(s.pts[0][0])} ${H-m.b}Z" fill="${s.color}" opacity=".12"/>`;
+    g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w||2.5}" ${s.dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(!s.nodots)s.pts.forEach(p=>{const k=dkey(p[0]);const extra=p[2]?` (${p[2]})`:'';g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${s.pts.length>60?0:3.2}" fill="${s.color}"><title>${fday(k)}${extra}: ${fmt(p[1],o.dec??1)} ${o.unit||''}</title></circle>`});
+    const L=s.pts[s.pts.length-1];if(i===0){const lx=X(L[0]),ly=Y(L[1]);const txt=fmt(L[1],o.dec??1)+(o.unit?' '+o.unit:'');const tw=txt.length*7+14;const bx=Math.min(Math.max(lx-tw/2,m.l),W-m.r-tw);
+      g+=`<circle cx="${lx}" cy="${ly}" r="6" fill="var(--bg)" stroke="${s.color}" stroke-width="3"/><rect x="${bx}" y="${ly-34}" width="${tw}" height="22" rx="6" fill="${s.color}"/><text x="${bx+tw/2}" y="${ly-19}" text-anchor="middle" fill="#11160a" font-size="12" font-weight="700">${txt}</text>`}});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(o.label||'Biểu đồ')}">${g}</svg>`}
+
+/* ---------- exercises, schedule & seed ---------- */
+function mkEx(name){
+  const n=nameNorm(name),k=keyOf(n);
+  let e=S.ex.find(x=>x.key===k);
+  if(e)return[e,false];
+  e={id:'ex_'+uid(),name:n,key:k};
+  S.ex.push(e);dbPut('ex',e);
+  return[e,true];
+}
+async function ensurePresetExercises(){
+  for(const d of S.sched){
+    for(const it of d.items){
+      const k=keyOf(it.name);
+      if(!S.ex.some(e=>e.key===k)){
+        const e={id:'ex_'+k+'_'+uid().slice(-3),name:nameNorm(it.name),key:k};
+        S.ex.push(e);
+        await dbPut('ex',e);
+      }
+    }
+  }
+}
+async function ensurePresetFoods(){
+  for(const f of DEFAULT_FOODS){
+    if(!S.foods.some(x=>x.id===f.id)){
+      S.foods.push(Object.assign({},f));
+      await dbPut('foods',f);
+    }
+  }
+}
+async function seed(){
+  await ensurePresetExercises();
+  await ensurePresetFoods();
+  let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  const plan=[
+    [0,['Incline Smith Press (15°-30°)','Chest-Supported T-Bar Row','Cable Lateral Raise'],[60,55,10]],
+    [1,['Squat','Leg Press','Hip Thrust','Seated Leg Curl'],[80,140,100,45]],
+    [2,['Weighted Pull-up','Seated Cable Row','Reverse Pec Deck (Máy)'],[10,55,40]],
+    [4,['Flat Machine Chest Press','Machine Lateral Raise','Pec Deck Fly'],[65,30,50]],
+    [5,['Chest-Supported T-Bar Row','Incline DB Curl','Cable Face Pull'],[57.5,14,25]],
+    [6,['Lying Leg Curl','Hack Squat','Leg Press (Bàn chân thấp)'],[40,95,130]]
+  ];
+  const start=monday(addDays(todayK(),-56));
+  for(let w=0;w<9;w++)plan.forEach(([off,names,base])=>{
+    const day=addDays(start,w*7+off);if(day>=todayK())return;
+    let t=dparse(day)+(17+Math.floor(rnd()*2))*3.6e6+Math.floor(rnd()*30)*6e4;
+    names.forEach((n,i)=>{
+      const ex=exByKey(keyOf(n));if(!ex)return;
+      const step=n.includes('Lateral')||n.includes('Curl')?.5:1.25;
+      const wt=Math.round((base[i]+w*step)/1.25)*1.25;
+      for(let s=0;s<3;s++){
+        const reps=10-s+(rnd()<.35?1:0);
+        const rir=rnd()<.15?null:Math.max(0,2-s+(rnd()<.3?1:0));
+        const o={id:'s_'+uid(),ex:ex.id,ts:t,w:wt,r:reps,rir,demo:1};
+        S.sets.push(o);dbPut('sets',o);t+=3*6e4;
+      }
+      t+=4*6e4;
+    });
+  });
+  for(let i=56;i>=1;i--){
+    const k=addDays(todayK(),-i);
+    const mins=Math.floor(rnd()*30);
+    const o={date:k,kg:Math.round((74.2+(56-i)*.015+(rnd()-.5)*.6)*10)/10,ts:dparse(k)+7*3.6e6+mins*6e4,demo:1};
+    S.wt.push(o);dbPut('wt',o);
+  }
+  const lw=latestWeight();
+  if(lw)S.nut=Object.assign({},DEFAULT_NUTRITION,{weight:lw,targetWeight:Math.round((lw+3.5)*2)/2});
+  await dbPut('meta',{k:'nutrition',v:S.nut});
+  await dbPut('meta',{k:'seeded',v:1});
+}
+
+/* ---------- LOG & SCHEDULE view ---------- */
+let cur=null,rows=[],wStep=2.5,rStep=1,listIdx=0,selDow=new Date().getDay(),curTarget=null,logDateK=todayK();
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+
+function sessionTimestamp(k){
+  const now=new Date();
+  if(k===todayK())return now.getTime();
+  const[y,m,d]=k.split('-').map(Number);
+  return new Date(y,m-1,d,now.getHours(),now.getMinutes(),now.getSeconds()).getTime();
+}
+
+function syncLogDateUI(){
+  if(!logDateK)logDateK=todayK();
+  const inp=$('#logDate');if(inp)inp.value=logDateK;
+  const txt=$('#logDateText');if(txt)txt.textContent=fday(logDateK)+(logDateK===todayK()?' (Hôm nay)':'');
+}
+
+function lastSessionFor(exId,beforeK){
+  const m={};S.sets.filter(s=>s.ex===exId).forEach(s=>{(m[dkey(s.ts)]=m[dkey(s.ts)]||[]).push(s)});
+  const ks=Object.keys(m).sort(),refK=beforeK||todayK();
+  const k=ks.filter(x=>x<refK).pop()||ks.pop();
+  return k?{k,sets:m[k].sort((x,y)=>x.ts-y.ts)}:null;
+}
+
+function pickRows(exId,target){
+  const prev=lastSessionFor(exId,logDateK);
+  const count=target&&target.sets?target.sets:(prev?prev.sets.length:3);
+  const repRange=target?parseRepRange(target.reps):{min:8,max:12};
+  if(!prev){
+    $('#prevNote').textContent=`Chưa có lịch sử cho bài này. Đã tạo sẵn ${count} hiệp mục tiêu (${target?target.reps+' rep':'8-12 rep'}).`;
+    return Array.from({length:count},()=>({w:20,r:repRange.min,rir:2}));
+  }
+  const a=prev.sets;
+  $('#prevNote').textContent=`Buổi gần nhất (${fday(prev.k)}): ${a.map(s=>fmt(s.w)+'kg×'+s.r+(s.rir!=null?' @RIR '+fmt(s.rir,1):'')).join(' · ')}`;
+  return Array.from({length:count},(_,idx)=>{
+    const ref=a[Math.min(idx,a.length-1)];
+    return{w:ref.w,r:ref.r,rir:ref.rir};
+  });
+}
+
+function selectEx(id,target){
+  cur=id;curTarget=target||targetForEx(id);
+  const e=exById(id);$('#exIn').value=e.name;$('#exList').hidden=true;
+  $('#targetBadge').textContent=curTarget?`Mục tiêu: ${curTarget.sets} × ${curTarget.reps} rep`:'Bài tập tự do';
+  rows=pickRows(id,curTarget);
+  renderRows();
+  renderSchedule();
+}
+
+function dateForDowInCurrentWeek(dow){
+  const mon=monday(todayK());
+  const offset=(dow+6)%7;
+  return addDays(mon,offset);
+}
+
+function renderSchedule(){
+  const todayDow=new Date().getDay();
+  $('#dayTabs').innerHTML=S.sched.map(d=>{
+    const active=d.dow===selDow,isTd=d.dow===todayDow;
+    const wkDate=dateForDowInCurrentWeek(d.dow);
+    return `<button class="daypill${active?' active':''}${isTd?' istoday':''}" data-dow="${d.dow}"><b>${esc(d.short)} · ${fshort(wkDate)}</b><small>${esc(d.title)}${d.items.length?' ('+d.items.length+' bài)':''}${isTd?' · Nay':''}</small></button>`;
+  }).join('');
+  const dayObj=S.sched.find(d=>d.dow===selDow)||S.sched[0];
+  const wkDate=dateForDowInCurrentWeek(dayObj.dow);
+  $('#schedDayInfo').textContent=`${fday(wkDate)} · ${dayObj.note||''}`;
+  $('#slotDayLbl').textContent=`(${dayObj.short}: ${dayObj.title})`;
+  $('#volChips').innerHTML=(dayObj.muscles||[]).map(m=>`<span class="tag blue">${esc(m)}</span>`).join('');
+  const activeDaySets=setsByDay()[logDateK]||[];
+  if(!dayObj.items.length){
+    $('#schedList').innerHTML=`<div class="empty">${fday(wkDate)} là lịch nghỉ (<b>${esc(dayObj.title)}</b>). Bạn vẫn có thể thêm bài mới bên dưới hoặc gõ tên bài tập bất kỳ ở khung bên trái.</div>`;
+    return;
+  }
+  $('#schedList').innerHTML=dayObj.items.map((it,idx)=>{
+    const ex=exByKey(keyOf(it.name));
+    const isSel=ex&&cur===ex.id;
+    const doneDay=ex?activeDaySets.filter(s=>s.ex===ex.id):[];
+    const prev=ex?lastSessionFor(ex.id,logDateK):null;
+    const prevTxt=prev?`Buổi trước (${fdayShort(prev.k)}): ${prev.sets.map(s=>fmt(s.w)+'×'+s.r+(s.rir!=null?'@'+fmt(s.rir,1):'')).join(', ')}`:'Chưa có dữ liệu tạ';
+    return `<div class="sched-item${isSel?' selected':''}${doneDay.length?' done-today':''}" data-sidx="${idx}" tabindex="0" role="button">
+      <div class="sched-idx">${idx+1}</div>
+      <div class="sched-main">
+        <b>${esc(it.name)}</b>
+        <div class="sched-meta">
+          <span class="tag">${it.sets} × ${esc(it.reps)} rep</span>
+          ${doneDay.length?`<span class="tag" style="background:rgba(184,230,28,.22)">✓ ${fshort(logDateK)}: ${doneDay.length}/${it.sets} hiệp</span>`:''}
+          <span>${esc(prevTxt)}</span>
+        </div>
+      </div>
+      <div class="sched-right">
+        <button class="btn xs pri" data-sidx="${idx}">Ghi bài</button>
+        <button class="btn xs" data-sdel="${idx}" title="Xóa khỏi lịch ngày này" aria-label="Xóa bài khỏi lịch">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderList(){
+  const q=$('#exIn').value.trim(),qk=keyOf(q),L=$('#exList');
+  const m=S.ex.filter(e=>!qk||e.key.includes(qk)).sort((a,b)=>a.name.localeCompare(b.name));
+  const exact=S.ex.some(e=>e.key===qk);let h='';
+  if(q&&!exact)h+=`<button class="add" data-new="1">+ Thêm bài mới: "${esc(nameNorm(q))}"</button>`;
+  h+=m.map(e=>`<button data-id="${e.id}">${esc(e.name)}</button>`).join('');
+  L.innerHTML=h||'<div class="empty">Gõ tên để thêm bài mới</div>';L.hidden=false;listIdx=0;hl();
+}
+function hl(){$$('#exList button').forEach((b,i)=>b.classList.toggle('on',i===listIdx))}
+function rowHTML(r,i){
+  const f=(c,lab,val,ph)=>`<div><span class="lab">${lab}</span><div class="step"><button data-b="${c}" data-d="-1" data-i="${i}" aria-label="Giảm ${lab}" ${r.saved?'disabled':''}>−</button><input id="r${c}${i}" data-c="${c}" data-i="${i}" inputmode="decimal" value="${val==null?'':fmt(val)}" placeholder="${ph||''}" aria-label="${lab}" ${r.saved?'disabled':''}><button data-b="${c}" data-d="1" data-i="${i}" aria-label="Tăng ${lab}" ${r.saved?'disabled':''}>+</button></div></div>`;
+  return `<div class="setrow${r.saved?' done':''}"><div class="n">${i+1}</div>${f('w','Tạ (kg)',r.w)}${f('r','Rep',r.r)}${f('i','RIR',r.rir,'—')}<div class="acts">${r.saved?`<span class="tag">✓ ${ftime(r.ts)}</span>`:`<button class="btn sm pri" data-save="${i}">Lưu</button><button class="btn sm" data-rm="${i}" aria-label="Bỏ hiệp ${i+1}">✕</button>`}</div></div>`;
+}
+function renderRows(){
+  const R=$('#rows');
+  R.innerHTML=cur?rows.map(rowHTML).join(''):'<div class="empty">Bấm vào một bài trong lịch phía trên hoặc gõ tên bài mới để bắt đầu ghi tạ, rep và RIR.</div>';
+  $('#addRow').disabled=$('#saveAll').disabled=!cur;
+}
+function bump(i,c,d){
+  const r=rows[i];if(!r||r.saved)return;
+  if(c==='w')r.w=Math.max(0,Math.round(((r.w||0)+d*wStep)*100)/100);
+  else if(c==='r')r.r=Math.max(0,Math.round(((r.r||0)+d)*10)/10);
+  else{if(r.rir==null){if(d>0)r.rir=rStep;else r.rir=0}else{const n=Math.round((r.rir+d*rStep)*10)/10;r.rir=n<0?null:n}}
+  const el=$('#r'+c+i);el.value=c==='w'?fmt(r.w):c==='r'?fmt(r.r):(r.rir==null?'':fmt(r.rir));
+}
+async function saveRow(i,off){
+  const r=rows[i];if(r.saved||!cur)return false;
+  if(!(r.w>0)||!(r.r>0)){toast('Nhập mức tạ và số rep lớn hơn 0');return false}
+  const o={id:'s_'+uid(),ex:cur,ts:sessionTimestamp(logDateK)+(off||0),w:r.w,r:r.r,rir:r.rir==null?null:r.rir};
+  S.sets.push(o);await dbPut('sets',o);r.saved=true;r.ts=o.ts;return true;
+}
+function renderToday(){
+  const k=logDateK||todayK(),a=(setsByDay()[k]||[]);
+  const ttl=$('#todayCardTtl');
+  if(ttl)ttl.innerHTML=`${k===todayK()?'Đã ghi hôm nay':'Đã ghi ngày'} (${fday(k)}) <small id="todaySum"></small>`;
+  $('#todaySum').textContent=a.length?a.length+' hiệp · '+fmt(a.reduce((s,x)=>s+x.w*x.r,0)/1000,2)+' tấn':'';
+  if(!a.length){$('#todayLog').innerHTML=`<div class="empty">Chưa có hiệp nào được lưu cho ${fday(k)}.</div>`;return}
+  const g={};a.forEach(s=>(g[s.ex]=g[s.ex]||[]).push(s));
+  $('#todayLog').innerHTML=Object.entries(g).map(([id,L])=>`<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)"><b>${esc(exName(id))}</b><div style="margin-top:4px">${L.map((s,idx)=>`<span class="set-pill">H${idx+1}: <b>${fmt(s.w)}kg × ${fmt(s.r,0)}</b>${s.rir!=null?` <span>@RIR ${fmt(s.rir,1)}</span>`:''}</span>`).join('')}</div></div>`).join('');
+}
+function initLog(){
+  syncLogDateUI();
+  $('#logDate').onchange=()=>{const v=$('#logDate').value;if(!v)return;logDateK=v;selDow=new Date(dparse(v)).getDay();syncLogDateUI();if(cur)rows=pickRows(cur,curTarget);renderSchedule();renderRows();renderToday()};
+  $('#logTodayBtn').onclick=()=>{logDateK=todayK();selDow=new Date().getDay();syncLogDateUI();if(cur)rows=pickRows(cur,curTarget);renderSchedule();renderRows();renderToday()};
+  $('#dayTabs').onclick=e=>{const b=e.target.closest('[data-dow]');if(!b)return;selDow=+b.dataset.dow;logDateK=dateForDowInCurrentWeek(selDow);syncLogDateUI();if(cur)rows=pickRows(cur,curTarget);renderSchedule();renderRows();renderToday()};
+  $('#schedList').onclick=async e=>{
+    const del=e.target.closest('[data-sdel]');
+    if(del){e.stopPropagation();const dayObj=S.sched.find(d=>d.dow===selDow);const removed=dayObj.items.splice(+del.dataset.sdel,1)[0];await dbPut('meta',{k:'schedule',v:S.sched});toast('Đã bỏ "'+removed.name+'" khỏi '+dayObj.short);renderSchedule();return}
+    const item=e.target.closest('[data-sidx]');
+    if(item){const dayObj=S.sched.find(d=>d.dow===selDow);const it=dayObj.items[+item.dataset.sidx];if(!it)return;const[ex]=mkEx(it.name);selectEx(ex.id,{day:dayObj.short+' '+dayObj.title,sets:it.sets,reps:it.reps});$('#exIn').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  };
+  $('#slotAddBtn').onclick=async()=>{
+    const raw=$('#slotName').value.trim();if(!raw){toast('Hãy gõ tên bài tập mới');$('#slotName').focus();return}
+    const sets=Math.max(1,Math.min(15,parseInt($('#slotSets').value,10)||3));
+    const reps=$('#slotReps').value.trim()||'8-12';
+    const name=nameNorm(raw);
+    const dayObj=S.sched.find(d=>d.dow===selDow);
+    dayObj.items.push({name,sets,reps});
+    const[ex]=mkEx(name);
+    await dbPut('meta',{k:'schedule',v:S.sched});
+    $('#slotName').value='';
+    toast(`Đã thêm "${name}" (${sets}×${reps}) vào ${dayObj.short}`);
+    selectEx(ex.id,{day:dayObj.short+' '+dayObj.title,sets,reps});
+  };
+  $('#slotName').addEventListener('keydown',e=>{if(e.key==='Enter'){$('#slotAddBtn').click();e.preventDefault()}});
+  const inp=$('#exIn');
+  inp.addEventListener('input',renderList);inp.addEventListener('focus',()=>{inp.select();renderList()});
+  inp.addEventListener('keydown',e=>{const bs=$$('#exList button');if(e.key==='ArrowDown'){listIdx=Math.min(bs.length-1,listIdx+1);hl();e.preventDefault()}else if(e.key==='ArrowUp'){listIdx=Math.max(0,listIdx-1);hl();e.preventDefault()}else if(e.key==='Enter'){if(bs[listIdx])bs[listIdx].click();e.preventDefault()}else if(e.key==='Escape')$('#exList').hidden=true});
+  $('#exList').addEventListener('mousedown',e=>e.preventDefault());
+  $('#exList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.new){const[x]=mkEx(inp.value);toast('Đã thêm bài mới "'+x.name+'"');selectEx(x.id)}else selectEx(b.dataset.id)});
+  inp.addEventListener('blur',()=>setTimeout(()=>{$('#exList').hidden=true;if(cur)inp.value=exName(cur)},120));
+  $('#wStep').onclick=e=>{const b=e.target.closest('button');if(!b)return;wStep=+b.dataset.v;$$('#wStep button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('#rStep').onclick=e=>{const b=e.target.closest('button');if(!b)return;rStep=+b.dataset.v;$$('#rStep button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('#rows').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.b)bump(+b.dataset.i,b.dataset.b,+b.dataset.d);
+    else if(b.dataset.save!=null){if(await saveRow(+b.dataset.save)){renderRows();renderToday();renderSchedule();toast('Đã lưu hiệp '+(+b.dataset.save+1)+' ('+fdayShort(logDateK)+')')}}
+    else if(b.dataset.rm!=null){rows.splice(+b.dataset.rm,1);renderRows()}});
+  $('#rows').addEventListener('input',e=>{const t=e.target;if(!t.dataset.c)return;const r=rows[+t.dataset.i],v=num(t.value);if(t.dataset.c==='w')r.w=v;else if(t.dataset.c==='r')r.r=v;else r.rir=v});
+  $('#addRow').onclick=()=>{const l=rows[rows.length-1]||{w:20,r:10,rir:2};rows.push({w:l.w,r:l.r,rir:l.rir});renderRows()};
+  $('#saveAll').onclick=async()=>{let n=0;for(let i=0;i<rows.length;i++)if(await saveRow(i,n*1000))n++;renderRows();renderToday();renderSchedule();if(n)toast('Đã lưu '+n+' hiệp cho '+fday(logDateK))}
+}
+
+/* ---------- NUTRITION view ---------- */
+let mealDateK=todayK(),selFoodId=null,foodListIdx=0;
+function syncMealDateUI(){
+  if(!mealDateK)mealDateK=todayK();
+  const inp=$('#mealDate');if(inp)inp.value=mealDateK;
+  const txt=$('#mealDateText');if(txt)txt.textContent=fday(mealDateK)+(mealDateK===todayK()?' (Hôm nay)':'');
+  const sub=$('#mealDateSub');if(sub)sub.textContent=fdayShort(mealDateK);
+}
+function macroBarsHTML(eaten,calc){
+  const remCal=calc.targetCal-eaten.cal;
+  const pctBar=(v,t)=>Math.min(100,Math.max(0,t>0?v/t*100:0));
+  const row=(cls,label,val,tgt)=>`<div class="mbar-wrap">
+    <div class="mbar-top"><span>${label}</span><span><b>${fmt(val,0)}</b> / ${fmt(tgt,0)} g</span></div>
+    <div class="mbar ${cls}${val>tgt*1.05?' over':''}"><i style="width:${pctBar(val,tgt)}%"></i></div>
+  </div>`;
+  return `<div class="cal-hero">
+      <div class="big${remCal<0?' over':''}">${fmt(Math.abs(remCal),0)}<span>kcal ${remCal>=0?'còn lại':'vượt mục tiêu'}</span></div>
+      <div class="mut" style="font-size:13px">Đã ăn <b>${fmt(eaten.cal,0)}</b> / <b>${fmt(calc.targetCal,0)}</b> kcal</div>
+    </div>
+    <div class="mbar${eaten.cal>calc.targetCal*1.03?' over':''}" style="height:12px;margin-bottom:14px"><i style="width:${pctBar(eaten.cal,calc.targetCal)}%"></i></div>
+    ${row('pro','Đạm (Protein)',eaten.p,calc.proG)}
+    ${row('carb','Tinh bột (Carb)',eaten.c,calc.carbG)}
+    ${row('fat','Chất béo (Fat)',eaten.f,calc.fatG)}`;
+}
+function syncProfileInputs(prof){
+  $('#pSex').value=prof.sex||'m';
+  $('#pAge').value=prof.age||25;
+  $('#pHeight').value=prof.height||172;
+  $('#pWeight').value=fmt(prof.weight||70,1);
+  $('#pTargetWt').value=fmt(prof.targetWeight||prof.weight||70,1);
+  $('#pAct').value=String(prof.activity||1.65);
+  $('#pAdj').value=prof.adjKcal||0;
+  $('#pProRatio').value=fmt(prof.proRatio||(GOAL_PRESETS[prof.goal]||GOAL_PRESETS.maintain).pro,2);
+  $('#pFatRatio').value=fmt(prof.fatRatio||(GOAL_PRESETS[prof.goal]||GOAL_PRESETS.maintain).fat,2);
+  $$('#goalGrid .goal-card').forEach(b=>b.classList.toggle('active',b.dataset.goal===prof.goal));
+}
+function renderFoodPreview(){
+  const f=S.foods.find(x=>x.id===selFoodId);
+  const q=Math.max(0.1,num($('#foodQty').value)||1);
+  const el=$('#foodPreview');
+  if(!f){el.textContent='Chọn một món phía trên để xem trước calo & macro.';return}
+  el.innerHTML=`<b>${esc(f.name)}</b> × ${fmt(q,2)} (${esc(f.unit)}): <span class="up">${fmt(f.cal*q,0)} kcal</span> · Đạm <b>${fmt(f.p*q,1)}g</b> · Carb <b>${fmt(f.c*q,1)}g</b> · Fat <b>${fmt(f.f*q,1)}g</b>`;
+}
+function renderFoodList(){
+  const q=$('#foodSearch').value.trim(),qk=keyOf(q),L=$('#foodList');
+  const m=S.foods.filter(f=>!qk||keyOf(f.name).includes(qk)).slice(0,25);
+  L.innerHTML=m.map(f=>`<button data-fid="${f.id}"><b>${esc(f.name)}</b> <small class="mut">(${esc(f.unit)}) — ${f.cal} kcal · P${f.p}/C${f.c}/F${f.f}</small></button>`).join('')||'<div class="empty">Không thấy món này. Tạo món mới ở khung bên phải.</div>';
+  L.hidden=false;foodListIdx=0;
+  $$('#foodList button').forEach((b,i)=>b.classList.toggle('on',i===0));
+}
+function comboTotals(cb){
+  return (cb.items||[]).reduce((a,it)=>{
+    const f=it.foodId?S.foods.find(x=>x.id===it.foodId):it;
+    if(!f)return a;
+    const q=+it.qty||1;
+    return{cal:a.cal+(+f.cal||0)*q,p:a.p+(+f.p||0)*q,c:a.c+(+f.c||0)*q,f:a.f+(+f.f||0)*q};
+  },{cal:0,p:0,c:0,f:0});
+}
+function renderCombos(){
+  const el=$('#comboGrid');if(!el)return;
+  if(!S.combos.length){el.innerHTML='<div class="empty" style="padding:8px">Chưa có combo nào.</div>';return}
+  el.innerHTML=S.combos.map(cb=>{
+    const t=comboTotals(cb);
+    return `<div class="combo-card">
+      <div><b>${esc(cb.name)}</b><small>${fmt(t.cal,0)} kcal · P ${fmt(t.p,0)}g · C ${fmt(t.c,0)}g · F ${fmt(t.f,0)}g</small></div>
+      <div class="row" style="justify-content:space-between;gap:6px">
+        <button class="btn xs pri" type="button" data-cblog="${cb.id}">+ Log ${esc(cb.meal||'bữa')}</button>
+        <button class="btn xs" type="button" data-cbdel="${cb.id}" aria-label="Xóa combo">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderNutrition(){
+  syncMealDateUI();
+  const calc=calcNutrition(S.nut);
+  const advice=coachAdvice();
+  const sgBtn=advice.suggestDelta?`<button class="btn sm pri" id="applyCoachBtn" data-delta="${advice.suggestDelta}">Áp dụng ${advice.suggestDelta>0?'+':''}${advice.suggestDelta} kcal</button>`:'';
+  $('#coachBanner').innerHTML=`<div class="coach-box ${advice.tone==='warn'?'warn':advice.tone==='blue'?'blue':''}">
+    <div style="flex:1 1 280px"><h3>${esc(advice.title)}</h3><p>${esc(advice.body)}</p></div>
+    <div>${sgBtn}</div>
+  </div>`;
+  const ab=$('#applyCoachBtn');
+  if(ab)ab.onclick=async()=>{
+    const d=+ab.dataset.delta||0;
+    S.nut=Object.assign({},DEFAULT_NUTRITION,S.nut,{adjKcal:(Number(S.nut?.adjKcal)||0)+d});
+    await dbPut('meta',{k:'nutrition',v:S.nut});
+    toast(`Đã điều chỉnh ${d>0?'+':''}${d} kcal mục tiêu`);
+    renderNutrition();
+  };
+
+  $('#nutTiles').innerHTML=[
+    ['Mục tiêu Calo',fmt(calc.targetCal,0),'kcal',`${calc.preset.label} · TDEE ${fmt(calc.tdee,0)}`],
+    ['Đạm (Protein)',calc.proG,'g',`${fmt(calc.proG/calc.prof.weight,1)} g/kg`],
+    ['Tinh bột (Carb)',calc.carbG,'g',`${Math.round(calc.carbG*4/calc.targetCal*100)}% tổng calo`],
+    ['Chất béo (Fat)',calc.fatG,'g',`${fmt(calc.fatG/calc.prof.weight,2)} g/kg`]
+  ].map(t=>`<div class="card tile"><div class="lbl">${t[0]}</div><div class="val">${t[1]}<span>${t[2]}</span></div><div class="delta">${t[3]}</div></div>`).join('');
+
+  $('#goalEtaBadge').textContent=calc.etaTxt;
+  $('#bmrNote').textContent=`BMR ${fmt(calc.bmr,0)} kcal · TDEE ${fmt(calc.tdee,0)} kcal · Mục tiêu ~${calc.weeklyKg>=0?'+':''}${fmt(calc.weeklyKg,2)} kg/tuần`;
+  syncProfileInputs(calc.prof);
+
+  const dayMeals=mealsByDay(mealDateK);
+  const eaten=sumMeals(dayMeals);
+  $('#macroProgress').innerHTML=macroBarsHTML(eaten,calc);
+  $('#mealCount').textContent=dayMeals.length?dayMeals.length+' món':'';
+  $('#mealList').innerHTML=dayMeals.length?dayMeals.map(m=>`<div class="food-row">
+    <div>
+      <b><span class="tag mut" style="margin-right:6px;font-size:11px">${esc(m.meal||'Khác')}</span>${esc(m.name)}</b>
+      <small>${fmt(m.qty,2)} × ${esc(m.unit||'phần')} · <span class="up">${fmt(m.cal,0)} kcal</span> · P ${fmt(m.p,1)}g · C ${fmt(m.c,1)}g · F ${fmt(m.f,1)}g</small>
+    </div>
+    <button class="btn xs" data-mdel="${m.id}" aria-label="Xóa món">✕</button>
+  </div>`).join(''):'<div class="empty">Chưa có món ăn nào cho ngày này. Bấm nhanh chip món phía trên hoặc tìm món để ghi.</div>';
+
+  $('#quickChips').innerHTML=S.foods.filter(f=>f.quick).slice(0,8).map(f=>`<button type="button" data-qfood="${f.id}">+ ${esc(f.name)}</button>`).join('');
+  renderCombos();
+  renderFoodPreview();
+}
+function initNutrition(){
+  syncMealDateUI();
+  $('#mealDate').onchange=()=>{const v=$('#mealDate').value;if(!v)return;mealDateK=v;renderNutrition()};
+  $('#mealTodayBtn').onclick=()=>{mealDateK=todayK();renderNutrition()};
+  $('#mealCopyBtn').onclick=async()=>{
+    const yk=addDays(mealDateK,-1);
+    const prev=mealsByDay(yk);
+    if(!prev.length){toast('Không có món ăn nào ở ngày '+fshort(yk));return}
+    for(const m of prev){
+      const o=Object.assign({},m,{id:'m_'+uid(),date:mealDateK,ts:Date.now()});
+      S.meals.push(o);await dbPut('meals',o);
+    }
+    toast(`Đã chép ${prev.length} món từ ${fshort(yk)}`);
+    renderNutrition();
+  };
+  $('#quickChips').onclick=e=>{
+    const b=e.target.closest('[data-qfood]');if(!b)return;
+    const f=S.foods.find(x=>x.id===b.dataset.qfood);if(!f)return;
+    selFoodId=f.id;$('#foodSearch').value=f.name;$('#foodQty').value='1';renderFoodPreview();
+  };
+  const fs=$('#foodSearch');
+  fs.addEventListener('input',renderFoodList);
+  fs.addEventListener('focus',renderFoodList);
+  fs.addEventListener('blur',()=>setTimeout(()=>$('#foodList').hidden=true,130));
+  $('#foodList').addEventListener('mousedown',e=>e.preventDefault());
+  $('#foodList').addEventListener('click',e=>{
+    const b=e.target.closest('[data-fid]');if(!b)return;
+    const f=S.foods.find(x=>x.id===b.dataset.fid);if(!f)return;
+    selFoodId=f.id;fs.value=f.name;$('#foodList').hidden=true;renderFoodPreview();
+  });
+  $('#foodQty').addEventListener('input',renderFoodPreview);
+  $('#foodAddBtn').onclick=async()=>{
+    const f=S.foods.find(x=>x.id===selFoodId);
+    if(!f){toast('Hãy chọn một món ăn trước khi ghi');fs.focus();return}
+    const qty=Math.max(0.05,num($('#foodQty').value)||1);
+    const o={id:'m_'+uid(),date:mealDateK,ts:Date.now(),meal:$('#foodMealType').value,foodId:f.id,name:f.name,unit:f.unit,qty,cal:Math.round(f.cal*qty),p:+(f.p*qty).toFixed(1),c:+(f.c*qty).toFixed(1),f:+(f.f*qty).toFixed(1)};
+    S.meals.push(o);await dbPut('meals',o);
+    toast(`Đã ghi ${f.name} (+${o.cal} kcal)`);
+    fs.value='';selFoodId=null;$('#foodQty').value='1';
+    renderNutrition();
+  };
+  $('#mealList').onclick=async e=>{
+    const b=e.target.closest('[data-mdel]');if(!b)return;
+    S.meals=S.meals.filter(x=>x.id!==b.dataset.mdel);
+    await dbDel('meals',b.dataset.mdel);
+    toast('Đã xóa món');
+    renderNutrition();
+  };
+  $('#goalGrid').onclick=async e=>{
+    const b=e.target.closest('[data-goal]');if(!b)return;
+    const gKey=b.dataset.goal,pr=GOAL_PRESETS[gKey];if(!pr)return;
+    S.nut=Object.assign({},DEFAULT_NUTRITION,S.nut,{goal:gKey,proRatio:pr.pro,fatRatio:pr.fat,adjKcal:0});
+    await dbPut('meta',{k:'nutrition',v:S.nut});
+    toast('Đã chuyển sang mục tiêu: '+pr.label);
+    renderNutrition();
+  };
+  $('#syncWtBtn').onclick=()=>{
+    const lw=latestWeight();if(!lw){toast('Chưa có số đo cân nặng nào');return}
+    $('#pWeight').value=fmt(lw,1);toast('Đã lấy cân nặng mới nhất: '+fmt(lw,1)+' kg');
+  };
+  $('#pSaveBtn').onclick=async()=>{
+    const p={
+      sex:$('#pSex').value,
+      age:Math.max(14,parseInt($('#pAge').value,10)||25),
+      height:Math.max(120,parseInt($('#pHeight').value,10)||172),
+      weight:Math.max(25,num($('#pWeight').value)||70),
+      targetWeight:Math.max(25,num($('#pTargetWt').value)||70),
+      activity:parseFloat($('#pAct').value)||1.65,
+      goal:(S.nut&&S.nut.goal)||'lean_gain',
+      adjKcal:parseInt($('#pAdj').value,10)||0,
+      proRatio:Math.max(0.8,num($('#pProRatio').value)||1.8),
+      fatRatio:Math.max(0.4,num($('#pFatRatio').value)||0.9)
+    };
+    S.nut=p;await dbPut('meta',{k:'nutrition',v:S.nut});
+    toast('Đã cập nhật mục tiêu Calo & Macro');
+    renderNutrition();
+  };
+  $('#comboGrid').onclick=async e=>{
+    const del=e.target.closest('[data-cbdel]');
+    if(del){S.combos=S.combos.filter(x=>x.id!==del.dataset.cbdel);await dbPut('meta',{k:'combos',v:S.combos});toast('Đã xóa combo');renderCombos();return}
+    const lg=e.target.closest('[data-cblog]');
+    if(lg){
+      const cb=S.combos.find(x=>x.id===lg.dataset.cblog);if(!cb)return;
+      let added=0,totCal=0;
+      for(const it of (cb.items||[])){
+        const f=it.foodId?S.foods.find(x=>x.id===it.foodId):it;
+        if(!f)continue;
+        const qty=Math.max(0.05,+it.qty||1);
+        const o={id:'m_'+uid(),date:mealDateK,ts:Date.now()+added,meal:cb.meal||'Trưa',foodId:f.id||null,name:f.name,unit:f.unit||'phần',qty,cal:Math.round((+f.cal||0)*qty),p:+((+f.p||0)*qty).toFixed(1),c:+((+f.c||0)*qty).toFixed(1),f:+((+f.f||0)*qty).toFixed(1)};
+        S.meals.push(o);await dbPut('meals',o);totCal+=o.cal;added++;
+      }
+      if(added){toast(`Đã log combo "${cb.name}" (+${totCal} kcal)`);renderNutrition()}
+    }
+  };
+  $('#comboSaveBtn').onclick=async()=>{
+    const nm=$('#comboNameIn').value.trim();if(!nm){toast('Nhập tên cho combo mới');$('#comboNameIn').focus();return}
+    const filter=$('#comboMealSel').value;
+    const list=mealsByDay(mealDateK).filter(m=>filter==='all'||(m.meal||'')===filter);
+    if(!list.length){toast('Không có món nào để lưu thành combo');return}
+    const items=list.map(m=>m.foodId&&S.foods.some(x=>x.id===m.foodId)?{foodId:m.foodId,qty:m.qty}:{name:m.name,unit:m.unit,cal:m.cal/Math.max(0.05,m.qty),p:m.p/Math.max(0.05,m.qty),c:m.c/Math.max(0.05,m.qty),f:m.f/Math.max(0.05,m.qty),qty:m.qty});
+    S.combos.unshift({id:'cb_'+uid(),name:nameNorm(nm),meal:filter==='all'?'Trưa':filter,items});
+    await dbPut('meta',{k:'combos',v:S.combos});
+    $('#comboNameIn').value='';
+    toast(`Đã lưu combo "${nameNorm(nm)}" (${items.length} món)`);
+    renderCombos();
+  };
+
+  $('#cfAddBtn').onclick=async()=>{
+    const name=$('#cfName').value.trim();if(!name){toast('Nhập tên món mới');$('#cfName').focus();return}
+    const o={id:'f_'+uid(),name:nameNorm(name),unit:$('#cfUnit').value.trim()||'1 phần',cal:Math.max(0,num($('#cfCal').value)||0),p:Math.max(0,num($('#cfP').value)||0),c:Math.max(0,num($('#cfC').value)||0),f:Math.max(0,num($('#cfF').value)||0),quick:1};
+    S.foods.unshift(o);await dbPut('foods',o);
+    selFoodId=o.id;$('#foodSearch').value=o.name;$('#cfName').value='';$('#cfUnit').value='';$('#cfCal').value='';$('#cfP').value='';$('#cfC').value='';$('#cfF').value='';
+    toast('Đã lưu món "'+o.name+'" vào thư viện');
+    renderNutrition();
+  };
+}
+
+/* ---------- HOME ---------- */
+function pct(a,b){if(!b)return'';const p=(a-b)/b*100;return `<span class="${p>=0?'up':'dn'}">${p>=0?'▲':'▼'} ${fmt(Math.abs(p),0)}%</span> so với tuần trước`}
+function heatGrid(el,weeks){const m=setsByDay(),end=addDays(monday(todayK()),6),start=addDays(monday(todayK()),-7*(weeks-1));let h='';
+  for(let k=start;k<=end;k=addDays(k,1)){const n=(m[k]||[]).length;const l=n===0?'':n<=5?'l1':n<=10?'l2':n<=15?'l3':'l4';h+=`<div class="sq ${l}" ${k>todayK()?'style="opacity:.25"':''} title="${fday(k)}: ${n} hiệp"></div>`}
+  el.innerHTML=`<div class="heat">${h}</div><div class="legend"><span>Ít</span><span class="sq l1" style="width:14px;height:14px"></span><span class="sq l2" style="width:14px;height:14px"></span><span class="sq l3" style="width:14px;height:14px"></span><span class="sq l4" style="width:14px;height:14px"></span><span>Nhiều hiệp</span></div>`}
+function sessLine(a){const names=[...new Set(a.map(s=>exName(s.ex)))];return{names,sets:a.length,vol:a.reduce((s,x)=>s+x.w*x.r,0)}}
+function sessList(el,keys,m){el.innerHTML=keys.length?keys.map(k=>{const q=sessLine(m[k]);return `<button class="ses" data-day="${k}"><span><b>${fday(k)}</b><small>${esc(q.names.join(', '))}</small></span><span class="r">${q.sets} hiệp<br>${fmt(q.vol/1000,2)} tấn</span></button>`}).join(''):'<div class="empty">Chưa có buổi tập nào.</div>'}
+function renderHome(){
+  const m=setsByDay(),mon=monday(todayK()),pm=addDays(mon,-7);
+  const wk=(a,b)=>Object.keys(m).filter(k=>k>=a&&k<b).map(k=>m[k]);
+  const tw=wk(mon,addDays(mon,7)),lw=wk(pm,mon);
+  const cnt=L=>L.reduce((s,a)=>s+a.length,0),vol=L=>L.reduce((s,a)=>s+a.reduce((t,x)=>t+x.w*x.r,0),0)/1000;
+  const wts=S.wt.slice().sort((a,b)=>a.date<b.date?-1:1),lw0=wts[wts.length-1],pw=wts.length>1?wts[wts.length-2]:null;
+  $('#tiles').innerHTML=[
+    ['Hiệp tuần này',cnt(tw),'hiệp',pct(cnt(tw),cnt(lw))],
+    ['Buổi tập tuần này',tw.length,'buổi',pct(tw.length,lw.length)],
+    ['Khối lượng tuần',fmt(vol(tw),1),'tấn',pct(vol(tw),vol(lw))],
+    ['Cân nặng gần nhất',lw0?fmt(lw0.kg,1):'—','kg',lw0?`<span class="${!pw||lw0.kg<=pw.kg?'up':'dn'}">${pw?(lw0.kg<=pw.kg?'▼':'▲')+' '+fmt(Math.abs(lw0.kg-pw.kg),1)+' kg · ':''}</span>${fdayShort(lw0.date)}${lw0.ts?' ('+ftime(lw0.ts)+')':''}`:'']
+  ].map(t=>`<div class="card tile"><div class="lbl">${t[0]}</div><div class="val">${t[1]}<span>${t[2]}</span></div><div class="delta">${t[3]||'&nbsp;'}</div></div>`).join('');
+
+  const calc=calcNutrition(S.nut);
+  const tdMeals=sumMeals(mealsByDay(todayK()));
+  const adv=coachAdvice();
+  $('#homeMacroSub').textContent=`${calc.preset.label} · ${fmt(calc.targetCal,0)} kcal · ${calc.etaTxt}`;
+  $('#homeMacroBody').innerHTML=`<div class="grid g2" style="align-items:center">
+    <div>${macroBarsHTML(tdMeals,calc)}</div>
+    <div style="padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg)">
+      <span class="tag ${adv.tone==='warn'?'demo':adv.tone==='blue'?'blue':''}" style="margin-bottom:6px">Gợi ý từ Coach</span>
+      <b style="display:block;font-size:15px;margin-bottom:4px">${esc(adv.title)}</b>
+      <p class="mut" style="margin:0;font-size:13px">${esc(adv.body)}</p>
+    </div>
+  </div>`;
+
+  const tdKey=todayK();
+  const td=S.sched.find(d=>d.dow===new Date().getDay())||S.sched[0];
+  $('#homeSplitSub').textContent=`${fday(tdKey)} · ${td.title} (${td.note})`;
+  if(!td.items.length){
+    $('#homeTodaySplit').innerHTML=`<div class="mut">${fday(tdKey)} là ngày <b>${esc(td.title)}</b> — nghỉ phục hồi. Bạn có thể chuyển sang tab <b>Ghi buổi tập</b> để xem các ngày khác hoặc tập bổ sung.</div>`;
+  }else{
+    $('#homeTodaySplit').innerHTML=`<div class="volchips">${(td.muscles||[]).map(x=>`<span class="tag blue">${esc(x)}</span>`).join('')}</div><div class="row">${td.items.map((it,i)=>`<span class="set-pill">${i+1}. <b>${esc(it.name)}</b> <span>${it.sets}×${esc(it.reps)}</span></span>`).join('')}</div>`;
+  }
+
+  renderMusclePanel();
+  heatGrid($('#heatHome'),20);
+  const rs=wts.filter(w=>w.date>=addDays(todayK(),-90));
+  $('#homeWsub').textContent='90 ngày';lineChart($('#homeW'),[{pts:rs.map(w=>[dparse(w.date),w.kg,w.ts?ftime(w.ts):'']),color:'var(--lime)',area:1,nodots:1}],{h:200,unit:'kg',label:'Cân nặng 90 ngày'});
+  sessList($('#recent'),Object.keys(m).sort().reverse().slice(0,5),m);
+  const rows2=S.ex.map(e=>{const d=daily(e.id);if(!d.length)return null;const l=d[d.length-1];return{e,l,bw:bwOn(l.k)}}).filter(Boolean).sort((a,b)=>b.l.k.localeCompare(a.l.k)).slice(0,6);
+  $('#prs').innerHTML=rows2.length?`<table><tr><th>Bài</th><th class="num">e1RM</th><th class="num">×BW</th></tr>${rows2.map(r=>`<tr><td>${esc(r.e.name)}</td><td class="num">${fmt(r.l.e,1)} kg</td><td class="num">${r.bw?fmt(r.l.e/r.bw,2):'—'}</td></tr>`).join('')}</table>`:'<div class="empty">Ghi vài hiệp để xem sức mạnh theo bài.</div>';
+}
+
+/* ---------- CHART & PROGRESSION TABLE view ---------- */
+let chMode='both';
+function relSeries(id){return daily(id).map(d=>{const b=bwOn(d.k);return b?[d.t,d.e/b]:null}).filter(Boolean)}
+function deltaBadge(curV,prevV,unit='kg',dec=1){
+  if(curV==null||prevV==null)return'';
+  const df=curV-prevV;
+  if(Math.abs(df)<0.05)return `<span class="mut"> (=)</span>`;
+  return ` <span class="${df>0?'up':'dn'}">${df>0?'▲ +':'▼ '}${fmt(df,dec)}${unit?' '+unit:''}</span>`;
+}
+function progressionCue(session,prevSession,target){
+  if(!target)return'<span class="mut">Theo dõi tự do</span>';
+  const rng=parseRepRange(target.reps);
+  const sets=session.sets;
+  const allHitMax=sets.length>=target.sets && sets.every(s=>s.r>=rng.max && (s.rir==null || s.rir<=2));
+  const avgRir=sets.filter(s=>s.rir!=null).reduce((a,b,_,arr)=>a+b.rir/arr.length,0);
+  const hasRir=sets.some(s=>s.rir!=null);
+  if(allHitMax)return`<span class="tag">▲ Đạt trần ${rng.max} rep → Tăng +1,25–2,5 kg</span>`;
+  if(hasRir && avgRir>=3 && sets.every(s=>s.r>=rng.min))return`<span class="tag blue">RIR dư (${fmt(avgRir,1)}) → Tăng rep hoặc +1,25 kg</span>`;
+  if(prevSession && session.e < prevSession.e - 0.5)return`<span class="tag demo">Giảm nhẹ hiệu suất → Giữ tạ, kiểm tra phục hồi</span>`;
+  return`<span class="tag mut">→ Giữ tạ, tăng thêm +1 rep/hiệp</span>`;
+}
+let crossDays=60;
+function renderCrossChart(exId){
+  const el=$('#crossChart'),sumEl=$('#crossSummary');if(!el||!sumEl)return;
+  const startK=addDays(todayK(),-crossDays),startT=dparse(startK),endT=dparse(todayK());
+  const wPts=S.wt.filter(w=>w.date>=startK).sort((a,b)=>a.date<b.date?-1:1).map(w=>[dparse(w.date),w.kg]);
+  const ePts=exId?daily(exId).filter(d=>d.k>=startK).map(d=>[d.t,d.e]):[];
+  const mMap={};
+  S.meals.filter(m=>m.date>=startK).forEach(m=>{mMap[m.date]=(mMap[m.date]||0)+(+m.cal||0)});
+  const cPts=Object.keys(mMap).sort().map(k=>[dparse(k),mMap[k]]);
+
+  const norm=pts=>{
+    if(!pts.length)return[];
+    const vs=pts.map(p=>p[1]),mn=Math.min(...vs),mx=Math.max(...vs),rng=mx-mn;
+    return pts.map(p=>[p[0],rng<0.01?50:10+(p[1]-mn)/rng*80,p[1]]);
+  };
+  const series=[
+    {pts:norm(wPts),color:'var(--lime)',label:'Cân nặng',unit:'kg'},
+    {pts:norm(cPts),color:'var(--amber)',label:'Calo',unit:'kcal'},
+    {pts:norm(ePts),color:'var(--blue)',label:'e1RM',unit:'kg'}
+  ].filter(s=>s.pts.length>0);
+
+  if(!series.length){
+    el.innerHTML='<div class="empty">Chưa có đủ dữ liệu trong khoảng thời gian này.</div>';
+    sumEl.innerHTML='';return;
+  }
+  const W=Math.max(280,el.clientWidth||640),H=250,m={l:38,r:18,t:16,b:26};
+  const X=t=>m.l+(t-startT)/Math.max(DAY,endT-startT)*(W-m.l-m.r);
+  const Y=v=>H-m.b-(v/100)*(H-m.t-m.b);
+  let g='';
+  [10,50,90].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="${v===50?'4 4':''}"/>`});
+  g+=`<text x="${m.l-6}" y="${Y(90)+4}" text-anchor="end" fill="var(--mut)" font-size="10">Cao</text>`;
+  g+=`<text x="${m.l-6}" y="${Y(50)+4}" text-anchor="end" fill="var(--mut)" font-size="10">TB</text>`;
+  g+=`<text x="${m.l-6}" y="${Y(10)+4}" text-anchor="end" fill="var(--mut)" font-size="10">Thấp</text>`;
+  const nx=W<420?3:5;
+  for(let i=0;i<=nx;i++){const t=startT+(endT-startT)*i/nx;g+=`<text x="${X(t)}" y="${H-6}" text-anchor="${i===0?'start':i===nx?'end':'middle'}" fill="var(--mut)" font-size="11">${fshort(dkey(t))}</text>`}
+  series.forEach(ser=>{
+    const d=ser.pts.map((p,j)=>(j?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+    g+=`<path d="${d}" fill="none" stroke="${ser.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    ser.pts.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${ser.pts.length>50?2:3.2}" fill="${ser.color}"><title>${fday(dkey(p[0]))} · ${ser.label}: ${fmt(p[2],ser.unit==='kcal'?0:1)} ${ser.unit}</title></circle>`});
+  });
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Biểu đồ chéo cân nặng, calo và e1RM">${g}</svg>`;
+
+  const wDiff=wPts.length>1?wPts[wPts.length-1][1]-wPts[0][1]:null;
+  const eDiff=ePts.length>1?ePts[ePts.length-1][1]-ePts[0][1]:null;
+  const cAvg=cPts.length?cPts.reduce((a,p)=>a+p[1],0)/cPts.length:null;
+  let diag='Ghi đều cân nặng, bữa ăn và hiệp tập để xem đánh giá tương quan.';
+  if(wDiff!=null && eDiff!=null){
+    if(wDiff<-0.4 && eDiff>=-0.5)diag='Cân nặng đang giảm mà e1RM vẫn giữ/tăng — cắt mỡ rất sạch, giữ cơ tốt.';
+    else if(wDiff<-0.4 && eDiff<-1)diag='Cân nặng giảm kèm e1RM tụt — kiểm tra lại độ sâu thâm hụt calo hoặc lượng đạm.';
+    else if(wDiff>0.4 && eDiff>0.5)diag='Cân nặng tăng kèm sức mạnh tăng rõ — quá trình Gain/Bulk đang đi đúng hướng.';
+    else if(wDiff>0.8 && eDiff<=0.2)diag='Cân tăng nhưng tạ chưa tăng tương xứng — cân nhắc giảm nhẹ calo thừa.';
+    else diag='Cân nặng và sức mạnh đang ổn định quanh mức nền.';
+  }
+  const sub=$('#crossSub');if(sub)sub.textContent=exId?`${crossDays} ngày · e1RM bài ${exName(exId)}`:`${crossDays} ngày`;
+  sumEl.innerHTML=`<div class="cross-summary">
+    <div class="cross-pill" style="border-left:3px solid var(--lime)">Thay đổi cân nặng<b class="${wDiff!=null?(wDiff<=0?'up':'dn'):''}">${wDiff!=null?(wDiff>=0?'+':'')+fmt(wDiff,1)+' kg':'Chưa đủ'}</b></div>
+    <div class="cross-pill" style="border-left:3px solid var(--amber)">Calo TB ngày đã log<b>${cAvg!=null?fmt(cAvg,0)+' kcal':'Chưa log ăn'}</b></div>
+    <div class="cross-pill" style="border-left:3px solid var(--blue)">Thay đổi e1RM<b class="${eDiff!=null?(eDiff>=0?'up':'dn'):''}">${eDiff!=null?(eDiff>=0?'+':'')+fmt(eDiff,1)+' kg':'Chưa đủ'}</b></div>
+  </div><p class="mut" style="margin:8px 0 0;font-size:12.5px">${diag}</p>`;
+}
+
+function renderChart(){
+  const sel=$('#chEx'),old=sel.value||cur;
+  const withData=S.ex.filter(e=>S.sets.some(s=>s.ex===e.id)).sort((a,b)=>a.name.localeCompare(b.name));
+  const noData=S.ex.filter(e=>!S.sets.some(s=>s.ex===e.id)).sort((a,b)=>a.name.localeCompare(b.name));
+  const allEx=[...withData,...noData];
+  sel.innerHTML=(withData.length?`<optgroup label="Đã có dữ liệu tập (${withData.length})">${withData.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>`:'')+
+    (noData.length?`<optgroup label="Bài trong lịch chưa ghi (${noData.length})">${noData.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>`:'');
+  if(!allEx.length){['#chart','#relChart'].forEach(s=>$(s).innerHTML='<div class="empty">Chưa có bài tập nào.</div>');$('#chStats').innerHTML='';$('#chLegend').innerHTML='';$('#progTable').innerHTML='';return}
+  sel.value=allEx.some(e=>e.id===old)?old:allEx[0].id;
+  const exId=sel.value,d=daily(exId),target=targetForEx(exId);
+  $('#progSub').textContent=exName(exId)+(target?` · Lịch: ${target.day} (${target.sets} × ${target.reps} rep)`:'');
+  if(!d.length){['#chart','#relChart'].forEach(s=>$(s).innerHTML='<div class="empty">Bài này chưa có buổi tập nào được ghi. Hãy ghi buổi đầu tiên ở tab Ghi buổi tập.</div>');$('#chStats').innerHTML='';$('#chLegend').innerHTML='';$('#progTable').innerHTML='<div class="empty">Chưa có lịch sử buổi tập cho bài này.</div>'}
+  else{
+    let series,leg;
+    if(chMode==='both'){
+      series=[{pts:d.filter(x=>x.a!=null).map(x=>[x.t,x.a]),color:'var(--blue)',w:2.5},{pts:d.map(x=>[x.t,x.e]),color:'var(--lime)',area:1,w:2.5},{pts:d.map(x=>[x.t,x.top]),color:'var(--amber)',dash:1,w:1.8}];
+      leg=[['var(--blue)','e1RM Có tính RIR = Tạ × (1 + (Rep + RIR)/30)'],['var(--lime)','e1RM Không tính RIR = Tạ × (1 + Rep/30)'],['var(--amber)','Mức tạ cao nhất (Top Set)']];
+    }else if(chMode==='real'){
+      series=[{pts:d.map(x=>[x.t,x.e]),color:'var(--lime)',area:1},{pts:d.map(x=>[x.t,x.top]),color:'var(--amber)'}];
+      leg=[['var(--lime)','e1RM Không tính RIR = Tạ × (1 + Rep/30)'],['var(--amber)','Tạ cao nhất']];
+    }else{
+      series=[{pts:d.filter(x=>x.a!=null).map(x=>[x.t,x.a]),color:'var(--blue)',area:1},{pts:d.map(x=>[x.t,x.e]),color:'var(--mut)',dash:1,w:1.8}];
+      leg=[['var(--blue)','e1RM Có tính RIR = Tạ × (1 + (Rep + RIR)/30)'],['var(--mut)','e1RM Không tính RIR (tham chiếu)']];
+    }
+    lineChart($('#chart'),series,{h:280,unit:'kg',label:'Tiến bộ bài tập'});
+    $('#chLegend').innerHTML=leg.map(l=>`<span><i style="background:${l[0]}"></i>${l[1]}</span>`).join('');
+    const l=d[d.length-1],best=Math.max(...d.map(x=>x.e)),bestRir=Math.max(...d.map(x=>x.a||0)),bw=bwOn(l.k),prev=d.length>1?d[d.length-2]:null;
+    const t=(a,b,c,dl)=>`<div class="card tile"><div class="lbl">${a}</div><div class="val">${b}<span>${c}</span></div><div class="delta">${dl||'&nbsp;'}</div></div>`;
+    $('#chStats').innerHTML=
+      t('e1RM Không tính RIR',fmt(l.e,1),'kg',prev?`<span class="${l.e>=prev.e?'up':'dn'}">${l.e>=prev.e?'▲':'▼'} ${fmt(Math.abs(l.e-prev.e),1)} kg</span> so với buổi trước`:'Kỷ lục: '+fmt(best,1)+' kg')+
+      t('e1RM Có tính RIR',l.a!=null?fmt(l.a,1):'—','kg',l.a!=null&&prev&&prev.a!=null?`<span class="${l.a>=prev.a?'up':'dn'}">${l.a>=prev.a?'▲':'▼'} ${fmt(Math.abs(l.a-prev.a),1)} kg</span> so với buổi trước`:(bestRir?'Kỷ lục RIR: '+fmt(bestRir,1)+' kg':'Chưa nhập RIR'))+
+      t('Tạ cao nhất gần nhất',fmt(l.top,2),'kg',fday(l.k))+
+      t('Sức mạnh tương đối',bw?fmt(l.e/bw,2):'—','× BW',bw?'cân nặng '+fmt(bw,1)+' kg':'Chưa có cân nặng');
+    const rev=d.slice().reverse();
+    $('#progTable').innerHTML=`<table><thead><tr><th>Thứ / Ngày buổi tập</th><th>Chi tiết từng hiệp (Tạ × Rep @ RIR)</th><th class="num">Tạ cao nhất</th><th class="num">Volume</th><th class="num">e1RM (Không RIR)</th><th class="num">e1RM (Có tính RIR)</th><th>Đánh giá &amp; Gợi ý</th></tr></thead><tbody>${rev.map((row,i)=>{
+      const prevRow=rev[i+1]||null;
+      const setsHtml=row.sets.map((s,si)=>`<span class="set-pill">H${si+1}: <b>${fmt(s.w)}×${fmt(s.r,0)}</b>${s.rir!=null?` <span>@${fmt(s.rir,1)}</span>`:' <small class="mut">@—</small>'}</span>`).join('');
+      return `<tr${i===0?' class="hl-row"':''}><td style="white-space:nowrap"><b>${fday(row.k)}</b>${i===0?' <span class="tag">Mới nhất</span>':''}</td><td>${setsHtml}</td><td class="num"><b>${fmt(row.top,2)} kg</b>${deltaBadge(row.top,prevRow?.top,'kg',2)}</td><td class="num">${fmt(row.vol,0)} kg</td><td class="num"><b style="color:var(--lime)">${fmt(row.e,1)} kg</b>${deltaBadge(row.e,prevRow?.e,'kg',1)}</td><td class="num">${row.a!=null?`<b style="color:var(--blue)">${fmt(row.a,1)} kg</b>${deltaBadge(row.a,prevRow?.a,'kg',1)}`:'<span class="mut">—</span>'}</td><td>${progressionCue(row,prevRow,target)}</td></tr>`;
+    }).join('')}</tbody></table>`;
+    lineChart($('#relChart'),[{pts:relSeries(exId),color:'var(--blue)',area:1}],{h:200,dec:2,unit:'×BW',label:'Sức mạnh tương đối'});
+  }
+  const seen=new Set(),schedExercises=[];
+  S.sched.forEach(day=>{day.items.forEach(it=>{const k=keyOf(it.name);if(!seen.has(k)){seen.add(k);schedExercises.push({name:it.name,key:k,day:day.short+' '+day.title,sets:it.sets,reps:it.reps})}})});
+  renderCrossChart(exId);
+  $('#allProgTable').innerHTML=`<table><thead><tr><th>Bài tập</th><th>Lịch</th><th>Buổi gần nhất (Thứ, Ngày · Tạ × Rep @ RIR)</th><th class="num">e1RM (Không RIR)</th><th class="num">e1RM (Có tính RIR)</th></tr></thead><tbody>${schedExercises.map(item=>{
+    const ex=exByKey(item.key),hist=ex?daily(ex.id):[],last=hist[hist.length-1]||null,prev=hist.length>1?hist[hist.length-2]:null;
+    const setsStr=last?last.sets.map(s=>`${fmt(s.w)}×${fmt(s.r,0)}${s.rir!=null?' @'+fmt(s.rir,1):''}`).join(' · '):'<span class="mut">Chưa ghi</span>';
+    return `<tr style="cursor:pointer" data-pickex="${ex?ex.id:''}"><td><b>${esc(item.name)}</b></td><td><span class="tag mut">${esc(item.day)} · ${item.sets}×${esc(item.reps)}</span></td><td>${last?`<small class="mut">${fdayShort(last.k)}:</small> ${setsStr}`:setsStr}</td><td class="num">${last?`<b style="color:var(--lime)">${fmt(last.e,1)} kg</b>${deltaBadge(last.e,prev?.e,'',1)}`:'—'}</td><td class="num">${last&&last.a!=null?`<b style="color:var(--blue)">${fmt(last.a,1)} kg</b>${deltaBadge(last.a,prev?.a,'',1)}`:'—'}</td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+/* ---------- WEIGHT view ---------- */
+function ma7(L){return L.map(w=>{const t=dparse(w.date),a=L.filter(x=>{const u=dparse(x.date);return u<=t&&u>t-7*DAY});return[t,a.reduce((s,x)=>s+x.kg,0)/a.length]})}
+let armed={};
+function twoClick(b,fn){const k=b.dataset.arm;if(armed[k]){clearTimeout(armed[k]);delete armed[k];fn();return}b.textContent='Xóa?';armed[k]=setTimeout(()=>{delete armed[k];b.textContent='✕'},3000)}
+function renderWeight(){
+  syncWeightClock(false);
+  const L=S.wt.slice().sort((a,b)=>a.date<b.date?-1:1);
+  const rg=+$('#wRange').value,vis=rg?L.filter(w=>w.date>=addDays(todayK(),-rg)):L,show=$('#maTog').checked;
+  const ser=[{pts:vis.map(w=>[dparse(w.date),w.kg,w.ts?ftime(w.ts):'']),color:'var(--lime)',area:!show}];
+  if(show)ser.push({pts:ma7(L).filter(p=>!rg||p[0]>=dparse(addDays(todayK(),-rg))),color:'var(--amber)',dash:1,nodots:1,w:2});
+  lineChart($('#wChart'),ser,{h:260,unit:'kg',label:'Cân nặng'});
+  $('#wLegend').innerHTML='<span><i style="background:var(--lime)"></i>Cân nặng từng ngày</span>'+(show?'<span><i style="background:var(--amber)"></i>Trung bình trượt 7 ngày</span>':'');
+  if(!$('#wIn').value&&L.length)$('#wIn').value=fmt(L[L.length-1].kg,1);
+  const lastW=L[L.length-1];
+  $('#wNote').textContent=lastW?`Lần cân gần nhất: ${fmt(lastW.kg,1)} kg${lastW.ts?' lúc '+ftime(lastW.ts):''} vào ${fday(lastW.date)}. Mỗi ngày giữ một số đo.`:'Chưa có số đo nào.';
+  $('#wList').innerHTML=L.slice(-6).reverse().map(w=>`<div class="wrow" data-wload="${w.date}" tabindex="0" role="button" title="Bấm để tải ngày giờ này lên chỉnh sửa"><span>${fday(w.date)}${w.ts?` <span class="tag mut">${ftime(w.ts)}</span>`:''} ${w.demo?'<span class="tag demo">mẫu</span>':''}</span><span class="row"><b>${fmt(w.kg,1)} kg</b><button class="btn sm" data-arm="w${w.date}" data-wdel="${w.date}" aria-label="Xóa số đo">✕</button></span></div>`).join('')||'<div class="empty">Chưa có số đo.</div>';
+  const t30=Date.now()-30*DAY,R=S.ex.map(e=>{const d=daily(e.id),r=d.filter(x=>x.t>=t30);if(!r.length)return null;const b=r.reduce((a,x)=>x.e>a.e?x:a,r[0]),bw=bwOn(b.k);return{e,b,bw}}).filter(Boolean).sort((a,b)=>(b.b.e/(b.bw||1))-(a.b.e/(a.bw||1)));
+  $('#relTable').innerHTML=R.length?`<table><tr><th>Bài tập</th><th class="num">e1RM</th><th class="num">Cân nặng</th><th class="num">×BW</th></tr>${R.map(r=>`<tr><td>${esc(r.e.name)}</td><td class="num">${fmt(r.b.e,1)} kg</td><td class="num">${r.bw?fmt(r.bw,1)+' kg':'—'}</td><td class="num"><b>${r.bw?fmt(r.b.e/r.bw,2):'—'}</b></td></tr>`).join('')}</table>`:'<div class="empty">Chưa có hiệp tập trong 30 ngày qua.</div>'}
+function initWeight(){
+  syncWeightClock(true);
+  const bw=d=>{const v=num($('#wIn').value)||(S.wt.length?S.wt[S.wt.length-1].kg:75);$('#wIn').value=fmt(Math.max(20,Math.round((v+d)*10)/10),1)};
+  $('#wMinus').onclick=()=>bw(-.1);$('#wPlus').onclick=()=>bw(.1);
+  $('#wTime').addEventListener('input',()=>{wTimeAuto=false;syncWeightClock(false)});
+  $('#wTime').addEventListener('change',()=>{wTimeAuto=false;syncWeightClock(false)});
+  $('#wDate').addEventListener('change',()=>{if($('#wDate').value===todayK()&&wTimeAuto)syncWeightClock(false)});
+  $('#wNowBtn').onclick=()=>{syncWeightClock(true);toast('Đã cập nhật về thời gian hiện tại: '+$('#wTime').value+' ('+fdayShort(todayK())+')')};
+  $('#wSave').onclick=async()=>{
+    const v=num($('#wIn').value),k=$('#wDate').value||todayK(),tm=$('#wTime').value||nowTimeStr();
+    if(!(v>=20&&v<=400)){toast('Nhập cân nặng từ 20 đến 400 kg');return}
+    const ts=combineDateTime(k,tm,wTimeAuto&&k===todayK());
+    const o={date:k,kg:Math.round(v*10)/10,ts};
+    const i=S.wt.findIndex(x=>x.date===k);if(i>=0)S.wt[i]=o;else S.wt.push(o);
+    await dbPut('wt',o);
+    if(k===todayK())wTimeAuto=true;
+    toast(`Đã lưu ${fmt(o.kg,1)} kg lúc ${ftime(o.ts)} (${fday(k)})`);
+    renderWeight();
+  };
+  $('#maTog').onchange=renderWeight;$('#wRange').onchange=renderWeight;
+  $('#wList').onclick=e=>{
+    const b=e.target.closest('[data-wdel]');
+    if(b){e.stopPropagation();twoClick(b,async()=>{S.wt=S.wt.filter(x=>x.date!==b.dataset.wdel);await dbDel('wt',b.dataset.wdel);renderWeight()});return}
+    const row=e.target.closest('[data-wload]');
+    if(row){const item=S.wt.find(x=>x.date===row.dataset.wload);if(!item)return;$('#wIn').value=fmt(item.kg,1);$('#wDate').value=item.date;if(item.ts){wTimeAuto=false;$('#wTime').value=ftime(item.ts);syncWeightClock(false)}toast(`Đã nạp số đo ${fdayShort(item.date)}${item.ts?' ('+ftime(item.ts)+')':''} để chỉnh sửa`)}
+  };
+}
+
+/* ---------- HISTORY view ---------- */
+let hm=null,selDay=null;
+const MON=['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+function renderHistory(){
+  const m=setsByDay(),t=new Date();if(!hm)hm={y:t.getFullYear(),m:t.getMonth()};
+  $('#monLbl').textContent=MON[hm.m]+' '+hm.y;
+  const first=new Date(hm.y,hm.m,1),lead=(first.getDay()+6)%7,days=new Date(hm.y,hm.m+1,0).getDate();
+  let h=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'].map(d=>`<div class="dow">${d}</div>`).join('')+'<div class="cell out"></div>'.repeat(lead);
+  for(let d=1;d<=days;d++){const k=hm.y+'-'+pad(hm.m+1)+'-'+pad(d),n=(m[k]||[]).length,l=n===0?'':n<=5?'l1':n<=10?'l2':n<=15?'l3':'l4';
+    h+=`<button class="cell ${l}${k===todayK()?' today':''}${k===selDay?' sel':''}" data-day="${k}" aria-label="${fday(k)}: ${n} hiệp" title="${fday(k)}: ${n} hiệp">${d}</button>`}
+  $('#cal').innerHTML=h;
+  const keys=Object.keys(m).sort().reverse();if(!selDay||!m[selDay])selDay=keys.find(k=>k.slice(0,7)===hm.y+'-'+pad(hm.m+1))||keys[0]||null;
+  $$('#cal .cell').forEach(c=>c.classList.toggle('sel',c.dataset.day===selDay));
+  renderDay(m);sessList($('#histList'),keys.slice(0,40),m)}
+function renderDay(m){const a=selDay&&(m||setsByDay())[selDay];$('#dayTtl').textContent=selDay?'Chi tiết '+fday(selDay):'Chi tiết ngày';
+  if(!a||!a.length){$('#dayDetail').innerHTML='<div class="empty">Chọn một ngày có tô màu để xem lại.</div>';return}
+  const g={};a.forEach(s=>(g[s.ex]=g[s.ex]||[]).push(s));
+  $('#dayDetail').innerHTML=Object.entries(g).map(([id,L])=>`<h3 style="font-size:18px;margin:8px 0 2px">${esc(exName(id))}</h3><table><tr><th>Giờ</th><th>Tạ (kg)</th><th>Rep</th><th>RIR</th><th class="num">e1RM</th><th class="num">e1RM+RIR</th><th></th></tr>${L.map(s=>`<tr><td>${ftime(s.ts)}${s.demo?' <span class="tag demo">mẫu</span>':''}</td><td><input class="edit" data-sid="${s.id}" data-f="w" value="${fmt(s.w)}" inputmode="decimal" aria-label="Tạ"></td><td><input class="edit" data-sid="${s.id}" data-f="r" value="${fmt(s.r)}" inputmode="decimal" aria-label="Rep"></td><td><input class="edit" data-sid="${s.id}" data-f="rir" value="${s.rir==null?'':fmt(s.rir)}" placeholder="—" inputmode="decimal" aria-label="RIR"></td><td class="num">${fmt(e1(s.w,s.r),1)}</td><td class="num">${s.rir!=null?fmt(e1r(s.w,s.r,s.rir),1):'—'}</td><td class="num"><button class="btn sm" data-arm="s${s.id}" data-sdel="${s.id}" aria-label="Xóa hiệp">✕</button></td></tr>`).join('')}</table>`).join('')}
+function initHistory(){
+  $('#mPrev').onclick=()=>{hm.m--;if(hm.m<0){hm.m=11;hm.y--}selDay=null;renderHistory()};
+  $('#mNext').onclick=()=>{hm.m++;if(hm.m>11){hm.m=0;hm.y++}selDay=null;renderHistory()};
+  $('#v-history').addEventListener('click',e=>{const c=e.target.closest('[data-day]');if(c){selDay=c.dataset.day;const[y,mo]=selDay.split('-');hm={y:+y,m:+mo-1};renderHistory();if(c.classList.contains('ses'))$('#dayTtl').scrollIntoView({behavior:'smooth',block:'center'});return}
+    const d=e.target.closest('[data-sdel]');if(d)twoClick(d,async()=>{S.sets=S.sets.filter(s=>s.id!==d.dataset.sdel);await dbDel('sets',d.dataset.sdel);toast('Đã xóa hiệp');renderHistory()})});
+  $('#dayDetail').addEventListener('change',async e=>{const t=e.target,s=S.sets.find(x=>x.id===t.dataset.sid);if(!s)return;const v=num(t.value),f=t.dataset.f;
+    if(f==='rir'){s.rir=v!=null&&v>=0?v:null}else if(v>0)s[f]=v;else{toast('Giá trị phải lớn hơn 0');renderDay();return}
+    await dbPut('sets',s);toast('Đã cập nhật hiệp');renderHistory()})}
+
+/* ---------- DATA view ---------- */
+async function saveFile(name,text){
+  const dl=await (window.claude&&claude.use?claude.use('downloads').catch(()=>null):null);
+  if(dl){try{await dl.save({filename:name,data:text});return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return}}
+  try{
+    const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+  }catch(e){}
+  const f=$('#fallback');f.hidden=false;f.value=text;f.focus();f.select();toast('Không tải trực tiếp được. Sao chép nội dung bên dưới.');
+}
+const stamp=()=>todayK().replace(/-/g,'');
+const csvc=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function renderData(){$('#dataStat').textContent=S.ex.length+' bài tập · '+S.sets.length+' hiệp · '+S.wt.length+' lần cân · '+S.foods.length+' món ăn · '+S.meals.length+' lượt ăn. Dữ liệu nằm trong IndexedDB của trình duyệt, dùng được khi mất mạng.'+(db?'':' Trình duyệt đang chặn IndexedDB, dữ liệu chỉ giữ tạm trong phiên này.')}
+function initData(){
+  $('#expJson').onclick=()=>saveFile('nhat-ky-ta-v5-'+stamp()+'.json',JSON.stringify({app:'nhat-ky-ta',version:4,exported:new Date().toISOString(),exercises:S.ex,sets:S.sets,weights:S.wt,schedule:S.sched,nutritionProfile:S.nut,foods:S.foods,meals:S.meals,combos:S.combos},null,1));
+  $('#expCsv').onclick=()=>{const hd='day_of_week,date,time,exercise,exercise_id,set_no,weight_kg,reps,rir,e1rm_no_rir,e1rm_with_rir,bodyweight_kg';const L=[hd];const m=setsByDay();
+    Object.keys(m).sort().forEach(k=>{const c={};m[k].forEach(s=>{c[s.ex]=(c[s.ex]||0)+1;L.push([dowName(k),fdate(k),ftime(s.ts),exName(s.ex),s.ex,c[s.ex],s.w,s.r,s.rir==null?'':s.rir,e1(s.w,s.r).toFixed(2),s.rir==null?'':e1r(s.w,s.r,s.rir).toFixed(2),bwOn(k)||''].map(csvc).join(','))})});
+    saveFile('hiep-tap-'+stamp()+'.csv','\ufeff'+L.join('\n'))};
+  $('#expCsvW').onclick=()=>saveFile('can-nang-'+stamp()+'.csv','\ufeffday_of_week,date,time,weight_kg\n'+S.wt.slice().sort((a,b)=>a.date<b.date?-1:1).map(w=>[dowName(w.date),fdate(w.date),w.ts?ftime(w.ts):'',w.kg].map(csvc).join(',')).join('\n'));
+  $('#expCsvM').onclick=()=>saveFile('an-uong-'+stamp()+'.csv','\ufeffdate,meal,food,qty,unit,kcal,protein_g,carbs_g,fat_g\n'+S.meals.slice().sort((a,b)=>a.date<b.date?-1:1).map(m=>[fdate(m.date),m.meal||'',m.name,m.qty,m.unit||'',m.cal,m.p,m.c,m.f].map(csvc).join(',')).join('\n'));
+  let pend=null;$('#impFile').onchange=async e=>{const f=e.target.files[0];$('#impGo').disabled=true;pend=null;if(!f)return;
+    try{const j=JSON.parse(await f.text());if(!Array.isArray(j.exercises)||!Array.isArray(j.sets)||!Array.isArray(j.weights))throw 0;pend=j;$('#impGo').disabled=false;toast('File hợp lệ: '+j.sets.length+' hiệp, '+j.weights.length+' lần cân'+(Array.isArray(j.meals)?', '+j.meals.length+' lượt ăn':''))}catch(x){toast('File không đúng định dạng sao lưu')}};
+  $('#impGo').onclick=async()=>{if(!pend)return;const j=pend;
+    if($('#impReplace').checked){S.ex=[];S.sets=[];S.wt=[];S.meals=[];await Promise.all(['ex','sets','wt','meals'].map(dbClear))}
+    const ok=(o,ks)=>o&&typeof o==='object'&&ks.every(k=>o[k]!=null);
+    for(const e of j.exercises)if(ok(e,['id','name'])){const x={id:String(e.id),name:nameNorm(String(e.name)),key:keyOf(String(e.name))};const i=S.ex.findIndex(y=>y.id===x.id);if(i>=0)S.ex[i]=x;else S.ex.push(x);await dbPut('ex',x)}
+    for(const s of j.sets)if(ok(s,['id','ex','ts','w','r'])&&+s.w>0&&+s.r>0){const x={id:String(s.id),ex:String(s.ex),ts:+s.ts,w:+s.w,r:+s.r,rir:s.rir==null?null:+s.rir};if(s.demo)x.demo=1;const i=S.sets.findIndex(y=>y.id===x.id);if(i>=0)S.sets[i]=x;else S.sets.push(x);await dbPut('sets',x)}
+    for(const w of j.weights)if(ok(w,['date','kg'])&&/^\d{4}-\d{2}-\d{2}$/.test(w.date)){const x={date:w.date,kg:+w.kg,ts:+w.ts||dparse(w.date)};if(w.demo)x.demo=1;const i=S.wt.findIndex(y=>y.date===x.date);if(i>=0)S.wt[i]=x;else S.wt.push(x);await dbPut('wt',x)}
+    if(Array.isArray(j.foods))for(const f of j.foods)if(ok(f,['id','name'])){const i=S.foods.findIndex(y=>y.id===f.id);if(i>=0)S.foods[i]=f;else S.foods.push(f);await dbPut('foods',f)}
+    if(Array.isArray(j.meals))for(const m of j.meals)if(ok(m,['id','date','name'])){const i=S.meals.findIndex(y=>y.id===m.id);if(i>=0)S.meals[i]=m;else S.meals.push(m);await dbPut('meals',m)}
+    if(Array.isArray(j.combos)){S.combos=j.combos;await dbPut('meta',{k:'combos',v:S.combos})}
+    if(j.nutritionProfile&&typeof j.nutritionProfile==='object'){S.nut=Object.assign({},DEFAULT_NUTRITION,j.nutritionProfile);await dbPut('meta',{k:'nutrition',v:S.nut})}
+    if(Array.isArray(j.schedule)&&j.schedule.length===7){S.sched=j.schedule;await dbPut('meta',{k:'schedule',v:S.sched})}
+    await ensurePresetExercises();await ensurePresetFoods();
+    await dbPut('meta',{k:'seeded',v:1});toast('Đã nhập dữ liệu thành công');$('#impFile').value='';$('#impGo').disabled=true;pend=null;cur=null;rows=[];renderAll()};
+  $('#rstSched').onclick=async()=>{S.sched=cloneSched();await ensurePresetExercises();await dbPut('meta',{k:'schedule',v:S.sched});toast('Đã khôi phục lịch tập 6 buổi mặc định');renderAll()};
+  $('#clrDemo').dataset.arm='demo';$('#clrAll').dataset.arm='all';
+  $('#clrDemo').onclick=async function(){const a=S.sets.filter(s=>s.demo),b=S.wt.filter(w=>w.demo);if(!a.length&&!b.length){toast('Không còn dữ liệu mẫu');return}
+    twoClick(this,async()=>{for(const s of a)await dbDel('sets',s.id);for(const w of b)await dbDel('wt',w.date);S.sets=S.sets.filter(s=>!s.demo);S.wt=S.wt.filter(w=>!w.demo);this.textContent='Xóa dữ liệu mẫu';toast('Đã xóa dữ liệu mẫu');renderAll()})};
+  $('#clrAll').onclick=function(){twoClick(this,async()=>{S.ex=[];S.sets=[];S.wt=[];S.meals=[];await Promise.all(['ex','sets','wt','meals'].map(dbClear));await ensurePresetExercises();await ensurePresetFoods();await dbPut('meta',{k:'seeded',v:1});cur=null;rows=[];this.textContent='Xóa toàn bộ dữ liệu';toast('Đã xóa toàn bộ hiệp tập, cân nặng & ăn uống');renderAll()})}}
+
+/* ---------- NAV + AUTO DAY ROLLOVER + boot ---------- */
+const IC={
+  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+  log:'<path d="M2 9v6M5 6v12M19 6v12M22 9v6M5 12h14"/>',
+  nutrition:'<path d="M12 2a4 4 0 00-4 4v2H6a2 2 0 00-2 2v8a4 4 0 004 4h8a4 4 0 004-4v-8a2 2 0 00-2-2h-2V6a4 4 0 00-4-4zM8 14h8"/>',
+  chart:'<path d="M3 3v18h18M7 15l4-5 3 3 5-7"/>',
+  weight:'<path d="M5 4h14l2 16H3zM9 4a3 3 0 006 0M12 9v4"/>',
+  history:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  data:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
+};
+const VIEWS=[
+  ['home','Tổng quan','Theo dõi tiến độ, lịch tập 6 buổi & mục tiêu dinh dưỡng.'],
+  ['log','Ghi tập','Chọn bài từ lịch cố định hoặc gõ thêm bài mới, lưu tạ, rep và RIR.'],
+  ['nutrition','Dinh dưỡng','Tính Calo/Macro, chọn mục tiêu Bulk/Cut/Maintain & gợi ý tăng giảm tự động.'],
+  ['chart','Tăng tiến','So sánh bảng tăng tiến khi tính RIR và không tính RIR của từng bài.'],
+  ['weight','Cân nặng','Cân cùng giờ mỗi ngày, tự động cập nhật ngày giờ thực và xem sức mạnh tương đối.'],
+  ['history','Lịch sử','Heatmap tần suất và nhật ký chi tiết từng buổi.'],
+  ['data','Dữ liệu','Sao lưu, khôi phục lịch tập, ăn uống và xuất CSV/JSON.']
+];
+let view='home';
+function renderAll(){
+  updateTopDate();
+  const s=streak();$('#streak').innerHTML=`<b>${s}</b><small>ngày liên tiếp<br>${s?'giữ vững nhé':'tập hôm nay để bắt đầu'}</small>`;
+  ({home:renderHome,log:()=>{syncLogDateUI();renderSchedule();renderRows();renderToday()},nutrition:renderNutrition,chart:renderChart,weight:renderWeight,history:renderHistory,data:renderData})[view]();
+}
+function checkDayRollover(notify=true){
+  const nowK=todayK();
+  updateTopDate();
+  if(nowK===lastTodayK)return;
+  const prevK=lastTodayK;
+  lastTodayK=nowK;
+  if(!logDateK||logDateK===prevK){logDateK=nowK;selDow=new Date().getDay();if(cur){curTarget=targetForEx(cur);if(!rows.length||rows.every(r=>r.saved))rows=pickRows(cur,curTarget)}}
+  if(!mealDateK||mealDateK===prevK)mealDateK=nowK;
+  const wd=$('#wDate');if(wd){wd.max=nowK;if(!wd.value||wd.value===prevK){wd.value=nowK;wTimeAuto=true}}
+  syncWeightClock(false);
+  if(hm){const pd=new Date(dparse(prevK));if(hm.y===pd.getFullYear()&&hm.m===pd.getMonth()){const nd=new Date();hm={y:nd.getFullYear(),m:nd.getMonth()}}}
+  renderAll();
+  if(notify)toast('Sang ngày mới: '+fday(nowK));
+}
+function go(v){if(!VIEWS.some(x=>x[0]===v))v='home';view=v;const d=VIEWS.find(x=>x[0]===v);
+  $$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);$('#ttl').textContent=d[1];$('#sub').textContent=d[2];
+  $$('#nav .nav').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);renderAll();window.scrollTo(0,0);
+}
+async function boot(){
+  $('#nav').innerHTML='<div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11v10M8 7v18M24 7v18M29 11v10M8 16h16"/></svg>Nhật ký tạ</div>'+VIEWS.map(v=>`<button class="nav" data-v="${v[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[v[0]]}</svg>${v[1]}</button>`).join('')+'<div class="note">v5 · Lưu offline trên trình duyệt, tự động nối cân nặng &amp; lịch tập với Macro Coach.</div>';
+  $('#nav').onclick=e=>{const b=e.target.closest('.nav');if(b)go(b.dataset.v)};
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);return}
+    const px=e.target.closest('[data-pickex]');if(px&&px.dataset.pickex){$('#chEx').value=px.dataset.pickex;renderChart();$('#chart').scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+  document.addEventListener('click',e=>{const b=e.target.closest('#recent [data-day]');if(b){selDay=b.dataset.day;const[y,mo]=selDay.split('-');hm={y:+y,m:+mo-1};go('history')}});
+  $('#chEx').onchange=renderChart;
+  $('#chMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;chMode=b.dataset.v;$$('#chMode button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderChart()};
+  $('#crossRange').onclick=e=>{const b=e.target.closest('button');if(!b)return;crossDays=+b.dataset.v;$$('#crossRange button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCrossChart($('#chEx').value)};
+
+  initLog();initNutrition();initWeight();initHistory();initData();
+  db=await openDB();
+  if(db){
+    S.ex=await dbAll('ex');S.sets=await dbAll('sets');S.wt=await dbAll('wt');S.foods=await dbAll('foods');S.meals=await dbAll('meals');
+    const meta=await dbAll('meta');
+    const savedSched=meta.find(x=>x.k==='schedule');
+    S.sched=savedSched&&Array.isArray(savedSched.v)?savedSched.v:cloneSched();
+    if(!savedSched)await dbPut('meta',{k:'schedule',v:S.sched});
+    const savedNut=meta.find(x=>x.k==='nutrition');
+    S.nut=savedNut&&savedNut.v?Object.assign({},DEFAULT_NUTRITION,savedNut.v):Object.assign({},DEFAULT_NUTRITION);
+    const savedCombos=meta.find(x=>x.k==='combos');
+    S.combos=savedCombos&&Array.isArray(savedCombos.v)?savedCombos.v:JSON.parse(JSON.stringify(DEFAULT_COMBOS));
+    let cbChanged=!savedCombos;
+    for(const cb of DEFAULT_COMBOS){if(!S.combos.some(x=>x.id===cb.id)){S.combos.push(JSON.parse(JSON.stringify(cb)));cbChanged=true}}
+    if(cbChanged)await dbPut('meta',{k:'combos',v:S.combos});
+    await ensurePresetExercises();await ensurePresetFoods();
+    if(!meta.some(x=>x.k==='seeded')&&!S.sets.length&&!S.wt.length)await seed();
+  }else{
+    S.sched=cloneSched();S.nut=Object.assign({},DEFAULT_NUTRITION);S.combos=JSON.parse(JSON.stringify(DEFAULT_COMBOS));
+    await seed();
+  }
+  lastTodayK=todayK();
+  updateTopDate();
+  setInterval(()=>checkDayRollover(true),15000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDayRollover(true)});
+  window.addEventListener('focus',()=>checkDayRollover(true));
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(view==='home'||view==='chart'||view==='weight')renderAll()},150)});
+  addEventListener('hashchange',()=>go(location.hash.slice(1)));
+  go(location.hash.slice(1)||'home');
+}
+boot();
+})();
+</script>
+</body></html>
