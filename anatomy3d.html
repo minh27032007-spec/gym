@@ -2,26 +2,22 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>3D Muscle Atlas (Tiếng Việt) — Nhật ký tạ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Muscle Atlas – Nhật ký tạ</title>
 <style>
- <style>
   html,body{margin:0;height:100%;background:#0a0c08;color:#eef3e2;font-family:Inter,system-ui,sans-serif;overflow:hidden}
-  #hud{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:rgba(17,21,13,.88);border:1px solid #252b1c;border-radius:99px;padding:4px 12px;font-size:11.5px;z-index:10;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;text-align:center}
-  #hud b{color:#b8e61c;font-size:12px}
-  #hud small{display:none}
-  #bar{position:fixed;bottom:24px;left:8px;right:8px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;z-index:10}
-  #bar button{border:1px solid #2a3320;background:rgba(17,21,13,.92);color:#eef3e2;border-radius:8px;padding:5px 9px;font-size:11.5px;cursor:pointer}
-  #bar button:hover,#bar button.on{border-color:#b8e61c;color:#b8e61c}
-  #panel{position:fixed;top:46px;right:12px;bottom:34px;width:240px;background:rgba(17,21,13,.9);border:1px solid #252b1c;border-radius:12px;padding:10px;overflow-y:auto;z-index:10;backdrop-filter:blur(6px)}
-  #panel h3{margin:0 0 8px;font-size:13px;color:#8f9a80;text-transform:uppercase;letter-spacing:.06em}
-  #mSearch{width:100%;box-sizing:border-box;background:#0a0c08;border:1px solid #252b1c;color:#eef3e2;border-radius:7px;padding:6px 9px;font-size:12px;margin-bottom:8px}
-  .mbtn{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;color:#eef3e2;border-radius:8px;padding:6px 8px;cursor:pointer;margin-bottom:3px;font-size:12.5px}
-  .mbtn small{display:block;color:#8f9a80;font-size:10.5px;margin-top:1px}
-  .mbtn:hover{background:rgba(184,230,28,.1)}
-  .mbtn.on{background:rgba(88,184,255,.16);border-color:#58b8ff;color:#eef3e2}
-  #credit{position:fixed;bottom:5px;left:0;right:0;text-align:center;font-size:9.5px;color:#6c775f;z-index:10}
-  @media(max-width:760px){#panel{display:none}}
-</style>
+  #hud{position:fixed;top:10px;left:10px;right:10px;pointer-events:none;z-index:10;display:flex;justify-content:center}
+  #hudInner{background:rgba(17,21,13,.88);border:1px solid #252b1c;border-radius:999px;padding:6px 14px;font-size:12px;backdrop-filter:blur(6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #hud b{color:#b8e61c}
+  #bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;z-index:10;background:rgba(17,21,13,.88);border:1px solid #252b1c;border-radius:999px;padding:4px;backdrop-filter:blur(6px)}
+  #bar button{background:transparent;color:#cfd8be;border:0;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
+  #bar button:hover,#bar button.on{background:#b8e61c;color:#0a0c08;font-weight:600}
+  #tip{position:fixed;z-index:30;pointer-events:none;background:rgba(17,21,13,.96);border:1px solid #2f3823;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.4;color:#eef3e2;box-shadow:0 8px 24px rgba(0,0,0,.6);max-width:220px;backdrop-filter:blur(6px)}
+  #tip[hidden]{display:none}
+  .tip-h{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px;margin-bottom:2px}
+  .tip-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+  .tip-s{font-size:11.5px;color:#8f9a80}
+  #credit{position:fixed;bottom:4px;right:8px;font-size:9.5px;color:#55604a;z-index:5;pointer-events:none}
 </style>
 <script type="importmap">
 {
@@ -33,23 +29,15 @@
 </script>
 </head>
 <body>
-<div id="hud">
-  <div>Kéo xoay 360° · Cuộn zoom · Click bó cơ</div>
-  <div style="margin-top:4px">Đang chọn: <b id="picked">Đang tải mô hình 3D...</b></div>
-  <small id="sub">Rê chuột để xem nhanh tên tiếng Việt &amp; tiếng Anh</small>
-</div>
+<div id="hud"><div id="hudInner">Kéo xoay · Cuộn zoom · Rê chuột xem hồi phục</div></div>
 <div id="bar">
-  <button id="vFront" class="on">Mặt trước</button>
-  <button id="vBack">Mặt sau</button>
-  <button id="vSide">Góc nghiêng</button>
-  <button id="togBone" class="on">Hiện xương</button>
+  <button data-v="front" class="on">Mặt trước</button>
+  <button data-v="back">Mặt sau</button>
+  <button data-v="side">Góc nghiêng</button>
+  <button id="boneBtn">Hiện xương</button>
 </div>
-<aside id="panel">
-  <h3>Danh sách cơ</h3>
-  <input id="mSearch" placeholder="Tìm cơ (vd: ngực, vai, xô...)">
-  <div id="mList"></div>
-</aside>
-<div id="credit">3D model: Open Anatomy 3D (BodyParts3D / MakeHuman, CC BY 4.0)</div>
+<div id="tip" hidden></div>
+<div id="credit">Model: Open Anatomy 3D (CC BY 4.0)</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -57,246 +45,217 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-const MODEL_URL = 'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb';
-
-// Từ điển song ngữ Việt – Anh
-const VN_MUSCLES = [
-  ['pectoralis_major', 'Ngực lớn'],
-  ['pectoralis_minor', 'Ngực bé'],
-  ['pectoralis', 'Cơ ngực'],
-  ['serratus', 'Cơ răng cưa trước'],
-  ['deltoid', 'Cơ vai (Delta)'],
-  ['supraspinatus', 'Cơ trên gai (xoay vai)'],
-  ['infraspinatus', 'Cơ dưới gai (xoay vai)'],
-  ['teres_major', 'Cơ tròn lớn'],
-  ['teres_minor', 'Cơ tròn bé'],
-  ['trapezius', 'Cơ cầu vai (Traps)'],
-  ['latissimus', 'Cơ xô (Lats)'],
-  ['rhomboid', 'Cơ trám (lưng giữa)'],
-  ['erector_spinae', 'Cơ dựng sống lưng dưới'],
-  ['biceps_brachii', 'Tay trước (Biceps)'],
-  ['biceps_femoris', 'Đùi sau (Hamstrings)'],
-  ['brachialis', 'Cơ cánh tay trước'],
-  ['brachioradialis', 'Cơ cẳng tay ngoài'],
-  ['triceps', 'Tay sau (Triceps)'],
-  ['forearm', 'Cẳng tay'],
-  ['flexor', 'Cẳng tay trước (gập)'],
-  ['extensor', 'Cẳng tay sau (duỗi)'],
-  ['rectus_abdominis', 'Bụng thẳng (6 múi)'],
-  ['external_oblique', 'Cơ chéo bụng ngoài'],
-  ['internal_oblique', 'Cơ chéo bụng trong'],
-  ['oblique', 'Liên sườn / Chéo bụng'],
-  ['transversus', 'Cơ ngang bụng'],
-  ['sternocleidomastoid', 'Cơ ức đòn chũm (cổ)'],
-  ['neck', 'Cơ cổ'],
-  ['gluteus_maximus', 'Mông lớn'],
-  ['gluteus_medius', 'Mông nhỡ (mông bên)'],
-  ['gluteus_minimus', 'Mông bé'],
-  ['gluteus', 'Cơ mông'],
-  ['rectus_femoris', 'Đùi trước giữa (Quads)'],
-  ['vastus_lateralis', 'Đùi trước ngoài'],
-  ['vastus_medialis', 'Đùi trước trong (giọt nước)'],
-  ['vastus_intermedius', 'Đùi trước sâu'],
-  ['quadriceps', 'Đùi trước (Quads)'],
-  ['semitendinosus', 'Đùi sau trong'],
-  ['semimembranosus', 'Đùi sau sâu'],
-  ['hamstring', 'Đùi sau (Hamstrings)'],
-  ['adductor', 'Cơ khép đùi trong'],
-  ['gracilis', 'Cơ thon đùi trong'],
-  ['sartorius', 'Cơ may (chéo đùi trước)'],
-  ['tensor_fasciae', 'Cơ căng cân đùi (hông)'],
-  ['iliopsoas', 'Cơ gập hông'],
-  ['gastrocnemius', 'Bắp chân ngoài (Calves)'],
-  ['soleus', 'Cơ dép (bắp chân sâu)'],
-  ['tibialis', 'Cẳng chân trước'],
-  ['peroneus', 'Cơ mác (ngoài cẳng chân)'],
-  ['fibularis', 'Cơ mác (ngoài cẳng chân)']
-];
-
-function viLabel(name) {
-  const k = (name || '').toLowerCase();
-  const side = k.endsWith('_l') ? ' · Trái' : (k.endsWith('_r') ? ' · Phải' : '');
-  for (const [key, vn] of VN_MUSCLES) {
-    if (k.includes(key)) return vn + side;
-  }
-  return (name || '(không tên)').replace(/_/g, ' ');
-}
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0a0c08);
-
-const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.05, 100);
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(innerWidth, innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
-document.body.appendChild(renderer.domElement);
-
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.07;
-
-// Đèn studio 3 điểm nổi khối cơ
-scene.add(new THREE.HemisphereLight(0xf5f8ff, 0x1a1210, 0.85));
-const key = new THREE.DirectionalLight(0xfff3e6, 2.2);
-key.position.set(2.5, 4.5, 3.5);
-scene.add(key);
-const fill = new THREE.DirectionalLight(0xaad2ff, 0.85);
-fill.position.set(-3, 2, 2);
-scene.add(fill);
-const rim = new THREE.DirectionalLight(0xffd7b0, 1.3);
-rim.position.set(-2, 3, -4);
-scene.add(rim);
-
-const loader = new GLTFLoader();
-loader.setMeshoptDecoder(MeshoptDecoder);
-
-const clickable = [];
-let selected = null, hovered = null;
-let boneGroup = null, centerVec = new THREE.Vector3(), bodyH = 1.75;
-const pickedEl = document.getElementById('picked');
-const subEl = document.getElementById('sub');
-const mListEl = document.getElementById('mList');
-const mSearchEl = document.getElementById('mSearch');
-
-function setEmissive(mesh, hex) {
-  if (mesh && mesh.material && mesh.material.emissive) mesh.material.emissive.setHex(hex);
-}
-
-function selectMesh(mesh) {
-  if (!mesh) return;
-  if (selected) setEmissive(selected, 0x000000);
-  selected = mesh;
-  setEmissive(mesh, 0x36a2ff);
-  const label = viLabel(mesh.name);
-  pickedEl.textContent = label;
-  subEl.textContent = `Tiếng Anh: ${mesh.name}`;
-  document.querySelectorAll('.mbtn').forEach(b => b.classList.toggle('on', b.dataset.name === mesh.name));
-  const activeBtn = mListEl.querySelector('.mbtn.on');
-  if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
-  parent?.postMessage({ type: 'muscle-click', name: mesh.name, label }, '*');
-}
-
-function renderList() {
-  const q = mSearchEl.value.trim().toLowerCase();
-  const items = clickable
-    .map(m => ({ mesh: m, name: m.name, vn: viLabel(m.name) }))
-    .filter(x => !q || x.vn.toLowerCase().includes(q) || x.name.toLowerCase().includes(q))
-    .sort((a, b) => a.vn.localeCompare(b.vn, 'vi'));
-
-  mListEl.innerHTML = items.map(x =>
-    `<button class="mbtn${selected && selected.name === x.name ? ' on' : ''}" data-name="${x.name}">${x.vn}<small>${x.name}</small></button>`
-  ).join('') || '<small style="color:#8f9a80">Không tìm thấy cơ này</small>';
-}
-
-mListEl.addEventListener('click', (e) => {
-  const btn = e.target.closest('.mbtn');
-  if (!btn) return;
-  const target = clickable.find(m => m.name === btn.dataset.name);
-  if (target) selectMesh(target);
-});
-mSearchEl.addEventListener('input', renderList);
-
-function setView(dir) {
-  const d = bodyH * 1.35;
-  if (dir === 'front') camera.position.set(centerVec.x, centerVec.y + bodyH * 0.04, centerVec.z + d);
-  if (dir === 'back')  camera.position.set(centerVec.x, centerVec.y + bodyH * 0.04, centerVec.z - d);
-  if (dir === 'side')  camera.position.set(centerVec.x + d * 0.85, centerVec.y + bodyH * 0.04, centerVec.z + d * 0.55);
-  controls.target.copy(centerVec);
-  controls.update();
-  ['vFront','vBack','vSide'].forEach(id => document.getElementById(id).classList.toggle('on', id.toLowerCase().includes(dir)));
-}
-
-loader.load(MODEL_URL, (gltf) => {
-  const root = gltf.scene;
-  scene.add(root);
-
-  ['skin', 'organs', 'vessels', 'nerves'].forEach((sys) => {
-    const g = root.getObjectByName(sys);
-    if (g) g.visible = false;
-  });
-
-  boneGroup = root.getObjectByName('skeleton');
-  if (boneGroup) {
-    boneGroup.traverse((o) => {
-      if (o.isMesh) {
-        o.material = new THREE.MeshStandardMaterial({ color: 0xe6decb, roughness: 0.65, metalness: 0.02 });
-      }
-    });
-  }
-
-  const muscleGroup = root.getObjectByName('muscles') || root;
-  muscleGroup.traverse((o) => {
-    if (o.isMesh) {
-      o.material = new THREE.MeshStandardMaterial({
-        color: 0xa23b31,
-        roughness: 0.44,
-        metalness: 0.06,
-        emissive: 0x000000
-      });
-      clickable.push(o);
-    }
-  });
-
-  const box = new THREE.Box3().setFromObject(root);
-  centerVec = box.getCenter(new THREE.Vector3());
-  bodyH = box.getSize(new THREE.Vector3()).y;
-  setView('front');
-  pickedEl.textContent = `Sẵn sàng (${clickable.length} bó cơ)`;
-  renderList();
-}, undefined, (err) => {
-  pickedEl.textContent = 'Lỗi tải mô hình 3D';
-  console.error(err);
-});
-
-document.getElementById('vFront').onclick = () => setView('front');
-document.getElementById('vBack').onclick = () => setView('back');
-document.getElementById('vSide').onclick = () => setView('side');
-document.getElementById('togBone').onclick = (e) => {
-  if (!boneGroup) return;
-  boneGroup.visible = !boneGroup.visible;
-  e.target.classList.toggle('on', boneGroup.visible);
+const VN_NAMES = {
+  pectoralis:'Cơ ngực', serratus:'Cơ răng trước',
+  trapezius:'Cơ cầu vai', latissimus:'Cơ xô', rhomboid:'Cơ trám', erector:'Cơ dựng sống', teres:'Cơ tròn vai',
+  deltoid:'Cơ vai', supraspinatus:'Cơ trên gai', infraspinatus:'Cơ dưới gai',
+  upper_arm:'Cơ cánh tay', biceps_brachii:'Cơ tay trước', brachialis:'Cơ cánh tay', brachioradialis:'Cơ cẳng tay',
+  triceps:'Cơ tay sau', forearm:'Cơ cẳng tay',
+  abdominal:'Cơ bụng', rectus_abdominis:'Cơ thẳng bụng', oblique:'Cơ liên sườn',
+  gluteus:'Cơ mông', rectus_femoris:'Cơ đùi trước', vastus:'Cơ đùi trước', quadriceps:'Cơ tứ đầu đùi', thigh:'Cơ đùi',
+  biceps_femoris:'Cơ đùi sau', semitendinosus:'Cơ đùi sau', semimembranosus:'Cơ đùi sau', hamstring:'Cơ đùi sau',
+  gastrocnemius:'Cơ bắp chân', soleus:'Cơ dép bắp chân', tibialis:'Cơ cẳng chân', calf:'Cơ bắp chân'
 };
 
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
+function meshToGroup(name){
+  const k=String(name||'').toLowerCase();
+  if(/pectoralis|serratus|chest|thorax/.test(k))return 'Ngực';
+  if(/trapezius|latissimus|rhomboid|erector|teres|back/.test(k))return 'Lưng';
+  if(/deltoid|supraspinatus|infraspinatus|shoulder/.test(k))return 'Vai';
+  if(/triceps/.test(k))return 'Tay sau';
+  if(/biceps_brachii|brachialis|brachioradialis|upper_arm|forearm/.test(k))return 'Tay trước';
+  if(/rectus_abdominis|oblique|transversus|abdominal|abdomen/.test(k))return 'Bụng';
+  if(/gluteus|gluteal|buttock/.test(k))return 'Mông';
+  if(/biceps_femoris|semitendinosus|semimembranosus|hamstring/.test(k))return 'Đùi sau';
+  if(/rectus_femoris|vastus|quadriceps|sartorius|thigh/.test(k))return 'Đùi trước';
+  if(/gastrocnemius|soleus|tibialis|peroneus|fibularis|calf|lower_leg/.test(k))return 'Bắp chân';
+  return null;
+}
 
-addEventListener('pointermove', (e) => {
-  if (e.target.closest('#panel') || e.target.closest('#bar') || e.target.closest('#hud')) return;
-  mouse.x = (e.clientX / innerWidth) * 2 - 1;
-  mouse.y = -(e.clientY / innerHeight) * 2 + 1;
-  raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster.intersectObjects(clickable, false);
-  const hit = hits.length ? hits[0].object : null;
-  if (hit !== hovered) {
-    if (hovered && hovered !== selected) setEmissive(hovered, 0x000000);
-    hovered = hit;
-    if (hovered && hovered !== selected) setEmissive(hovered, 0x3b2a10);
-    renderer.domElement.style.cursor = hovered ? 'pointer' : 'grab';
-    if (hovered) subEl.textContent = `${viLabel(hovered.name)} (${hovered.name})`;
+function vnLabel(name){
+  const k=String(name||'').toLowerCase();
+  for(const [en,vi] of Object.entries(VN_NAMES)){if(k.includes(en))return vi}
+  return meshToGroup(name)||name;
+}
+
+let statsByGroup={};
+window.addEventListener('message',e=>{
+  if(e.data && e.data.type==='muscle-stats' && e.data.stats){
+    statsByGroup=e.data.stats;
   }
 });
+try{window.parent.postMessage({type:'ready-3d'},'*')}catch{}
 
-addEventListener('click', (e) => {
-  if (e.target.closest('#panel') || e.target.closest('#bar') || e.target.closest('#hud')) return;
-  mouse.x = (e.clientX / innerWidth) * 2 - 1;
-  mouse.y = -(e.clientY / innerHeight) * 2 + 1;
-  raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster.intersectObjects(clickable, false);
-  if (hits.length) selectMesh(hits[0].object);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.05,100);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.dampingFactor=0.07;
+
+scene.add(new THREE.HemisphereLight(0xf6f8ef,0x1f2419,1.1));
+const key=new THREE.DirectionalLight(0xffffff,1.3);key.position.set(2,3,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0xb8e61c,0.55);rim.position.set(-3,2,-3);scene.add(rim);
+
+const muscleMeshes=[], boneMeshes=[];
+const BASE_MUSCLE=0xa23b31, BASE_BONE=0xe6decb;
+let showBones=false, hovered=null, selected=null, center=new THREE.Vector3(), dist=2.8;
+
+const loader=new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+loader.load('https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb',gltf=>{
+  const root=gltf.scene;
+  root.traverse(obj=>{
+    if(!obj.isMesh)return;
+    const nm=(obj.name||'').toLowerCase();
+    const isBone=/bone|skull|rib|vertebra|pelvis|femur|tibia|fibula|humerus|radius|ulna|clavicle|scapula|sternum|skeleton|mandible|patella|sacrum/.test(nm);
+    const isSkin=/skin|body_surface|hair|eye/.test(nm);
+    if(isSkin){obj.visible=false;return}
+    if(isBone){
+      obj.material=new THREE.MeshStandardMaterial({color:BASE_BONE,roughness:0.65,metalness:0.05});
+      obj.visible=showBones;
+      boneMeshes.push(obj);
+    }else{
+      obj.material=new THREE.MeshStandardMaterial({color:BASE_MUSCLE,roughness:0.52,metalness:0.08});
+      obj.userData.baseColor=BASE_MUSCLE;
+      obj.userData.group=meshToGroup(obj.name);
+      obj.userData.label=vnLabel(obj.name);
+      muscleMeshes.push(obj);
+    }
+  });
+  scene.add(root);
+  const box=new THREE.Box3().setFromObject(root);
+  center=box.getCenter(new THREE.Vector3());
+  const size=box.getSize(new THREE.Vector3());
+  dist=Math.max(size.y*1.45,2.2);
+  setView('front');
+},undefined,()=>{
+  document.getElementById('hudInner').textContent='Không tải được mô hình 3D. Kiểm tra mạng rồi thử lại.';
 });
 
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
-
-(function animate() {
-  requestAnimationFrame(animate);
+function setView(v){
+  controls.target.copy(center);
+  if(v==='front')camera.position.set(center.x,center.y+0.05,center.z+dist);
+  else if(v==='back')camera.position.set(center.x,center.y+0.05,center.z-dist);
+  else camera.position.set(center.x+dist*0.9,center.y+0.08,center.z+dist*0.45);
   controls.update();
-  renderer.render(scene, camera);
+}
+
+function colorForMesh(mesh){
+  const g=mesh.userData.group;
+  const st=g && statsByGroup[g];
+  if(st && st.color)return st.color;
+  return '#b8e61c';
+}
+
+function restoreMesh(mesh){
+  if(!mesh)return;
+  if(mesh===selected){
+    const c=new THREE.Color(colorForMesh(mesh));
+    mesh.material.color.copy(c);
+    mesh.material.emissive.copy(c).multiplyScalar(0.35);
+    return;
+  }
+  mesh.material.color.setHex(mesh.userData.baseColor||BASE_MUSCLE);
+  mesh.material.emissive.setHex(0x000000);
+}
+
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2();
+const tip=document.getElementById('tip');
+const hudInner=document.getElementById('hudInner');
+
+function updatePointer(ev){
+  const r=renderer.domElement.getBoundingClientRect();
+  ptr.x=((ev.clientX-r.left)/r.width)*2-1;
+  ptr.y=-((ev.clientY-r.top)/r.height)*2+1;
+}
+
+function posTip(ev){
+  const pad=14,w=tip.offsetWidth||190,h=tip.offsetHeight||78;
+  let x=ev.clientX+pad,y=ev.clientY+pad;
+  if(x+w>innerWidth-8)x=ev.clientX-w-pad;
+  if(y+h>innerHeight-8)y=ev.clientY-h-pad;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+
+renderer.domElement.addEventListener('pointermove',ev=>{
+  updatePointer(ev);
+  ray.setFromCamera(ptr,camera);
+  const hits=ray.intersectObjects(muscleMeshes,false);
+  const hit=hits.length?hits[0].object:null;
+  if(hit!==hovered){
+    restoreMesh(hovered);
+    hovered=hit;
+    if(hovered){
+      const colHex=colorForMesh(hovered);
+      const col=new THREE.Color(colHex);
+      hovered.material.color.copy(col);
+      hovered.material.emissive.copy(col).multiplyScalar(0.45);
+      renderer.domElement.style.cursor='pointer';
+      const g=hovered.userData.group;
+      const st=g && statsByGroup[g];
+      if(st){
+        const rec=st.lastTs
+          ?(st.remHrs>0?`Còn ~${st.remHrs}h hồi phục (tập ${Math.max(1,st.hrs)}h trước)`:`Đã hồi phục (tập ${st.hrs}h trước)`)
+          :'Chưa có buổi tập — sẵn sàng';
+        tip.innerHTML=`<div class="tip-h"><span class="tip-dot" style="background:${st.color};color:${st.color}"></span>${hovered.userData.label}</div><div style="color:${st.color};font-weight:600">${st.stLabel}</div><div class="tip-s">${rec}</div><div class="tip-s">Tuần này: <b style="color:#eef3e2">${st.actual}</b>/${st.target} hiệp (${st.pct}%)</div>`;
+        tip.style.borderColor=st.color;
+      }else{
+        tip.innerHTML=`<div class="tip-h"><span class="tip-dot" style="background:#b8e61c;color:#b8e61c"></span>${hovered.userData.label}</div><div class="tip-s">Mở trong app Nhật ký tạ để xem thời gian hồi phục.</div>`;
+        tip.style.borderColor='#b8e61c';
+      }
+      tip.hidden=false;
+    }else{
+      renderer.domElement.style.cursor='grab';
+      tip.hidden=true;
+    }
+  }
+  if(hovered && !tip.hidden)posTip(ev);
+});
+
+renderer.domElement.addEventListener('pointerleave',()=>{
+  restoreMesh(hovered);hovered=null;tip.hidden=true;
+});
+
+renderer.domElement.addEventListener('click',ev=>{
+  updatePointer(ev);
+  ray.setFromCamera(ptr,camera);
+  const hits=ray.intersectObjects(muscleMeshes,false);
+  if(!hits.length)return;
+  const obj=hits[0].object;
+  if(selected && selected!==obj){const prev=selected;selected=null;restoreMesh(prev)}
+  selected=obj;
+  restoreMesh(obj);
+  hudInner.innerHTML=`Đang chọn: <b>${obj.userData.label}</b>`;
+  try{window.parent.postMessage({type:'muscle-click',name:obj.name,label:obj.userData.label},'*')}catch{}
+});
+
+document.querySelectorAll('#bar button[data-v]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#bar button[data-v]').forEach(x=>x.classList.toggle('on',x===b));
+    setView(b.dataset.v);
+  });
+});
+document.getElementById('boneBtn').addEventListener('click',e=>{
+  showBones=!showBones;
+  e.target.classList.toggle('on',showBones);
+  boneMeshes.forEach(m=>m.visible=showBones);
+});
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+(function anim(){
+  requestAnimationFrame(anim);
+  controls.update();
+  renderer.render(scene,camera);
 })();
 </script>
 </body>
