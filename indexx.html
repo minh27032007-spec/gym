@@ -148,13 +148,28 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
 .bm-svg{width:118px;height:224px;display:block}
 .bm-base{fill:#181e12;stroke:#2f3823;stroke-width:1.4}
 .bm-zone{cursor:pointer;stroke:#0a0c08;stroke-width:1.1;transition:opacity .15s,filter .15s,stroke .15s}
-.bm-zone:hover{filter:brightness(1.22);stroke:#eef3e2}
-.bm-zone.sel{stroke:#eef3e2;stroke-width:2;filter:drop-shadow(0 0 6px rgba(184,230,28,.55))}
+.bm-zone:hover{filter:brightness(1.28) drop-shadow(0 0 7px var(--hc,#b8e61c));stroke:var(--hc,#eef3e2);stroke-width:1.8}
+.bm-zone.sel{stroke:#eef3e2;stroke-width:2;filter:drop-shadow(0 0 6px var(--hc,rgba(184,230,28,.55)))}
+.bm-readout{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:42px;padding:8px 12px;margin-bottom:8px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:10px;font-size:12.5px;line-height:1.35;transition:border-color .15s}
+.bm-readout-main{display:flex;align-items:center;gap:8px;min-width:0}
+.bm-readout-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.bm-readout-meta{font-size:11.5px;color:var(--mut)}
+#homeMuscleCard.is-3d .bm-wrap{grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr)}
+@media(max-width:920px){#homeMuscleCard.is-3d .bm-wrap{grid-template-columns:minmax(0,1fr)}}
 .bm-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:8px;justify-content:center}
 .bm-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
 .bm-detail{padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:220px;display:flex;flex-direction:column;gap:10px}
 .bm-detail-list{display:flex;flex-direction:column;gap:6px}
 .bm-ex-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.lib-card{max-width:680px!important;width:100%}
+.lib-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.lib-chip{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer}
+.lib-chip.on,.lib-chip:hover{background:var(--lime-bg);border-color:var(--lime);color:var(--lime)}
+.lib-list{max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.lib-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.lib-left{display:flex;align-items:center;gap:9px;min-width:0}
+.lib-left b{display:block;font-size:13px;line-height:1.25}
+.lib-left small{display:block;color:var(--mut);font-size:11.5px}
 .bm-ex-row:hover{border-color:var(--lime-d)}
 .bm-ex-left{display:flex;align-items:center;gap:8px;min-width:0}
 .bm-ex-left b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -269,9 +284,10 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
     </h2>
     <div class="bm-wrap">
       <div>
+        <div class="bm-readout" id="bmReadout"><span class="bm-readout-meta">Rê chuột vào nhóm cơ để xem màu trạng thái &amp; thời gian hồi phục.</span></div>
         <div class="bm-figs" id="homeBodyMap"></div>
         <div id="home3DBox" hidden style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a0c08">
-          <iframe id="home3DFrame" title="Bản đồ cơ thể 3D" style="width:100%;height:460px;border:0;display:block" loading="lazy"></iframe>
+          <iframe id="home3DFrame" title="Bản đồ cơ thể 3D" style="width:100%;height:540px;border:0;display:block" loading="lazy"></iframe>
         </div>
         <div class="bm-legend">
           <span><i style="background:var(--red)"></i>Mỏi (&lt;24h)</span>
@@ -297,7 +313,7 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
 
 <section id="v-log" class="view" hidden>
   <div class="card" style="margin-bottom:14px">
-    <h2>Lịch tập cố định trong tuần <small id="schedDayInfo"></small></h2>
+    <h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">Lịch tập cố định trong tuần <small id="schedDayInfo"></small><button class="btn sm" id="openLibBtn" type="button" style="margin-left:auto">Kho 56 bài tập</button></h2>
     <div class="daytabs" id="dayTabs"></div>
     <div class="volchips" id="volChips"></div>
     <div class="sched-list" id="schedList"></div>
@@ -604,6 +620,13 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
       <button class="btn sm" id="exModalClose" type="button" aria-label="Đóng">✕</button>
     </div>
     <div class="modal-media" id="exModalMedia"></div>
+    <div class="row" id="exModalPicks" style="gap:6px;flex-wrap:wrap;margin-top:-2px" hidden></div>
+    <div style="margin-top:4px">
+      <div class="row" style="gap:6px;flex-wrap:nowrap">
+        <input id="exGifSearch" class="inp sm" placeholder="Ảnh chưa đúng ý? Gõ từ khóa tiếng Anh (vd: incline press, cable fly...)">
+        <button class="btn sm" id="exGifSearchBtn" type="button">Tìm GIF</button>
+      </div>
+    </div>
     <div class="modal-cue" id="exModalCue"></div>
     <div>
       <label class="lab" for="exModalUrl">Link ảnh/GIF riêng cho bài này (để trống để tự tìm trong <code>images/</code>)</label>
@@ -616,6 +639,32 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
     <div class="row" style="justify-content:flex-end;margin-top:12px">
       <button class="btn sm pri" id="exModalGoLog" type="button">Ghi bài này →</button>
     </div>
+  </div>
+</div>
+<div id="libModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="libModalTitle">
+  <div class="modal-card lib-card">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:8px">
+      <div>
+        <h2 id="libModalTitle" style="font-size:24px;line-height:1.1">Kho bài tập phổ biến (56 bài)</h2>
+        <small class="mut">Lịch 6 buổi của bạn giữ nguyên — bấm <b>+ Lịch</b> để thêm/đổi bài, hoặc <b>ⓘ</b> để xem GIF.</small>
+      </div>
+      <button class="btn sm" id="libModalClose" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">
+      <input id="libSearch" class="inp sm" style="flex:1 1 200px" placeholder="Tìm bài tập (vd: bench, squat, curl, cable...)">
+      <select id="libEquip" class="inp sm" style="flex:0 0 auto;width:auto">
+        <option value="">Mọi dụng cụ</option>
+        <option value="Tạ đòn">Tạ đòn</option>
+        <option value="Tạ đơn">Tạ đơn</option>
+        <option value="Máy">Máy</option>
+        <option value="Cáp">Cáp</option>
+        <option value="Smith">Smith</option>
+        <option value="Thân người">Thân người</option>
+      </select>
+      <select id="libTargetDow" class="inp sm" style="flex:0 0 auto;width:auto" title="Ngày thêm vào lịch"></select>
+    </div>
+    <div class="lib-chips" id="libChips"></div>
+    <div class="lib-list" id="libList"></div>
   </div>
 </div>
 <div id="toast" hidden></div>
@@ -807,8 +856,10 @@ function computeMuscleStats(){
     if(lastTs[g]&&hrs<24){status='warn';stLabel='Đang mỏi ('+Math.max(1,Math.round(hrs))+'h)'}
     else if(lastTs[g]&&hrs<48){status='blue';stLabel='Đang hồi ('+Math.round(hrs)+'h)'}
     const tgt=target[g],act=actual[g];
+    const remHrs=lastTs[g]?Math.max(0,Math.round(48-hrs)):0;
+    const color=status==='warn'?'#ef5d4d':(status==='blue'?'#58b8ff':'#b8e61c');
     const pct=tgt>0?Math.round(act/tgt*100):(act>0?100:0);
-    return{group:g,actual:act,target:tgt,pct,hrs,status,stLabel};
+    return{group:g,actual:act,target:tgt,pct,hrs:lastTs[g]?Math.round(hrs):999,remHrs,lastTs:lastTs[g],status,color,stLabel};
   });
 }
 let selMuscle='Ngực',modalExName='';
@@ -873,7 +924,7 @@ function bodyMapSvgs(stats){
   const zone=(g,shape,extra='')=>{
     const sel=selMuscle===g?' sel':'';
     const col=muscleColor(st(g).status);
-    return `<g class="bm-zone${sel}" data-bmus="${g}" tabindex="0" role="button" aria-label="${g}: ${st(g).stLabel||'Sẵn sàng'}"><title>${g} — ${st(g).actual||0}/${st(g).target||0} hiệp · ${st(g).stLabel||'Sẵn sàng'}</title>${shape.replace(/FILL/g,col)}${extra}</g>`;
+    return `<g class="bm-zone${sel}" data-bmus="${g}" style="--hc:${col}" tabindex="0" role="button" aria-label="${g}: ${st(g).stLabel||'Sẵn sàng'}">${shape.replace(/FILL/g,col)}${extra}</g>`;
   };
   const front=`<div class="bm-fig"><svg class="bm-svg" viewBox="0 0 120 230" aria-label="Bản đồ cơ thể mặt trước">
     <circle cx="60" cy="22" r="14" class="bm-base"/>
@@ -936,6 +987,129 @@ function renderMuscleDetail(stats){
       </div>
     </div>`).join(''):'<div class="empty" style="padding:10px">Chưa có bài nào thuộc nhóm cơ này.</div>'}</div>`;
 }
+const EXERCISE_LIBRARY=[
+  // Ngực (7)
+  {name:'Barbell Bench Press',muscle:'Ngực',equip:'Tạ đòn'},
+  {name:'Incline Barbell Bench Press',muscle:'Ngực',equip:'Tạ đòn'},
+  {name:'Dumbbell Bench Press',muscle:'Ngực',equip:'Tạ đơn'},
+  {name:'Incline Dumbbell Press',muscle:'Ngực',equip:'Tạ đơn'},
+  {name:'Incline Smith Press (15°-30°)',muscle:'Ngực',equip:'Smith'},
+  {name:'Flat Machine Chest Press',muscle:'Ngực',equip:'Máy'},
+  {name:'Pec Deck Fly',muscle:'Ngực',equip:'Máy'},
+  // Ngực cáp / thân người (+2)
+  {name:'Low-to-High Cable Fly',muscle:'Ngực',equip:'Cáp'},
+  {name:'Dip (Chest Lean)',muscle:'Ngực',equip:'Thân người'},
+  // Lưng (7)
+  {name:'Pull-up',muscle:'Lưng',equip:'Thân người'},
+  {name:'Weighted Pull-up',muscle:'Lưng',equip:'Thân người'},
+  {name:'Lat Pulldown (Wide Grip)',muscle:'Lưng',equip:'Cáp'},
+  {name:'Lat Pulldown (Neutral Grip)',muscle:'Lưng',equip:'Cáp'},
+  {name:'Barbell Bent-Over Row',muscle:'Lưng',equip:'Tạ đòn'},
+  {name:'Chest-Supported T-Bar Row',muscle:'Lưng',equip:'Máy'},
+  {name:'Seated Cable Row',muscle:'Lưng',equip:'Cáp'},
+  {name:'Single-Arm Dumbbell Row',muscle:'Lưng',equip:'Tạ đơn'},
+  {name:'Straight-Arm Lat Pushdown',muscle:'Lưng',equip:'Cáp'},
+  // Vai (6)
+  {name:'Overhead Barbell Press',muscle:'Vai',equip:'Tạ đòn'},
+  {name:'Seated Dumbbell Shoulder Press',muscle:'Vai',equip:'Tạ đơn'},
+  {name:'Dumbbell Lateral Raise',muscle:'Vai',equip:'Tạ đơn'},
+  {name:'Cable Lateral Raise',muscle:'Vai',equip:'Cáp'},
+  {name:'Machine Lateral Raise',muscle:'Vai',equip:'Máy'},
+  {name:'Cable Face Pull',muscle:'Vai',equip:'Cáp'},
+  {name:'Reverse Pec Deck Fly',muscle:'Vai',equip:'Máy'},
+  // Tay trước (5)
+  {name:'Barbell Biceps Curl',muscle:'Tay trước',equip:'Tạ đòn'},
+  {name:'EZ-Bar Preacher Curl',muscle:'Tay trước',equip:'Tạ đòn'},
+  {name:'Incline DB Curl',muscle:'Tay trước',equip:'Tạ đơn'},
+  {name:'Hammer Curl',muscle:'Tay trước',equip:'Tạ đơn'},
+  {name:'Cable Biceps Curl',muscle:'Tay trước',equip:'Cáp'},
+  // Tay sau (5)
+  {name:'Cable Triceps Pushdown',muscle:'Tay sau',equip:'Cáp'},
+  {name:'Overhead Cable Triceps Ext',muscle:'Tay sau',equip:'Cáp'},
+  {name:'Skull Crusher (EZ-Bar)',muscle:'Tay sau',equip:'Tạ đòn'},
+  {name:'Dumbbell Overhead Triceps Ext',muscle:'Tay sau',equip:'Tạ đơn'},
+  {name:'Triceps Extension (With Cuffs)',muscle:'Tay sau',equip:'Cáp'},
+  // Đùi trước (6)
+  {name:'Barbell Back Squat',muscle:'Đùi trước',equip:'Tạ đòn'},
+  {name:'Front Squat',muscle:'Đùi trước',equip:'Tạ đòn'},
+  {name:'Hack Squat',muscle:'Đùi trước',equip:'Máy'},
+  {name:'Leg Press',muscle:'Đùi trước',equip:'Máy'},
+  {name:'Leg Extension',muscle:'Đùi trước',equip:'Máy'},
+  {name:'Bulgarian Split Squat',muscle:'Đùi trước',equip:'Tạ đơn'},
+  // Đùi sau (4)
+  {name:'Romanian Deadlift (RDL)',muscle:'Đùi sau',equip:'Tạ đòn'},
+  {name:'Seated Leg Curl',muscle:'Đùi sau',equip:'Máy'},
+  {name:'Lying Leg Curl',muscle:'Đùi sau',equip:'Máy'},
+  {name:'Stiff-Leg Dumbbell Deadlift',muscle:'Đùi sau',equip:'Tạ đơn'},
+  // Mông (4)
+  {name:'Hip Thrust',muscle:'Mông',equip:'Tạ đòn'},
+  {name:'Cable Pull-Through',muscle:'Mông',equip:'Cáp'},
+  {name:'Hip Abductor Machine',muscle:'Mông',equip:'Máy'},
+  {name:'Hip Adductor Machine',muscle:'Mông',equip:'Máy'},
+  // Bắp chân (3)
+  {name:'Standing Calf Raise',muscle:'Bắp chân',equip:'Máy'},
+  {name:'Seated Calf Raise',muscle:'Bắp chân',equip:'Máy'},
+  {name:'Leg Press Calf Raise',muscle:'Bắp chân',equip:'Máy'},
+  // Bụng (4)
+  {name:'Abdominal Crunch Machine',muscle:'Bụng',equip:'Máy'},
+  {name:'Cable Crunch',muscle:'Bụng',equip:'Cáp'},
+  {name:'Hanging Leg Raise',muscle:'Bụng',equip:'Thân người'},
+  {name:'Plank',muscle:'Bụng',equip:'Thân người'}
+];
+const GIFDB_BASE='https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0';
+const GIFDB_MUSCLES={
+  'Ngực':['pectorals'],
+  'Lưng':['lats','upper-back','traps'],
+  'Vai':['delts'],
+  'Tay trước':['biceps','forearms'],
+  'Tay sau':['triceps'],
+  'Đùi trước':['quads'],
+  'Đùi sau':['hamstrings'],
+  'Mông':['glutes','adductors','abductors'],
+  'Bắp chân':['calves'],
+  'Bụng':['abs']
+};
+const _gifCache={};
+function _gifTokens(str){
+  return String(str||'').toLowerCase()
+    .replace(/\(.*?\)/g,' ')
+    .replace(/\bdb\b/g,'dumbbell').replace(/\bbb\b/g,'barbell').replace(/\bext\b/g,'extension')
+    .replace(/pulldown/g,'pull down').replace(/pushdown/g,'push down').replace(/pull-up/g,'pull up')
+    .replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(w=>w.length>1 && !['with','and','the','for','to','may','ban','chan','thap'].includes(w));
+}
+async function findGifMatches(name,muscle){
+  const k=String(name||'').toLowerCase();
+  let buckets=GIFDB_MUSCLES[muscle]||['pectorals'];
+  if(/adductor/.test(k))buckets=['adductors'];
+  else if(/abductor/.test(k))buckets=['abductors'];
+  else if(/reverse pec|face pull|rear/.test(k))buckets=['delts','upper-back'];
+  const lists=await Promise.all(buckets.map(async b=>{
+    if(_gifCache[b])return _gifCache[b];
+    try{
+      const r=await fetch(`${GIFDB_BASE}/api/en/muscles/${b}.json`);
+      if(!r.ok)return[];
+      const data=await r.json();
+      const arr=Array.isArray(data)?data:(data.exercises||[]);
+      _gifCache[b]=arr.map(x=>({
+        name:x.name||x.slug||'',
+        url:x.gifUrl||(x.slug?`${GIFDB_BASE}/${b}/${x.slug}.gif`:'')
+      })).filter(x=>x.url);
+      return _gifCache[b];
+    }catch(e){return[]}
+  }));
+  const all=lists.flat();
+  const qToks=_gifTokens(name);
+  const scored=all.map(item=>{
+    const itToks=_gifTokens(item.name);
+    let score=0;
+    qToks.forEach(t=>{if(itToks.includes(t))score+=3;else if(itToks.some(w=>w.includes(t)||t.includes(w)))score+=1});
+    if(score>0)score-=Math.abs(itToks.length-qToks.length)*0.15;
+    return{...item,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  const seen=new Set(),out=[];
+  for(const x of scored){if(!seen.has(x.url)){seen.add(x.url);out.push(x);if(out.length>=4)break}}
+  return out;
+}
 function openExModal(name){
   modalExName=name;
   const m=muscleOfEx(name),slug=fileSlugOf(name),k=keyOf(name);
@@ -944,20 +1118,67 @@ function openExModal(name){
   $('#exModalBadges').innerHTML=`<span class="tag">${esc(m)}</span><span class="tag mut">images/${esc(slug)}.gif</span>`;
   $('#exModalCue').innerHTML=`<b>Gợi ý kỹ thuật:</b> ${esc(FORM_CUES[m]||'Giữ form chuẩn, kiểm soát pha hạ và tập gần sát failure theo mục tiêu RIR.')}`;
   $('#exModalUrl').value=customUrl;
-  $('#exModalSlugHint').textContent=`Tự động dò theo thứ tự: link riêng → images/${slug}.gif → .webp → .png → .jpg`;
-  const box=$('#exModalMedia');
+  $('#exModalSlugHint').textContent=`Tự động dò: link riêng → images/${slug}.gif → kho GIF ExerciseGymGifsDB (jsDelivr CDN)`;
+  const box=$('#exModalMedia'),picks=$('#exModalPicks');
+  if(picks){picks.hidden=true;picks.innerHTML=''}
+  const showGif=(url,label)=>{
+    box.innerHTML='';
+    const img=new Image();
+    img.alt=label||name;
+    img.onload=()=>{if(modalExName===name){box.innerHTML='';box.appendChild(img)}};
+    img.onerror=()=>{if(modalExName===name)renderFallback()};
+    img.src=url;
+  };
+  const renderFallback=()=>{
+    box.innerHTML=`<div style="transform:scale(1.6);margin:14px 0">${miniMuscleSvg(m,'#b8e61c')}</div><small class="mut">Chưa tìm thấy GIF phù hợp. Dán link ảnh riêng bên dưới hoặc thả file <b>images/${esc(slug)}.gif</b> lên GitHub.</small>`;
+  };
+  const renderGifPicks=(matches)=>{
+    if(!picks||!matches.length)return;
+    picks.hidden=false;
+    picks.innerHTML=`<small class="mut" style="width:100%">Gợi ý GIF (bấm để xem &amp; lưu làm mặc định):</small>`+matches.map((x,i)=>`<button class="btn xs${i===0?' pri':''}" type="button" data-gifpick="${esc(x.url)}">${esc(x.name)}</button>`).join('');
+    picks.onclick=async ev=>{
+      const b=ev.target.closest('[data-gifpick]');if(!b)return;
+      const url=b.dataset.gifpick;
+      showGif(url,b.textContent);
+      if(!S.exMedia)S.exMedia={};
+      S.exMedia[k]=url;
+      $('#exModalUrl').value=url;
+      await dbPut('meta',{k:'exMedia',v:S.exMedia});
+      picks.querySelectorAll('button').forEach(btn=>btn.classList.toggle('pri',btn===b));
+      toast('Đã lưu GIF cho '+name);
+    };
+  };
+  const gsIn=$('#exGifSearch'),gsBtn=$('#exGifSearchBtn');
+  if(gsIn)gsIn.value='';
+  const doGifSearch=async()=>{
+    const q=(gsIn&&gsIn.value.trim())||'';
+    if(!q){toast('Hãy gõ từ khóa tiếng Anh để tìm GIF');return}
+    box.innerHTML='<small class="mut">Đang tìm GIF "'+esc(q)+'"...</small>';
+    const matches=await findGifMatches(q,m);
+    if(modalExName!==name)return;
+    if(!matches.length){renderFallback();toast('Không tìm thấy GIF khớp — thử từ khóa ngắn hơn');return}
+    showGif(matches[0].url,matches[0].name);
+    renderGifPicks(matches);
+  };
+  if(gsBtn)gsBtn.onclick=doGifSearch;
+  if(gsIn)gsIn.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();doGifSearch()}};
+  const tryRemote=async()=>{
+    box.innerHTML='<small class="mut">Đang tự tìm GIF động tác...</small>';
+    const matches=await findGifMatches(name,m);
+    if(modalExName!==name)return;
+    if(!matches.length){renderFallback();return}
+    showGif(matches[0].url,matches[0].name);
+    if(matches.length>1)renderGifPicks(matches);
+  };
   const candidates=[];
   if(customUrl)candidates.push(customUrl);
   candidates.push(`images/${slug}.gif`,`images/${slug}.webp`,`images/${slug}.png`,`images/${slug}.jpg`);
-  const renderFallback=()=>{
-    box.innerHTML=`<div style="transform:scale(1.6);margin:14px 0">${miniMuscleSvg(m,'#b8e61c')}</div><small class="mut">Chưa có ảnh cho bài này. Thả file <b>images/${esc(slug)}.gif</b> (hoặc .webp/.png) lên repo GitHub hoặc dán link ảnh bên dưới.</small>`;
-  };
   let idx=0;
   const tryNext=()=>{
-    if(idx>=candidates.length){renderFallback();return}
+    if(idx>=candidates.length){tryRemote();return}
     const img=new Image();
     img.alt=name;
-    img.onload=()=>{box.innerHTML='';box.appendChild(img)};
+    img.onload=()=>{if(modalExName===name){box.innerHTML='';box.appendChild(img)}};
     img.onerror=()=>{idx++;tryNext()};
     img.src=candidates[idx];
   };
@@ -989,45 +1210,145 @@ function initExModalAndBodyMap(){
       const b=e.target.closest('button');if(!b)return;
       const is3d=b.dataset.v==='3d';
       $$('#bmMode button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-      const box2d=$('#homeBodyMap'),box3d=$('#home3DBox'),fr=$('#home3DFrame');
+      const card=$('#homeMuscleCard'),ro=$('#bmReadout'),box2d=$('#homeBodyMap'),box3d=$('#home3DBox'),fr=$('#home3DFrame');
+      if(card)card.classList.toggle('is-3d',is3d);
+      if(ro)ro.hidden=is3d;
       if(box2d)box2d.hidden=is3d;
       if(box3d)box3d.hidden=!is3d;
-      if(is3d && fr && !fr.getAttribute('src'))fr.setAttribute('src','anatomy3d.html');
+      if(is3d && fr){
+        if(!fr.getAttribute('src'))fr.setAttribute('src','anatomy3d.html?v=3');
+        else sendStatsTo3D(computeMuscleStats());
+      }
     };
   }
+  const fr3d=$('#home3DFrame');
+  if(fr3d)fr3d.addEventListener('load',()=>sendStatsTo3D(computeMuscleStats()));
   const meshToGroup=(name)=>{
     const k=String(name||'').toLowerCase();
-    if(/pectoralis|serratus/.test(k))return 'Ngực';
-    if(/trapezius|latissimus|rhomboid|erector|teres/.test(k))return 'Lưng';
-    if(/deltoid|supraspinatus|infraspinatus/.test(k))return 'Vai';
-    if(/biceps_brachii|brachialis|brachioradialis/.test(k))return 'Tay trước';
+    if(/pectoralis|serratus|chest|thorax/.test(k))return 'Ngực';
+    if(/trapezius|latissimus|rhomboid|erector|teres|back/.test(k))return 'Lưng';
+    if(/deltoid|supraspinatus|infraspinatus|shoulder/.test(k))return 'Vai';
     if(/triceps/.test(k))return 'Tay sau';
-    if(/rectus_abdominis|oblique|transversus/.test(k))return 'Bụng';
-    if(/gluteus/.test(k))return 'Mông';
-    if(/rectus_femoris|vastus|quadriceps|sartorius/.test(k))return 'Đùi trước';
+    if(/biceps_brachii|brachialis|brachioradialis|upper_arm|forearm/.test(k))return 'Tay trước';
+    if(/rectus_abdominis|oblique|transversus|abdominal|abdomen/.test(k))return 'Bụng';
+    if(/gluteus|gluteal|buttock/.test(k))return 'Mông';
     if(/biceps_femoris|semitendinosus|semimembranosus|hamstring/.test(k))return 'Đùi sau';
-    if(/gastrocnemius|soleus|tibialis|peroneus|fibularis/.test(k))return 'Bắp chân';
+    if(/rectus_femoris|vastus|quadriceps|sartorius|thigh/.test(k))return 'Đùi trước';
+    if(/gastrocnemius|soleus|tibialis|peroneus|fibularis|calf|lower_leg/.test(k))return 'Bắp chân';
     return null;
   };
   window.addEventListener('message',e=>{
     const d=e.data;
-    if(!d||d.type!=='muscle-click')return;
+    if(!d)return;
+    if(d.type==='ready-3d'){sendStatsTo3D(computeMuscleStats());return}
+    if(d.type!=='muscle-click')return;
     const grp=meshToGroup(d.name);
     if(grp){selMuscle=grp;renderMusclePanel();toast('Đang xem nhóm cơ: '+grp+(d.label?' ('+d.label+')':''))}
   });
-  document.addEventListener('click',e=>{
+  const bmReadout=$('#bmReadout');
+  const setReadout=(st)=>{
+    if(!bmReadout)return;
+    if(!st){
+      bmReadout.style.borderLeftColor='var(--line)';
+      bmReadout.innerHTML='<span class="bm-readout-meta">Rê chuột vào nhóm cơ để xem màu trạng thái &amp; thời gian hồi phục.</span>';
+      return;
+    }
+    const recText=st.lastTs
+      ?(st.remHrs>0?`Còn ~${st.remHrs}h hồi phục (tập ${Math.max(1,st.hrs)}h trước)`:`Đã hồi phục (tập ${st.hrs}h trước)`)
+      :'Chưa tập — sẵn sàng';
+    bmReadout.style.borderLeftColor=st.color;
+    bmReadout.innerHTML=`<div class="bm-readout-main"><span class="bm-readout-dot" style="background:${st.color};color:${st.color}"></span><b>${esc(st.group)}</b><span style="color:${st.color};font-weight:600">${esc(st.stLabel)}</span></div><span class="bm-readout-meta">${esc(recText)} · <b style="color:var(--fg)">${st.actual}</b>/${st.target} hiệp (${st.pct}%)</span>`;
+  };
+  document.addEventListener('mouseover',e=>{
+    const z=e.target.closest('[data-bmus]');
+    if(!z)return;
+    setReadout(computeMuscleStats().find(x=>x.group===z.dataset.bmus));
+  });
+  document.addEventListener('mouseout',e=>{
+    const z=e.target.closest('[data-bmus]');
+    if(z&&!z.contains(e.relatedTarget))setReadout(null);
+  });
+  // 56-exercise searchable library modal
+  let libMus='Tất cả';
+  const libModal=$('#libModal'),libChips=$('#libChips'),libList=$('#libList'),libSearch=$('#libSearch'),libEquip=$('#libEquip'),libDow=$('#libTargetDow');
+  const renderLib=()=>{
+    if(!libList)return;
+    const q=(libSearch&&libSearch.value.trim().toLowerCase())||'';
+    const eq=(libEquip&&libEquip.value)||'';
+    const items=EXERCISE_LIBRARY.filter(x=>{
+      if(libMus!=='Tất cả' && x.muscle!==libMus)return false;
+      if(eq && x.equip!==eq)return false;
+      if(q && !(x.name.toLowerCase().includes(q)||x.muscle.toLowerCase().includes(q)||x.equip.toLowerCase().includes(q)))return false;
+      return true;
+    });
+    libList.innerHTML=items.length?items.map(x=>`<div class="lib-row">
+      <div class="lib-left">${miniMuscleSvg(x.muscle,'#b8e61c')}<div><b>${esc(x.name)}</b><small>${esc(x.muscle)} · ${esc(x.equip)}</small></div></div>
+      <div class="row" style="gap:4px;flex:none">
+        <button class="btn xs" type="button" data-exinfo="${esc(x.name)}" title="Xem GIF &amp; kỹ thuật">ⓘ</button>
+        <button class="btn xs" type="button" data-libadd="${esc(x.name)}" title="Thêm vào lịch">+ Lịch</button>
+        <button class="btn xs pri" type="button" data-exjump="${esc(x.name)}">Ghi →</button>
+      </div>
+    </div>`).join(''):'<div class="empty" style="padding:18px">Không tìm thấy bài phù hợp.</div>';
+  };
+  const openLib=(prefMuscle)=>{
+    if(!libModal)return;
+    if(prefMuscle)libMus=prefMuscle;
+    if(libDow)libDow.innerHTML=S.sched.map(d=>`<option value="${d.dow}"${d.dow===selDow?' selected':''}>+ ${esc(d.short)} (${esc(d.title)})</option>`).join('');
+    if(libChips)libChips.innerHTML=['Tất cả',...MUSCLE_GROUPS].map(g=>`<button type="button" class="lib-chip${libMus===g?' on':''}" data-libmus="${esc(g)}">${esc(g)}</button>`).join('');
+    renderLib();
+    libModal.hidden=false;
+  };
+  const openLibBtn=$('#openLibBtn');
+  if(openLibBtn)openLibBtn.onclick=()=>openLib();
+  const libClose=$('#libModalClose');
+  if(libClose)libClose.onclick=()=>{libModal.hidden=true};
+  if(libModal)libModal.addEventListener('click',e=>{if(e.target===libModal)libModal.hidden=true});
+  if(libChips)libChips.addEventListener('click',e=>{
+    const b=e.target.closest('[data-libmus]');if(!b)return;
+    libMus=b.dataset.libmus;
+    libChips.querySelectorAll('.lib-chip').forEach(x=>x.classList.toggle('on',x===b));
+    renderLib();
+  });
+  if(libSearch)libSearch.addEventListener('input',renderLib);
+  if(libEquip)libEquip.addEventListener('change',renderLib);
+
+  document.addEventListener('click',async e=>{
     const zone=e.target.closest('[data-bmus]');
     if(zone){selMuscle=zone.dataset.bmus;renderMusclePanel();return}
     const info=e.target.closest('[data-exinfo]');
     if(info){e.stopPropagation();openExModal(info.dataset.exinfo);return}
+    const ladd=e.target.closest('[data-libadd]');
+    if(ladd){
+      e.stopPropagation();
+      const nm=ladd.dataset.libadd;
+      const dow=parseInt(libDow&&libDow.value,10)||selDow;
+      const dayObj=S.sched.find(d=>d.dow===dow);
+      if(dayObj){
+        dayObj.items.push({name:nm,sets:3,reps:'8-12'});
+        mkEx(nm);
+        await dbPut('meta',{k:'schedule',v:S.sched});
+        if(dow===selDow)renderSchedule();
+        renderMusclePanel();
+        toast(`Đã thêm "${nm}" vào ${dayObj.short} (${dayObj.title})`);
+      }
+      return;
+    }
     const jmp=e.target.closest('[data-exjump]');
-    if(jmp){e.stopPropagation();const[ex]=mkEx(jmp.dataset.exjump);go('log');selectEx(ex.id);return}
+    if(jmp){e.stopPropagation();if(libModal)libModal.hidden=true;const[ex]=mkEx(jmp.dataset.exjump);go('log');selectEx(ex.id);return}
   });
 }
 
+function sendStatsTo3D(stats){
+  const fr=$('#home3DFrame');
+  if(!fr||!fr.contentWindow)return;
+  const map={};
+  (stats||[]).forEach(x=>{map[x.group]={status:x.status,color:x.color,stLabel:x.stLabel,hrs:x.hrs,remHrs:x.remHrs,lastTs:x.lastTs,actual:x.actual,target:x.target,pct:x.pct}});
+  try{fr.contentWindow.postMessage({type:'muscle-stats',stats:map},'*')}catch(err){}
+}
 function renderMusclePanel(){
   const el=$('#homeMuscleGrid');if(!el)return;
   const stats=computeMuscleStats();
+  sendStatsTo3D(stats);
   const doneTot=stats.reduce((a,x)=>a+x.actual,0),tgtTot=stats.reduce((a,x)=>a+x.target,0);
   const sub=$('#homeMuscleSub');
   if(sub)sub.textContent=`Tuần này: ${doneTot} / ${tgtTot} hiệp (${tgtTot?Math.round(doneTot/tgtTot*100):0}% lịch 6 buổi)`;
