@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D Muscle Atlas – Nhật ký tạ</title>
 <style>
-  html,body{margin:0;height:100%;background:#0a0c08;color:#eef3e2;font-family:Inter,system-ui,sans-serif;overflow:hidden}
-  #hud{position:fixed;top:10px;left:10px;right:10px;pointer-events:none;z-index:10;display:flex;justify-content:center}
-  #hudInner{background:rgba(17,21,13,.88);border:1px solid #252b1c;border-radius:999px;padding:6px 14px;font-size:12px;backdrop-filter:blur(6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  #hud b{color:#b8e61c}
-  #bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;z-index:10;background:rgba(17,21,13,.88);border:1px solid #252b1c;border-radius:999px;padding:4px;backdrop-filter:blur(6px)}
-  #bar button{background:transparent;color:#cfd8be;border:0;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
-  #bar button:hover,#bar button.on{background:#b8e61c;color:#0a0c08;font-weight:600}
-  #tip{position:fixed;z-index:30;pointer-events:none;background:rgba(17,21,13,.96);border:1px solid #2f3823;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.4;color:#eef3e2;box-shadow:0 8px 24px rgba(0,0,0,.6);max-width:220px;backdrop-filter:blur(6px)}
-  #tip[hidden]{display:none}
-  .tip-h{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px;margin-bottom:2px}
-  .tip-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
-  .tip-s{font-size:11.5px;color:#8f9a80}
-  #credit{position:fixed;bottom:4px;right:8px;font-size:9.5px;color:#55604a;z-index:5;pointer-events:none}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0a0c08;color:#eef3e2;font-family:Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+  #hud{flex:0 0 auto;min-height:54px;padding:8px 12px;background:#11150d;border-bottom:1px solid #252b1c;border-left:3px solid #252b1c;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;transition:border-color .15s}
+  .hud-main{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px}
+  .hud-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+  .hud-sub{font-size:11.5px;color:#8f9a80}
+  #stage{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:#0a0c08}
+  #stage canvas{display:block;width:100%!important;height:100%!important}
+  #foot{flex:0 0 auto;padding:8px 10px;background:#11150d;border-top:1px solid #252b1c;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  #bar{display:flex;gap:6px;flex-wrap:wrap}
+  #bar button{background:#171c12;color:#cfd8be;border:1px solid #252b1c;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
+  #bar button:hover,#bar button.on{background:#b8e61c;color:#0a0c08;border-color:#b8e61c;font-weight:600}
+  #credit{font-size:10px;color:#66725a;margin-left:auto}
 </style>
 <script type="importmap">
 {
@@ -29,15 +29,19 @@
 </script>
 </head>
 <body>
-<div id="hud"><div id="hudInner">Kéo xoay · Cuộn zoom · Rê chuột xem hồi phục</div></div>
-<div id="bar">
-  <button data-v="front" class="on">Mặt trước</button>
-  <button data-v="back">Mặt sau</button>
-  <button data-v="side">Góc nghiêng</button>
-  <button id="boneBtn">Hiện xương</button>
+<div id="hud">
+  <span class="hud-sub">Kéo xoay · Cuộn zoom · Rê chuột vào nhóm cơ để xem màu &amp; thời gian hồi phục</span>
 </div>
-<div id="tip" hidden></div>
-<div id="credit">Model: Open Anatomy 3D (CC BY 4.0)</div>
+<div id="stage"></div>
+<div id="foot">
+  <div id="bar">
+    <button data-v="front" class="on">Mặt trước</button>
+    <button data-v="back">Mặt sau</button>
+    <button data-v="side">Góc nghiêng</button>
+    <button id="boneBtn">Hiện xương</button>
+  </div>
+  <div id="credit">Model: Open Anatomy 3D (CC BY 4.0)</div>
+</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -86,12 +90,21 @@ window.addEventListener('message',e=>{
 });
 try{window.parent.postMessage({type:'ready-3d'},'*')}catch{}
 
+const stage=document.getElementById('stage');
+const hud=document.getElementById('hud');
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.05,100);
+const camera=new THREE.PerspectiveCamera(40,1,0.05,100);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-document.body.appendChild(renderer.domElement);
+stage.appendChild(renderer.domElement);
+
+function resize(){
+  const w=stage.clientWidth||300, h=stage.clientHeight||300;
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w,h,false);
+}
+resize();
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
@@ -132,9 +145,10 @@ loader.load('https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-m
   center=box.getCenter(new THREE.Vector3());
   const size=box.getSize(new THREE.Vector3());
   dist=Math.max(size.y*1.45,2.2);
+  resize();
   setView('front');
 },undefined,()=>{
-  document.getElementById('hudInner').textContent='Không tải được mô hình 3D. Kiểm tra mạng rồi thử lại.';
+  hud.innerHTML='<span class="hud-sub" style="color:#ef5d4d">Không tải được mô hình 3D. Kiểm tra mạng rồi thử lại.</span>';
 });
 
 function setView(v){
@@ -148,8 +162,27 @@ function setView(v){
 function colorForMesh(mesh){
   const g=mesh.userData.group;
   const st=g && statsByGroup[g];
-  if(st && st.color)return st.color;
-  return '#b8e61c';
+  return (st && st.color) ? st.color : '#b8e61c';
+}
+
+function renderHud(mesh){
+  if(!mesh){
+    hud.style.borderLeftColor='#252b1c';
+    hud.innerHTML='<span class="hud-sub">Kéo xoay · Cuộn zoom · Rê chuột vào nhóm cơ để xem màu &amp; thời gian hồi phục</span>';
+    return;
+  }
+  const g=mesh.userData.group;
+  const st=g && statsByGroup[g];
+  if(st){
+    const rec=st.lastTs
+      ?(st.remHrs>0?`Còn ~${st.remHrs}h hồi phục (tập ${Math.max(1,st.hrs)}h trước)`:`Đã hồi phục (tập ${st.hrs}h trước)`)
+      :'Chưa tập — sẵn sàng';
+    hud.style.borderLeftColor=st.color;
+    hud.innerHTML=`<div class="hud-main"><span class="hud-dot" style="background:${st.color};color:${st.color}"></span><b>${mesh.userData.label}</b><span style="color:${st.color};font-weight:600">${st.stLabel}</span></div><span class="hud-sub">${rec} · <b style="color:#eef3e2">${st.actual}</b>/${st.target} hiệp (${st.pct}%)</span>`;
+  }else{
+    hud.style.borderLeftColor='#b8e61c';
+    hud.innerHTML=`<div class="hud-main"><span class="hud-dot" style="background:#b8e61c;color:#b8e61c"></span><b>${mesh.userData.label}</b></div><span class="hud-sub">Mở trong app Nhật ký tạ để xem thời gian hồi phục</span>`;
+  }
 }
 
 function restoreMesh(mesh){
@@ -165,21 +198,10 @@ function restoreMesh(mesh){
 }
 
 const ray=new THREE.Raycaster(), ptr=new THREE.Vector2();
-const tip=document.getElementById('tip');
-const hudInner=document.getElementById('hudInner');
-
 function updatePointer(ev){
   const r=renderer.domElement.getBoundingClientRect();
   ptr.x=((ev.clientX-r.left)/r.width)*2-1;
   ptr.y=-((ev.clientY-r.top)/r.height)*2+1;
-}
-
-function posTip(ev){
-  const pad=14,w=tip.offsetWidth||190,h=tip.offsetHeight||78;
-  let x=ev.clientX+pad,y=ev.clientY+pad;
-  if(x+w>innerWidth-8)x=ev.clientX-w-pad;
-  if(y+h>innerHeight-8)y=ev.clientY-h-pad;
-  tip.style.left=x+'px';tip.style.top=y+'px';
 }
 
 renderer.domElement.addEventListener('pointermove',ev=>{
@@ -191,34 +213,22 @@ renderer.domElement.addEventListener('pointermove',ev=>{
     restoreMesh(hovered);
     hovered=hit;
     if(hovered){
-      const colHex=colorForMesh(hovered);
-      const col=new THREE.Color(colHex);
+      const col=new THREE.Color(colorForMesh(hovered));
       hovered.material.color.copy(col);
       hovered.material.emissive.copy(col).multiplyScalar(0.45);
       renderer.domElement.style.cursor='pointer';
-      const g=hovered.userData.group;
-      const st=g && statsByGroup[g];
-      if(st){
-        const rec=st.lastTs
-          ?(st.remHrs>0?`Còn ~${st.remHrs}h hồi phục (tập ${Math.max(1,st.hrs)}h trước)`:`Đã hồi phục (tập ${st.hrs}h trước)`)
-          :'Chưa có buổi tập — sẵn sàng';
-        tip.innerHTML=`<div class="tip-h"><span class="tip-dot" style="background:${st.color};color:${st.color}"></span>${hovered.userData.label}</div><div style="color:${st.color};font-weight:600">${st.stLabel}</div><div class="tip-s">${rec}</div><div class="tip-s">Tuần này: <b style="color:#eef3e2">${st.actual}</b>/${st.target} hiệp (${st.pct}%)</div>`;
-        tip.style.borderColor=st.color;
-      }else{
-        tip.innerHTML=`<div class="tip-h"><span class="tip-dot" style="background:#b8e61c;color:#b8e61c"></span>${hovered.userData.label}</div><div class="tip-s">Mở trong app Nhật ký tạ để xem thời gian hồi phục.</div>`;
-        tip.style.borderColor='#b8e61c';
-      }
-      tip.hidden=false;
+      renderHud(hovered);
     }else{
       renderer.domElement.style.cursor='grab';
-      tip.hidden=true;
+      renderHud(selected);
     }
   }
-  if(hovered && !tip.hidden)posTip(ev);
 });
 
 renderer.domElement.addEventListener('pointerleave',()=>{
-  restoreMesh(hovered);hovered=null;tip.hidden=true;
+  restoreMesh(hovered);
+  hovered=null;
+  renderHud(selected);
 });
 
 renderer.domElement.addEventListener('click',ev=>{
@@ -230,7 +240,7 @@ renderer.domElement.addEventListener('click',ev=>{
   if(selected && selected!==obj){const prev=selected;selected=null;restoreMesh(prev)}
   selected=obj;
   restoreMesh(obj);
-  hudInner.innerHTML=`Đang chọn: <b>${obj.userData.label}</b>`;
+  renderHud(obj);
   try{window.parent.postMessage({type:'muscle-click',name:obj.name,label:obj.userData.label},'*')}catch{}
 });
 
@@ -246,11 +256,7 @@ document.getElementById('boneBtn').addEventListener('click',e=>{
   boneMeshes.forEach(m=>m.visible=showBones);
 });
 
-addEventListener('resize',()=>{
-  camera.aspect=innerWidth/innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
-});
+new ResizeObserver(resize).observe(stage);
 
 (function anim(){
   requestAnimationFrame(anim);
